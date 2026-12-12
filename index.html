@@ -1075,7 +1075,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <h3 class="lsp-section-title"><span>⚡ 1. Bill &amp; Consumer Information</span><span class="eyebrow">Auto Numbering</span></h3>
   <div class="filter-grid">
    <label>S.No. (Auto Generated)<input id="ebSerial" type="text" readonly placeholder="Auto generated"></label>
-   <label>Bill Number (Auto · Editable)<input id="ebBillNumber" type="text" required placeholder="CSC-HAF-EB/NOV-2026-001"></label>
+   <label>Bill Number (Auto Generated)<input id="ebBillNumber" type="text" readonly placeholder="CSC-HAF-EB-NOV/2026/001"></label>
    <label>Date of Receipt<input id="ebReceiptDate" type="date" required></label>
    <label>Consumer Name<input id="ebConsumerName" type="text" required placeholder="Enter consumer full name"></label>
    <label>Parentage<input id="ebParentage" type="text" required placeholder="Enter father / spouse name"></label>
@@ -4061,7 +4061,7 @@ const ebStoreKey='dbms20_electricity_entries';
 let ebEditingBillNumber=null;
 function ebGetEntries(){try{return JSON.parse(localStorage.getItem(ebStoreKey)||'[]')}catch(e){return []}}
 function ebMonthCode(dateValue){const d=new Date(dateValue+'T00:00:00');return d.toLocaleString('en-US',{month:'short'}).toUpperCase()}
-function ebBillPrefix(dateValue){const d=new Date((dateValue||new Date().toISOString().slice(0,10))+'T00:00:00');const prev=new Date(d.getFullYear(),d.getMonth()-1,1);const mon=prev.toLocaleString('en-US',{month:'short'}).toUpperCase();return 'CSC-HAF-EB/'+mon+'-'+prev.getFullYear()+'-';}
+function ebBillPrefix(dateValue){const d=new Date((dateValue||new Date().toISOString().slice(0,10))+'T00:00:00');const monthsBack=d.getDate()>=6?1:2;const prev=new Date(d.getFullYear(),d.getMonth()-monthsBack,1);const mon=prev.toLocaleString('en-US',{month:'short'}).toUpperCase();return 'CSC-HAF-EB-'+mon+'/'+prev.getFullYear()+'/';}
 function syncEbAdv(){
  if($('ebAdvSno')) $('ebAdvSno').textContent=$('ebSerial').value||'1';
  if($('ebAdvBillNo')) $('ebAdvBillNo').textContent=$('ebBillNumber').value||'CSC-HAF-EB';
