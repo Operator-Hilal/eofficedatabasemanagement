@@ -1004,7 +1004,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  <div class="top-back-bar"><button type="button" class="back" id="backToWelcomePortal">← Back to Welcome Portal</button></div>
  <div class="section-head">
   <div><h3>Department &amp; System Modules</h3><p>Select a department module below to open its operational workspace.</p></div>
-  <span class="eyebrow">5 modules</span>
+  <span class="eyebrow">6 modules</span>
  </div>
  <div class="cards">
   <button type="button" class="card" data-module="Bills Payment System" id="billsModule">
@@ -1026,6 +1026,10 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <button type="button" class="card" data-module="Income Tax Department Data Management">
    <div><div class="card-top"><span class="ico ico-tax"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="12" y2="13"/><circle cx="15.5" cy="14.5" r="1.5"/></svg></span><span class="mod-pill live">2 Active</span></div><strong>5. Income Tax Department Data Management</strong><small>New PAN Card applications and PAN Change/Correction records.</small></div>
    <div class="mod-footer"><span>2 Sub-Modules</span><span>Open Workspace →</span></div>
+  </button>
+  <button type="button" class="card" data-module="Birth Certificates" id="birthModule">
+   <div><div class="card-top"><span class="ico ico-revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M4 21v-2a7 7 0 0 1 16 0v2"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span><span class="mod-pill live">Live Workspace</span></div><strong>6. Birth Certificates</strong><small>Birth Certificate registrations, 5-stage tracking &amp; issued certificates.</small></div>
+   <div class="mod-footer"><span>3 Sub-Modules</span><span>Open Workspace →</span></div>
   </button>
  </div>
  <div class="toast" id="moduleToast" role="status"></div>
@@ -1409,9 +1413,9 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 <section id="renewalExpiredScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Expired Labour Card Renewals</h2><p>Auto-moved cards whose Renewal Upto date has passed or whose New Labour Card Approval completed 1 year.</p></div><div class="user-pill"><strong id="rlExpiredCount">0 RECORDS</strong><small>Expired cards ready for renewal</small></div></div>
  <div class="top-back-bar"><button type="button" class="back" id="rlExpiredBack">← Back to Renewal Labour Cards</button></div>
- <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlExpiredSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Source Type<select id="rlExpiredSourceType"><option value="">All Sources</option><option value="Renewed Card">Expired Renewed Card</option><option value="New Labour Card">New Card (1 Year Completed)</option></select></label><label>Received From<select id="rlExpiredSource"><option value="">All Centers</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Expiry Year<select id="rlExpiredYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlExpiredClear">Clear Filters</button><button type="button" id="rlExpiredExcel">Export Excel</button><button type="button" id="rlExpiredPdf">Export PDF</button></div></div>
+ <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlExpiredSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Source Type<select id="rlExpiredSourceType"><option value="">All Sources</option><option value="Renewed Card">Expired Renewed Card</option><option value="New Labour Card">New Card (1 Year Completed)</option></select></label><label>Received From<select id="rlExpiredSource"><option value="">All Centers</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Expiry Year<select id="rlExpiredYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlExpiredClear">Clear Filters</button><button type="button" class="back" id="rlExpiredSelectAllBtn">Select All</button><button type="button" class="mini-action receipt bulk-sub-btn" id="rlExpiredSendSelected" disabled>✓ Send For Renewal Selected (<span id="rlExpiredSendSelCount">0</span>)</button><button type="button" class="bulk-del-btn" id="rlExpiredDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlExpiredSelCount">0</span>)</button><button type="button" id="rlExpiredExcel">Export Excel</button><button type="button" id="rlExpiredPdf">Export PDF</button></div></div>
  <div class="toast" id="rlExpiredToast" role="status" style="margin-bottom:12px"></div>
- <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th><th>Actions</th></tr></thead><tbody id="rlExpiredRows"></tbody></table></div><div class="records-summary" id="rlExpiredSummary"></div>
+ <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlExpiredSelectAll" aria-label="Select all expired"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th><th>Actions</th></tr></thead><tbody id="rlExpiredRows"></tbody></table></div><div class="records-summary" id="rlExpiredSummary"></div>
  <div class="bottom"><span>Database Management System 2.0 · Expired Labour Card Renewals</span></div>
 </section>
 <section id="socialWelfareScreen" class="hidden">
@@ -3370,6 +3374,176 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  </div>
 </div>
 
+
+<section id="birthHubScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Data Manager · Module 6</div><h2>Birth Certificates</h2><p>Register new birth certificate applications, track 5-stage processing &amp; manage issued certificates.</p></div>
+  <div class="user-pill"><strong>BIRTH CERTIFICATES</strong><small>5-stage workflow</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="birthBackDash">← Back to Department Modules</button></div>
+ <div class="section-head"><div><h3>Birth Certificates</h3><p>Select an action to continue.</p></div></div>
+ <div class="cards">
+  <button type="button" class="card" id="birthOpenAdd"><span class="ico">➕</span><strong>1. Add New Birth Certificate Record</strong><small>Register a new child birth certificate application</small></button>
+  <button type="button" class="card" id="birthOpenProcess"><span class="ico">⏳</span><strong>2. Under Process Certificates</strong><small>Not Submitted, Dealing Assistant, Verifying Operator, Payment &amp; Issuing Authority</small><span class="card-count-badge warn" id="cntBirthProc">Under Process: 0</span></button>
+  <button type="button" class="card" id="birthOpenApproved"><span class="ico">✅</span><strong>3. Approved &amp; Issued Certificates</strong><small>View approved &amp; issued birth certificates, Excel/PDF &amp; receipts</small><span class="card-count-badge ok" id="cntBirthApp">Approved: 0</span></button>
+ </div>
+ <div class="panel" style="margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px"><h3>📥 Import Birth Certificates from Excel</h3><p>Upload an Excel file to import Birth Certificate records (supports both Not Submitted &amp; old Approved/Issued records).</p><button type="button" class="primary" data-open-import="birth">Import Birth Certificates Excel</button></div>
+ <div class="bottom"><span>Database Management System 2.0 · Birth Certificates</span></div>
+</section>
+
+<section id="birthEntryScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Birth Certificates</div><h2 id="birthEntryHeading">Add New Birth Certificate Record</h2><p>Enter child, parentage, address, date of birth, and source details.</p></div>
+  <div class="user-pill"><strong id="birthEntryFilePill">AUTO FILE NO</strong><small>Birth Certificate Entry</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="birthEntryBack">← Back to Birth Certificates</button></div>
+ <div class="am-form-card">
+  <form id="birthEntryForm">
+   <div class="lc-form-grid">
+    <label>Name of Child *<input type="text" id="birthChildName" required placeholder="Enter full name of child"></label>
+    <label>Father's Name *<input type="text" id="birthFatherName" required placeholder="Enter father's name"></label>
+    <label>Mother's Name *<input type="text" id="birthMotherName" required placeholder="Enter mother's name"></label>
+    <label>Date of Birth *<input type="date" id="birthDob" required></label>
+    <label style="grid-column:1 / -1">Full Address *<input type="text" id="birthAddress" required placeholder="Village / Mohalla / Tehsil / District"></label>
+    <label>Received From *
+     <select id="birthReceivedFrom" required>
+      <option value="">Select Source</option>
+      <option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option>
+     </select>
+    </label>
+    <label id="birthOtherCafeWrap" class="hidden">Other Cyber Cafe Name *<input type="text" id="birthOtherCafe" placeholder="Enter cafe / center name"></label>
+    <label>Payment Status
+     <select id="birthPaymentStatus">
+      <option value="Received">Received</option>
+      <option value="Pending">Pending</option>
+      <option value="Exempted">Exempted</option>
+     </select>
+    </label>
+   </div>
+   <div class="toast" id="birthEntryMsg" role="status" style="margin-top:12px"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button type="submit" class="primary" id="birthSaveBtn">Save Birth Certificate Record</button>
+    <button type="button" class="back" id="birthResetBtn">Reset</button>
+   </div>
+  </form>
+ </div>
+ <div class="bottom"><span>Database Management System 2.0 · Birth Certificate Entry</span></div>
+</section>
+
+<section id="birthUnderProcessScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Birth Certificates</div><h2>Under Process Certificates</h2><p>Track applications across Not Submitted, Dealing Assistant, Verifying Operator, Payment Authority &amp; Issuing Authority.</p></div>
+  <div class="user-pill"><strong id="birthProcCountPill">0 RECORDS</strong><small>Under process certificates</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="birthProcBack">← Back to Birth Certificates</button></div>
+ <div class="lc-stage-tabs" id="birthStageTabs">
+  <button type="button" class="lc-stage-tab active" data-birth-stage="Not Submitted">1. Not Submitted <span class="cnt" id="birthCntNotSub">0</span></button>
+  <button type="button" class="lc-stage-tab" data-birth-stage="Dealing Assistant">2. Dealing Assistant <span class="cnt" id="birthCntDA">0</span></button>
+  <button type="button" class="lc-stage-tab" data-birth-stage="Verifying Operator">3. Verifying Operator <span class="cnt" id="birthCntVO">0</span></button>
+  <button type="button" class="lc-stage-tab" data-birth-stage="Payment Authority & Pay Fee">4. Payment Authority &amp; Pay Fee <span class="cnt" id="birthCntPA">0</span></button>
+  <button type="button" class="lc-stage-tab" data-birth-stage="Issuing Authority">5. Issuing Authority <span class="cnt" id="birthCntIA">0</span></button>
+ </div>
+ <div class="record-toolbar">
+  <div class="filter-grid">
+   <label>Search Records<input type="search" id="birthProcSearch" placeholder="File No, Child, Father, Mother, App No..."></label>
+   <label>Received From<select id="birthProcSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label>
+   <label>Payment Status<select id="birthProcPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label>
+   <label>Year<select id="birthProcYear"><option value="">All Years</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option></select></label>
+  </div>
+  <div class="toolbar-actions">
+   <button type="button" class="back" id="birthProcClear">Clear Filters</button>
+   <button type="button" class="back" id="birthProcSelectAllBtn">Select All</button>
+   <button type="button" class="mini-action receipt bulk-sub-btn" id="birthProcSubmitSelected" disabled>✓ Submit Selected (<span id="birthProcSubCount">0</span>)</button>
+   <button type="button" class="bulk-del-btn" id="birthProcDeleteSelected" disabled>🗑️ Delete Selected (<span id="birthProcDelCount">0</span>)</button>
+   <button type="button" class="dbms-import-btn" data-open-import="birth">📥 Import Excel</button>
+   <button type="button" id="birthProcExcel">Export Excel</button>
+   <button type="button" id="birthProcPdf">Export PDF</button>
+  </div>
+ </div>
+ <div class="toast" id="birthProcToast" role="status" style="margin-bottom:10px"></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="birthProcSelectAll" aria-label="Select all"></th><th>S.No. &amp; File No.</th><th>Name of Child</th><th>Father's Name</th><th>Mother's Name</th><th>Full Address</th><th>Date of Birth</th><th>Received From</th><th>Payment</th><th>Application No. &amp; Sub. Date</th><th>Stage</th><th>Actions</th></tr></thead><tbody id="birthProcRows"></tbody></table></div>
+ <div class="records-summary" id="birthProcSummary"></div>
+ <div class="bottom"><span>Database Management System 2.0 · Birth Certificates Under Process</span></div>
+</section>
+
+<section id="birthApprovedScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Birth Certificates</div><h2>Approved &amp; Issued Certificates</h2><p>Successfully approved &amp; issued Birth Certificates with Excel/PDF export and printable receipts.</p></div>
+  <div class="user-pill"><strong id="birthAppCountPill">0 RECORDS</strong><small>Approved &amp; issued</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="birthAppBack">← Back to Birth Certificates</button></div>
+ <div class="record-toolbar">
+  <div class="filter-grid">
+   <label>Search Records<input type="search" id="birthAppSearch" placeholder="File No, Child, Father, Mother, App No..."></label>
+   <label>Received From<select id="birthAppSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label>
+   <label>Payment Status<select id="birthAppPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label>
+   <label>Approval From<input type="date" id="birthAppFrom"></label>
+   <label>Approval To<input type="date" id="birthAppTo"></label>
+  </div>
+  <div class="toolbar-actions">
+   <button type="button" class="back" id="birthAppClear">Clear Filters</button>
+   <button type="button" class="back" id="birthAppSelectAllBtn">Select All</button>
+   <button type="button" class="bulk-del-btn" id="birthAppDeleteSelected" disabled>🗑️ Delete Selected (<span id="birthAppDelCount">0</span>)</button>
+   <button type="button" class="dbms-import-btn" data-open-import="birth">📥 Import Excel</button>
+   <button type="button" id="birthAppExcel">Export Excel</button>
+   <button type="button" id="birthAppPdf">Export PDF</button>
+  </div>
+ </div>
+ <div class="toast" id="birthAppToast" role="status" style="margin-bottom:10px"></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="birthAppSelectAll" aria-label="Select all"></th><th>S.No. &amp; File No.</th><th>Name of Child</th><th>Father's Name</th><th>Mother's Name</th><th>Full Address</th><th>Date of Birth</th><th>Application No.</th><th>Date of Submission</th><th>Date of Approval</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="birthAppRows"></tbody></table></div>
+ <div class="records-summary" id="birthAppSummary"></div>
+ <div class="bottom"><span>Database Management System 2.0 · Approved Birth Certificates</span></div>
+</section>
+
+<div id="birthSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
+ <div class="am-modal-box">
+  <h3>Submit Birth Certificate Application</h3>
+  <p id="birthSubmitMeta" style="margin:0 0 12px;font-size:13.5px;color:#475569"></p>
+  <form id="birthSubmitForm">
+   <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:12px">Application No. *
+    <input type="text" id="birthSubAppNo" required placeholder="Enter Application Number" style="min-height:42px;border:1px solid #cdd8e6;border-radius:10px;padding:8px 12px;font-size:14px">
+   </label>
+   <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:14px">Date of Submission *
+    <input type="date" id="birthSubDate" required style="min-height:42px;border:1px solid #cdd8e6;border-radius:10px;padding:8px 12px;font-size:14px">
+   </label>
+   <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+    <button type="button" class="back" id="birthSubCancel">Cancel</button>
+    <button type="submit" class="primary">Submit to Dealing Assistant ✓</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div id="birthBulkSubmitModal" class="am-modal hidden" role="dialog" aria-modal="true">
+ <div class="am-modal-box" style="max-width:680px;max-height:85vh;overflow:auto">
+  <h3>Submit Selected Birth Certificate Applications</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:#475569">Enter compulsory <strong>Application No.</strong> and <strong>Date of Submission</strong> for each selected record below:</p>
+  <form id="birthBulkSubmitForm">
+   <div id="birthBulkRowsWrap" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>
+   <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+    <button type="button" class="back" id="birthBulkCancel">Cancel</button>
+    <button type="submit" class="primary">Submit All to Dealing Assistant ✓</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div id="birthApproveModal" class="am-modal hidden" role="dialog" aria-modal="true">
+ <div class="am-modal-box">
+  <h3>Approve &amp; Issue Birth Certificate</h3>
+  <p id="birthApproveMeta" style="margin:0 0 12px;font-size:13.5px;color:#475569"></p>
+  <form id="birthApproveForm">
+   <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#1e3a5f;margin-bottom:14px">Date of Approval *
+    <input type="date" id="birthAppDateInp" required style="min-height:42px;border:1px solid #cdd8e6;border-radius:10px;padding:8px 12px;font-size:14px">
+   </label>
+   <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+    <button type="button" class="back" id="birthAppModalCancel">Cancel</button>
+    <button type="submit" class="primary">Approve &amp; Issue Certificate ✓</button>
+   </div>
+  </form>
+ </div>
+</div>
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -3745,9 +3919,12 @@ function refreshSubmoduleCounts(){
   const pcorr=rd('dbms_pan_corr_v1');
   set('cntPanCorrProc',`Under Process: ${pcorr.filter(r=>r.status!=='Approved').length}`);
   set('cntPanCorrApp',`Approved: ${pcorr.filter(r=>r.status==='Approved').length}`);
+  const birth=rd('dbms_birth_records_v1');
+  set('cntBirthProc',`Under Process: ${birth.filter(r=>r.status!=='Approved').length}`);
+  set('cntBirthApp',`Approved: ${birth.filter(r=>r.status==='Approved').length}`);
 }
 
-function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -7869,6 +8046,45 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         document.querySelectorAll('[data-pannew-stage="Not Submitted"]').forEach(b=>b.click());
       }
     },
+    birth: {
+      title: 'Import Birth Certificates',
+      sub: 'Upload an Excel file to import Birth Certificate records (supports both Not Submitted & old Approved/Issued certificates).',
+      sampleName: 'Sample_Birth_Certificates_Format.xlsx',
+      cols: ['Name of Child','Fathers Name','Mothers Name','Full Address','Date of Birth','Received From','Payment Status','Application No','Date of Submission','Date of Approval','Status'],
+      sample: [{'Name of Child':'Ayaan Ahmad','Fathers Name':'Tariq Ahmad','Mothers Name':'Shabnam Begum','Full Address':'Hafrada, Kupwara','Date of Birth':'2024-05-14','Received From':'CSC Hafrada','Payment Status':'Received','Application No':'','Date of Submission':'','Date of Approval':'','Status':'Not Submitted'}],
+      commit: rows => {
+        const cur = JSON.parse(localStorage.getItem('dbms_birth_records_v1')||'[]');
+        const y = new Date().getFullYear();
+        let seq = cur.length;
+        const stages = ['Not Submitted','Dealing Assistant','Verifying Operator','Payment Authority & Pay Fee','Issuing Authority'];
+        rows.forEach((r,idx)=>{
+          seq++;
+          const stRaw = String(r['Status']||r['Application Status']||'').trim();
+          const stLow = stRaw.toLowerCase();
+          const isApp = /^(approved|issued|completed)/.test(stLow);
+          const stage = isApp ? 'Approved' : (stages.includes(stRaw) ? stRaw : 'Not Submitted');
+          cur.unshift({
+            id: 'bc_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2,6),
+            fileNo: String(r['File No']||'').trim() || `CSC-HAF-BC/${y}/${String(seq).padStart(3,'0')}`,
+            childName: String(r['Name of Child']||r['Child Name']||'').trim(),
+            fatherName: String(r["Father's Name"]||r['Fathers Name']||r['Father Name']||'').trim(),
+            motherName: String(r["Mother's Name"]||r['Mothers Name']||r['Mother Name']||'').trim(),
+            address: String(r['Full Address']||r['Address']||'').trim(),
+            dob: String(r['Date of Birth']||r['DOB']||'').trim(),
+            receivedFrom: String(r['Received From']||'CSC Hafrada').trim(),
+            paymentStatus: /^pending$/i.test(String(r['Payment Status']||'').trim()) ? 'Pending' : (/^exempted$/i.test(String(r['Payment Status']||'').trim()) ? 'Exempted' : 'Received'),
+            appNo: String(r['Application No']||r['Application Number']||'').trim(),
+            subDate: String(r['Date of Submission']||r['Submission Date']||'').trim(),
+            approvalDate: isApp ? String(r['Date of Approval']||r['Approval Date']||'').trim() : '',
+            status: stage,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+        });
+        localStorage.setItem('dbms_birth_records_v1', JSON.stringify(cur));
+        if(typeof window.birthRefreshAll==='function') window.birthRefreshAll();
+      }
+    },
     panCorr: {
       title: 'Import PAN Correction Applications',
       sub: 'Upload an Excel file to import PAN Correction records (auto-routed to Not Submitted).',
@@ -11396,6 +11612,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const tbody = $('rlExpiredRows');
     if(!tbody) return;
     tbody.innerHTML = rows.length ? rows.map((r,i)=>`<tr>
+      <td class="sel-col"><input type="checkbox" class="rl-exp-cb" value="${esc(r.id)}" aria-label="Select ${esc(r.workerName)}"></td>
       <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||'')}</span></div></td>
       <td><span class="lc-cell-primary">${esc(r.workerName)}</span></td>
       <td>${esc(r.parentage)}</td>
@@ -11406,7 +11623,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       <td><strong style="color:#b91c1c">${esc(fmtDmy(r.renewalUpto))}</strong></td>
       <td>${esc(r.receivedFrom)}</td>
       <td><div class="row-actions"><button type="button" class="mini-action receipt" data-rl-send-renewal="${esc(r.id)}">Send For Renewal →</button></div></td>
-    </tr>`).join('') : `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b">No expired labour cards found.</td></tr>`;
+    </tr>`).join('') : `<tr><td colspan="11" style="text-align:center;padding:24px;color:#64748b">No expired labour cards found.</td></tr>`;
 
     if($('rlExpiredCount')) $('rlExpiredCount').textContent = `${rows.length} RECORDS`;
     if($('rlExpiredSummary')) $('rlExpiredSummary').textContent = `Showing ${rows.length} expired labour card(s).`;
@@ -11415,7 +11632,75 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       try{ total = JSON.parse(localStorage.getItem(RL_KEY)||'[]').filter(r=>r.status==='Expired').length; }catch(e){}
       $('cntRlExp').textContent = `Expired: ${total}`;
     }
+    syncExpBulkBtns();
   };
+
+  function syncExpBulkBtns(){
+    const cbs = [...document.querySelectorAll('#rlExpiredRows .rl-exp-cb:checked')];
+    const cnt = cbs.length;
+    if($('rlExpiredSelCount')) $('rlExpiredSelCount').textContent = String(cnt);
+    if($('rlExpiredSendSelCount')) $('rlExpiredSendSelCount').textContent = String(cnt);
+    if($('rlExpiredDeleteSelected')) $('rlExpiredDeleteSelected').disabled = cnt === 0;
+    if($('rlExpiredSendSelected')) $('rlExpiredSendSelected').disabled = cnt === 0;
+    const allCbs = [...document.querySelectorAll('#rlExpiredRows .rl-exp-cb')];
+    if($('rlExpiredSelectAll')) $('rlExpiredSelectAll').checked = allCbs.length > 0 && cnt === allCbs.length;
+  }
+
+  document.addEventListener('change', e=>{
+    if(e.target && e.target.classList.contains('rl-exp-cb')) syncExpBulkBtns();
+    if(e.target && e.target.id === 'rlExpiredSelectAll'){
+      const chk = e.target.checked;
+      document.querySelectorAll('#rlExpiredRows .rl-exp-cb').forEach(c=>{ c.checked = chk; });
+      syncExpBulkBtns();
+    }
+  });
+  if($('rlExpiredSelectAllBtn')) $('rlExpiredSelectAllBtn').addEventListener('click', ()=>{
+    const allCbs = [...document.querySelectorAll('#rlExpiredRows .rl-exp-cb')];
+    const allChecked = allCbs.length > 0 && allCbs.every(c=>c.checked);
+    allCbs.forEach(c=>{ c.checked = !allChecked; });
+    syncExpBulkBtns();
+  });
+  if($('rlExpiredDeleteSelected')) $('rlExpiredDeleteSelected').addEventListener('click', ()=>{
+    const ids = new Set([...document.querySelectorAll('#rlExpiredRows .rl-exp-cb:checked')].map(c=>String(c.value)));
+    if(!ids.size) return;
+    if(!confirm(`Delete ${ids.size} selected expired record(s) permanently?`)) return;
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem(RL_KEY)||'[]'); }catch(e){ arr=[]; }
+    arr = arr.filter(r=>!ids.has(String(r.id)));
+    localStorage.setItem(RL_KEY, JSON.stringify(arr));
+    window.renderRlExpired();
+    if(typeof window.rlRefreshAll==='function') window.rlRefreshAll();
+    if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+    const t = $('rlExpiredToast');
+    if(t){ t.textContent = `✓ Deleted ${ids.size} expired record(s).`; t.style.display='block'; setTimeout(()=>t.style.display='none', 3500); }
+  });
+  if($('rlExpiredSendSelected')) $('rlExpiredSendSelected').addEventListener('click', ()=>{
+    const ids = new Set([...document.querySelectorAll('#rlExpiredRows .rl-exp-cb:checked')].map(c=>String(c.value)));
+    if(!ids.size) return;
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem(RL_KEY)||'[]'); }catch(e){ arr=[]; }
+    const today = localToday();
+    let moved = 0;
+    arr.forEach(rec=>{
+      if(ids.has(String(rec.id)) && rec.status==='Expired'){
+        rec.status = 'Under Process';
+        rec.processOption = 'Not Submitted';
+        rec.renewalFrom = today;
+        rec.renewalUpto = '';
+        rec.years = rec.years || 1;
+        rec.fee = (rec.years || 1) * 120;
+        rec.payment = 'Pending';
+        rec.updatedAt = new Date().toISOString();
+        moved++;
+      }
+    });
+    localStorage.setItem(RL_KEY, JSON.stringify(arr));
+    window.renderRlExpired();
+    if(typeof window.rlRefreshAll==='function') window.rlRefreshAll();
+    if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+    const t = $('rlExpiredToast');
+    if(t){ t.textContent = `✓ Moved ${moved} selected card(s) to Under Process → Not Submitted!`; t.style.display='block'; setTimeout(()=>t.style.display='none', 4000); }
+  });
 
   if($('rlOpenExpired')) $('rlOpenExpired').addEventListener('click', ()=>{
     window.renderRlExpired();
@@ -11498,6 +11783,468 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   // Run initial expiry sync on page load
   window.syncExpiredLabourCards();
+  if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+})();
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'dbms_birth_records_v1';
+  const STAGES = ['Not Submitted','Dealing Assistant','Verifying Operator','Payment Authority & Pay Fee','Issuing Authority'];
+  let activeStage = 'Not Submitted';
+  let editingId = null, submitTargetId = null, approveTargetId = null, bulkIds = [];
+
+  const load = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } };
+  const save = arr => localStorage.setItem(KEY, JSON.stringify(arr));
+  const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const todayStr = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const dmy = v => { if(!v) return '—'; const p=String(v).split('-'); return p.length===3?`${p[2]}-${p[1]}-${p[0]}`:v; };
+  const nextFileNo = arr => `CSC-HAF-BC/${new Date().getFullYear()}/${String(arr.length+1).padStart(3,'0')}`;
+
+  // Dashboard card click
+  const modBtn = $('birthModule');
+  if(modBtn) modBtn.addEventListener('click', ()=>{ if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts(); if(typeof show==='function') show('birthHubScreen'); });
+  if($('birthBackDash')) $('birthBackDash').addEventListener('click', ()=>{ if(typeof show==='function') show('dashboard'); });
+
+  // Hub navigation
+  if($('birthOpenAdd')) $('birthOpenAdd').addEventListener('click', ()=>{
+    editingId = null;
+    $('birthEntryHeading').textContent = 'Add New Birth Certificate Record';
+    $('birthSaveBtn').textContent = 'Save Birth Certificate Record';
+    $('birthEntryForm').reset();
+    $('birthOtherCafeWrap').classList.add('hidden');
+    $('birthEntryFilePill').textContent = nextFileNo(load());
+    $('birthEntryMsg').style.display = 'none';
+    if(typeof show==='function') show('birthEntryScreen');
+  });
+  if($('birthOpenProcess')) $('birthOpenProcess').addEventListener('click', ()=>{ renderProc(); if(typeof show==='function') show('birthUnderProcessScreen'); });
+  if($('birthOpenApproved')) $('birthOpenApproved').addEventListener('click', ()=>{ renderApp(); if(typeof show==='function') show('birthApprovedScreen'); });
+  if($('birthEntryBack')) $('birthEntryBack').addEventListener('click', ()=>{ if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts(); if(typeof show==='function') show('birthHubScreen'); });
+  if($('birthProcBack')) $('birthProcBack').addEventListener('click', ()=>{ if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts(); if(typeof show==='function') show('birthHubScreen'); });
+  if($('birthAppBack')) $('birthAppBack').addEventListener('click', ()=>{ if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts(); if(typeof show==='function') show('birthHubScreen'); });
+
+  if($('birthReceivedFrom')) $('birthReceivedFrom').addEventListener('change', ()=>{
+    const isOther = $('birthReceivedFrom').value === 'Other Cyber Cafe';
+    $('birthOtherCafeWrap').classList.toggle('hidden', !isOther);
+    $('birthOtherCafe').required = isOther;
+  });
+  if($('birthResetBtn')) $('birthResetBtn').addEventListener('click', ()=>{
+    editingId = null;
+    $('birthEntryHeading').textContent = 'Add New Birth Certificate Record';
+    $('birthSaveBtn').textContent = 'Save Birth Certificate Record';
+    $('birthEntryForm').reset();
+    $('birthOtherCafeWrap').classList.add('hidden');
+    $('birthEntryFilePill').textContent = nextFileNo(load());
+  });
+
+  if($('birthEntryForm')) $('birthEntryForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const recFrom = $('birthReceivedFrom').value === 'Other Cyber Cafe'
+      ? ('Other Cyber Cafe - ' + $('birthOtherCafe').value.trim())
+      : $('birthReceivedFrom').value;
+    const arr = load();
+    if(editingId){
+      const idx = arr.findIndex(x=>String(x.id)===String(editingId));
+      if(idx !== -1){
+        arr[idx] = {
+          ...arr[idx],
+          childName: $('birthChildName').value.trim(),
+          fatherName: $('birthFatherName').value.trim(),
+          motherName: $('birthMotherName').value.trim(),
+          address: $('birthAddress').value.trim(),
+          dob: $('birthDob').value,
+          receivedFrom: recFrom,
+          paymentStatus: $('birthPaymentStatus').value,
+          updatedAt: new Date().toISOString()
+        };
+      }
+      save(arr);
+      editingId = null;
+      $('birthEntryMsg').textContent = '✓ Birth Certificate record updated successfully!';
+    } else {
+      const rec = {
+        id: 'bc_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        fileNo: nextFileNo(arr),
+        childName: $('birthChildName').value.trim(),
+        fatherName: $('birthFatherName').value.trim(),
+        motherName: $('birthMotherName').value.trim(),
+        address: $('birthAddress').value.trim(),
+        dob: $('birthDob').value,
+        receivedFrom: recFrom,
+        paymentStatus: $('birthPaymentStatus').value || 'Received',
+        appNo: '',
+        subDate: '',
+        approvalDate: '',
+        status: 'Not Submitted',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      arr.unshift(rec);
+      save(arr);
+      $('birthEntryForm').reset();
+      $('birthOtherCafeWrap').classList.add('hidden');
+      $('birthEntryFilePill').textContent = nextFileNo(arr);
+      $('birthEntryMsg').textContent = `✓ Saved ${rec.fileNo} (${rec.childName})!`;
+    }
+    $('birthEntryMsg').style.display = 'block';
+    if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+  });
+
+  function updateStageTabs(arr){
+    const proc = arr.filter(r=>r.status!=='Approved');
+    if($('birthCntNotSub')) $('birthCntNotSub').textContent = proc.filter(r=>r.status==='Not Submitted').length;
+    if($('birthCntDA')) $('birthCntDA').textContent = proc.filter(r=>r.status==='Dealing Assistant').length;
+    if($('birthCntVO')) $('birthCntVO').textContent = proc.filter(r=>r.status==='Verifying Operator').length;
+    if($('birthCntPA')) $('birthCntPA').textContent = proc.filter(r=>r.status==='Payment Authority & Pay Fee').length;
+    if($('birthCntIA')) $('birthCntIA').textContent = proc.filter(r=>r.status==='Issuing Authority').length;
+    if($('birthProcCountPill')) $('birthProcCountPill').textContent = `${proc.length} RECORDS`;
+  }
+
+  function filteredProc(){
+    const arr = load();
+    updateStageTabs(arr);
+    let rows = arr.filter(r=>r.status===activeStage);
+    const q = ($('birthProcSearch')?.value||'').trim().toLowerCase();
+    const src = $('birthProcSource')?.value||'';
+    const pay = $('birthProcPayment')?.value||'';
+    const yr = $('birthProcYear')?.value||'';
+    if(q) rows = rows.filter(r=>[r.fileNo,r.childName,r.fatherName,r.motherName,r.address,r.appNo].join(' ').toLowerCase().includes(q));
+    if(src) rows = rows.filter(r=>r.receivedFrom===src || String(r.receivedFrom||'').startsWith(src+' - '));
+    if(pay) rows = rows.filter(r=>r.paymentStatus===pay);
+    if(yr) rows = rows.filter(r=>String(r.subDate||r.createdAt||'').startsWith(yr));
+    return rows;
+  }
+
+  function syncProcBulk(){
+    const cbs = [...document.querySelectorAll('#birthProcRows .birth-proc-cb:checked')];
+    const cnt = cbs.length;
+    if($('birthProcDelCount')) $('birthProcDelCount').textContent = String(cnt);
+    if($('birthProcSubCount')) $('birthProcSubCount').textContent = String(cnt);
+    if($('birthProcDeleteSelected')) $('birthProcDeleteSelected').disabled = cnt === 0;
+    if($('birthProcSubmitSelected')){
+      $('birthProcSubmitSelected').classList.toggle('hidden', activeStage !== 'Not Submitted');
+      $('birthProcSubmitSelected').disabled = cnt === 0;
+    }
+    const all = [...document.querySelectorAll('#birthProcRows .birth-proc-cb')];
+    if($('birthProcSelectAll')) $('birthProcSelectAll').checked = all.length>0 && cnt===all.length;
+  }
+
+  function renderProc(){
+    const rows = filteredProc();
+    const tbody = $('birthProcRows');
+    if(!tbody) return;
+    tbody.innerHTML = rows.length ? rows.map((r,i)=>{
+      let nextAction = '';
+      if(r.status === 'Not Submitted') nextAction = `<button type="button" class="mini-action submit" data-birth-sub="${esc(r.id)}">Submit →</button>`;
+      else if(r.status === 'Dealing Assistant') nextAction = `<button type="button" class="mini-action edit" data-birth-next="${esc(r.id)}">Verifying Operator →</button>`;
+      else if(r.status === 'Verifying Operator') nextAction = `<button type="button" class="mini-action edit" data-birth-next="${esc(r.id)}">Payment Authority →</button>`;
+      else if(r.status === 'Payment Authority & Pay Fee') nextAction = `<button type="button" class="mini-action edit" data-birth-next="${esc(r.id)}">Issuing Authority →</button>`;
+      else if(r.status === 'Issuing Authority') nextAction = `<button type="button" class="mini-action receipt" data-birth-approve="${esc(r.id)}">✓ Approve &amp; Issue</button>`;
+
+      const payBtn = r.paymentStatus==='Pending' ? `<button type="button" class="mini-action receipt" style="margin-top:4px;font-size:10px;padding:3px 7px" data-birth-pay="${esc(r.id)}">✓ Payment Received</button>` : '';
+      return `<tr>
+        <td class="sel-col"><input type="checkbox" class="birth-proc-cb" value="${esc(r.id)}"></td>
+        <td><strong>${i+1}</strong><div style="margin-top:3px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||'')}</span></div></td>
+        <td><strong>${esc(r.childName)}</strong></td>
+        <td>${esc(r.fatherName)}</td>
+        <td>${esc(r.motherName)}</td>
+        <td style="white-space:normal;min-width:160px">${esc(r.address)}</td>
+        <td>${esc(dmy(r.dob))}</td>
+        <td>${esc(r.receivedFrom)}</td>
+        <td><span class="status-pill ${r.paymentStatus==='Received'?'approved':(r.paymentStatus==='Pending'?'pending':'submitted')}">${esc(r.paymentStatus)}</span><div>${payBtn}</div></td>
+        <td>${r.appNo?`<span class="lc-data-code">${esc(r.appNo)}</span><div style="font-size:11px;color:#64748b">${esc(dmy(r.subDate))}</div>`:'—'}</td>
+        <td><span class="status-pill pending">${esc(r.status)}</span></td>
+        <td><div class="row-actions">${nextAction}<button type="button" class="mini-action edit" data-birth-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-birth-del="${esc(r.id)}">Delete</button></div></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="12" style="text-align:center;padding:24px;color:#64748b">No records in ${esc(activeStage)}.</td></tr>`;
+    if($('birthProcSummary')) $('birthProcSummary').textContent = `Showing ${rows.length} record(s) in ${activeStage}.`;
+    syncProcBulk();
+  }
+
+  function filteredApp(){
+    const arr = load().filter(r=>r.status==='Approved');
+    let rows = arr;
+    const q = ($('birthAppSearch')?.value||'').trim().toLowerCase();
+    const src = $('birthAppSource')?.value||'';
+    const pay = $('birthAppPayment')?.value||'';
+    const from = $('birthAppFrom')?.value||'';
+    const to = $('birthAppTo')?.value||'';
+    if(q) rows = rows.filter(r=>[r.fileNo,r.childName,r.fatherName,r.motherName,r.address,r.appNo].join(' ').toLowerCase().includes(q));
+    if(src) rows = rows.filter(r=>r.receivedFrom===src || String(r.receivedFrom||'').startsWith(src+' - '));
+    if(pay) rows = rows.filter(r=>r.paymentStatus===pay);
+    if(from) rows = rows.filter(r=>(r.approvalDate||'')>=from);
+    if(to) rows = rows.filter(r=>(r.approvalDate||'')<=to);
+    return rows;
+  }
+
+  function syncAppBulk(){
+    const cbs = [...document.querySelectorAll('#birthAppRows .birth-app-cb:checked')];
+    const cnt = cbs.length;
+    if($('birthAppDelCount')) $('birthAppDelCount').textContent = String(cnt);
+    if($('birthAppDeleteSelected')) $('birthAppDeleteSelected').disabled = cnt === 0;
+    const all = [...document.querySelectorAll('#birthAppRows .birth-app-cb')];
+    if($('birthAppSelectAll')) $('birthAppSelectAll').checked = all.length>0 && cnt===all.length;
+  }
+
+  function renderApp(){
+    const rows = filteredApp();
+    const tbody = $('birthAppRows');
+    if(!tbody) return;
+    if($('birthAppCountPill')) $('birthAppCountPill').textContent = `${rows.length} RECORDS`;
+    tbody.innerHTML = rows.length ? rows.map((r,i)=>{
+      const payBtn = r.paymentStatus==='Pending' ? `<button type="button" class="mini-action receipt" style="margin-top:4px;font-size:10px;padding:3px 7px" data-birth-pay="${esc(r.id)}">✓ Payment Received</button>` : '';
+      return `<tr>
+        <td class="sel-col"><input type="checkbox" class="birth-app-cb" value="${esc(r.id)}"></td>
+        <td><strong>${i+1}</strong><div style="margin-top:3px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo||'')}</span></div></td>
+        <td><strong>${esc(r.childName)}</strong></td>
+        <td>${esc(r.fatherName)}</td>
+        <td>${esc(r.motherName)}</td>
+        <td style="white-space:normal;min-width:160px">${esc(r.address)}</td>
+        <td>${esc(dmy(r.dob))}</td>
+        <td><span class="lc-data-code">${esc(r.appNo||'—')}</span></td>
+        <td>${esc(dmy(r.subDate))}</td>
+        <td><strong style="color:#0f766e">${esc(dmy(r.approvalDate))}</strong></td>
+        <td>${esc(r.receivedFrom)}</td>
+        <td><span class="status-pill ${r.paymentStatus==='Received'?'approved':(r.paymentStatus==='Pending'?'pending':'submitted')}">${esc(r.paymentStatus)}</span><div>${payBtn}</div></td>
+        <td><div class="row-actions"><button type="button" class="mini-action receipt" data-birth-receipt="${esc(r.id)}">🧾 Receipt</button><button type="button" class="mini-action edit" data-birth-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-birth-del="${esc(r.id)}">Delete</button></div></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="13" style="text-align:center;padding:24px;color:#64748b">No approved birth certificates found.</td></tr>`;
+    if($('birthAppSummary')) $('birthAppSummary').textContent = `Showing ${rows.length} approved & issued certificate(s).`;
+    syncAppBulk();
+  }
+
+  window.birthRefreshAll = () => { renderProc(); renderApp(); if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts(); };
+
+  // Stage tabs
+  document.addEventListener('click', e=>{
+    const tab = e.target.closest('[data-birth-stage]');
+    if(tab){
+      activeStage = tab.dataset.birthStage;
+      document.querySelectorAll('#birthStageTabs .lc-stage-tab').forEach(t=>t.classList.toggle('active', t===tab));
+      renderProc();
+    }
+    const sub = e.target.closest('[data-birth-sub]');
+    if(sub){
+      submitTargetId = sub.dataset.birthSub;
+      const r = load().find(x=>String(x.id)===String(submitTargetId));
+      if(!r) return;
+      $('birthSubmitMeta').textContent = `${r.fileNo} · Child: ${r.childName} (S/o or D/o ${r.fatherName})`;
+      $('birthSubAppNo').value = r.appNo || '';
+      $('birthSubDate').value = r.subDate || todayStr();
+      if(typeof window.dbmsInitSubmitChoice==='function') window.dbmsInitSubmitChoice('birthSubmitModal', '', 'Portal');
+      $('birthSubmitModal').classList.remove('hidden');
+    }
+    const nxt = e.target.closest('[data-birth-next]');
+    if(nxt){
+      const arr = load();
+      const r = arr.find(x=>String(x.id)===String(nxt.dataset.birthNext));
+      if(!r) return;
+      const idx = STAGES.indexOf(r.status);
+      if(idx > 0 && idx < STAGES.length - 1){
+        r.status = STAGES[idx + 1];
+        r.updatedAt = new Date().toISOString();
+        save(arr);
+        window.birthRefreshAll();
+        const t = $('birthProcToast');
+        if(t){ t.textContent = `✓ Moved ${r.childName} to ${r.status}.`; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
+      }
+    }
+    const appBtn = e.target.closest('[data-birth-approve]');
+    if(appBtn){
+      approveTargetId = appBtn.dataset.birthApprove;
+      const r = load().find(x=>String(x.id)===String(approveTargetId));
+      if(!r) return;
+      $('birthApproveMeta').textContent = `${r.fileNo} · Child: ${r.childName} (App No: ${r.appNo||'—'})`;
+      $('birthAppDateInp').value = todayStr();
+      $('birthApproveModal').classList.remove('hidden');
+    }
+    const payBtn = e.target.closest('[data-birth-pay]');
+    if(payBtn){
+      const arr = load();
+      const r = arr.find(x=>String(x.id)===String(payBtn.dataset.birthPay));
+      if(r){ r.paymentStatus='Received'; r.updatedAt=new Date().toISOString(); save(arr); window.birthRefreshAll(); }
+    }
+    const edBtn = e.target.closest('[data-birth-edit]');
+    if(edBtn){
+      const r = load().find(x=>String(x.id)===String(edBtn.dataset.birthEdit));
+      if(!r) return;
+      editingId = r.id;
+      $('birthEntryHeading').textContent = `Edit Birth Certificate (${r.fileNo})`;
+      $('birthSaveBtn').textContent = 'Update Birth Certificate Record';
+      $('birthEntryFilePill').textContent = r.fileNo;
+      $('birthChildName').value = r.childName||'';
+      $('birthFatherName').value = r.fatherName||'';
+      $('birthMotherName').value = r.motherName||'';
+      $('birthDob').value = r.dob||'';
+      $('birthAddress').value = r.address||'';
+      if(String(r.receivedFrom||'').startsWith('Other Cyber Cafe - ')){
+        $('birthReceivedFrom').value = 'Other Cyber Cafe';
+        $('birthOtherCafeWrap').classList.remove('hidden');
+        $('birthOtherCafe').value = r.receivedFrom.replace('Other Cyber Cafe - ','');
+      } else {
+        $('birthReceivedFrom').value = r.receivedFrom||'';
+        $('birthOtherCafeWrap').classList.add('hidden');
+      }
+      $('birthPaymentStatus').value = r.paymentStatus||'Received';
+      $('birthEntryMsg').style.display = 'none';
+      if(typeof show==='function') show('birthEntryScreen');
+    }
+    const delBtn = e.target.closest('[data-birth-del]');
+    if(delBtn){
+      if(!confirm('Delete this Birth Certificate record?')) return;
+      const arr = load().filter(x=>String(x.id)!==String(delBtn.dataset.birthDel));
+      save(arr);
+      window.birthRefreshAll();
+    }
+    const recBtn = e.target.closest('[data-birth-receipt]');
+    if(recBtn){
+      const r = load().find(x=>String(x.id)===String(recBtn.dataset.birthReceipt));
+      if(!r) return;
+      const w = window.open('','_blank','width=820,height=700');
+      if(!w){ alert('Allow pop-ups to print receipt.'); return; }
+      w.document.write(`<!doctype html><html><head><title>Birth Certificate Receipt - ${esc(r.fileNo)}</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#0f172a}.box{border:2px solid #0f2b4d;border-radius:12px;padding:24px;max-width:700px;margin:auto}h2{margin:0 0 4px;color:#0f2b4d}table{width:100%;border-collapse:collapse;margin-top:16px}td{border:1px solid #cbd5e1;padding:8px 12px;font-size:13px}td:first-child{font-weight:700;background:#f8fafc;width:38%}</style></head><body><div class="box"><h2>CSC HAFRADA · KUPWARA</h2><p style="margin:0;color:#475569;font-size:13px">Birth Certificate Approval &amp; Issue Receipt</p><table><tr><td>File No.</td><td>${esc(r.fileNo)}</td></tr><tr><td>Name of Child</td><td>${esc(r.childName)}</td></tr><tr><td>Father's Name</td><td>${esc(r.fatherName)}</td></tr><tr><td>Mother's Name</td><td>${esc(r.motherName)}</td></tr><tr><td>Date of Birth</td><td>${esc(dmy(r.dob))}</td></tr><tr><td>Full Address</td><td>${esc(r.address)}</td></tr><tr><td>Application No.</td><td>${esc(r.appNo||'—')}</td></tr><tr><td>Date of Submission</td><td>${esc(dmy(r.subDate))}</td></tr><tr><td>Date of Approval</td><td>${esc(dmy(r.approvalDate))}</td></tr><tr><td>Received From</td><td>${esc(r.receivedFrom)}</td></tr><tr><td>Payment Status</td><td>${esc(r.paymentStatus)}</td></tr></table></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+      w.document.close();
+    }
+  });
+
+  // Single Submit Modal
+  if($('birthSubCancel')) $('birthSubCancel').addEventListener('click', ()=>{ $('birthSubmitModal').classList.add('hidden'); submitTargetId=null; });
+  if($('birthSubmitForm')) $('birthSubmitForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const appNo = $('birthSubAppNo').value.trim();
+    const subDate = $('birthSubDate').value;
+    if(!appNo || !subDate){ alert('Application No. and Date of Submission are compulsory!'); return; }
+    const arr = load();
+    const r = arr.find(x=>String(x.id)===String(submitTargetId));
+    if(r){
+      r.appNo = appNo;
+      r.subDate = subDate;
+      r.status = 'Dealing Assistant';
+      r.updatedAt = new Date().toISOString();
+      save(arr);
+    }
+    $('birthSubmitModal').classList.add('hidden');
+    submitTargetId = null;
+    window.birthRefreshAll();
+  });
+
+  // Bulk Submit Selected (individual App No + Submission Date for each selected record!)
+  if($('birthProcSubmitSelected')) $('birthProcSubmitSelected').addEventListener('click', ()=>{
+    bulkIds = [...document.querySelectorAll('#birthProcRows .birth-proc-cb:checked')].map(c=>String(c.value));
+    if(!bulkIds.length) return;
+    const arr = load();
+    const sel = arr.filter(r=>bulkIds.includes(String(r.id)) && r.status==='Not Submitted');
+    if(!sel.length){ alert('Please select Not Submitted records.'); return; }
+    const tdy = todayStr();
+    $('birthBulkRowsWrap').innerHTML = sel.map((r,idx)=>`
+      <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#f8fafc" data-bulk-row="${esc(r.id)}">
+        <div style="font-weight:800;font-size:13px;color:#0f2b4d;margin-bottom:6px">${idx+1}. ${esc(r.childName)} (${esc(r.fileNo)}) · Father: ${esc(r.fatherName)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <label style="font-size:11.5px;font-weight:700;color:#334155">Application No. *
+            <input type="text" required data-bulk-app placeholder="Enter Application No." value="${esc(r.appNo||'')}" style="width:100%;min-height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;margin-top:3px">
+          </label>
+          <label style="font-size:11.5px;font-weight:700;color:#334155">Date of Submission *
+            <input type="date" required data-bulk-date value="${esc(r.subDate||tdy)}" style="width:100%;min-height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;margin-top:3px">
+          </label>
+        </div>
+      </div>`).join('');
+    if(typeof window.dbmsInitSubmitChoice==='function') window.dbmsInitSubmitChoice('birthBulkSubmitModal', '', 'Portal');
+    $('birthBulkSubmitModal').classList.remove('hidden');
+  });
+  if($('birthBulkCancel')) $('birthBulkCancel').addEventListener('click', ()=>{ $('birthBulkSubmitModal').classList.add('hidden'); bulkIds=[]; });
+  if($('birthBulkSubmitForm')) $('birthBulkSubmitForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const rowEls = [...document.querySelectorAll('#birthBulkRowsWrap [data-bulk-row]')];
+    const updates = {};
+    for(const el of rowEls){
+      const appNo = el.querySelector('[data-bulk-app]').value.trim();
+      const subDate = el.querySelector('[data-bulk-date]').value;
+      if(!appNo || !subDate){ alert('Please fill Application No. and Date of Submission for all selected records.'); return; }
+      updates[el.dataset.bulkRow] = { appNo, subDate };
+    }
+    const arr = load();
+    arr.forEach(r=>{
+      const u = updates[String(r.id)];
+      if(u){ r.appNo = u.appNo; r.subDate = u.subDate; r.status = 'Dealing Assistant'; r.updatedAt = new Date().toISOString(); }
+    });
+    save(arr);
+    $('birthBulkSubmitModal').classList.add('hidden');
+    bulkIds = [];
+    window.birthRefreshAll();
+  });
+
+  // Approve Modal (Issuing Authority -> Approved & Issued Certificates)
+  if($('birthAppModalCancel')) $('birthAppModalCancel').addEventListener('click', ()=>{ $('birthApproveModal').classList.add('hidden'); approveTargetId=null; });
+  if($('birthApproveForm')) $('birthApproveForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const appDate = $('birthAppDateInp').value;
+    if(!appDate){ alert('Date of Approval is compulsory!'); return; }
+    const arr = load();
+    const r = arr.find(x=>String(x.id)===String(approveTargetId));
+    if(r){ r.approvalDate = appDate; r.status = 'Approved'; r.updatedAt = new Date().toISOString(); save(arr); }
+    $('birthApproveModal').classList.add('hidden');
+    approveTargetId = null;
+    window.birthRefreshAll();
+  });
+
+  // Checkboxes & Bulk Delete
+  document.addEventListener('change', e=>{
+    if(e.target && e.target.classList.contains('birth-proc-cb')) syncProcBulk();
+    if(e.target && e.target.id==='birthProcSelectAll'){ document.querySelectorAll('#birthProcRows .birth-proc-cb').forEach(c=>c.checked=e.target.checked); syncProcBulk(); }
+    if(e.target && e.target.classList.contains('birth-app-cb')) syncAppBulk();
+    if(e.target && e.target.id==='birthAppSelectAll'){ document.querySelectorAll('#birthAppRows .birth-app-cb').forEach(c=>c.checked=e.target.checked); syncAppBulk(); }
+  });
+  if($('birthProcSelectAllBtn')) $('birthProcSelectAllBtn').addEventListener('click', ()=>{
+    const all=[...document.querySelectorAll('#birthProcRows .birth-proc-cb')]; const ch=all.length>0&&all.every(c=>c.checked); all.forEach(c=>c.checked=!ch); syncProcBulk();
+  });
+  if($('birthAppSelectAllBtn')) $('birthAppSelectAllBtn').addEventListener('click', ()=>{
+    const all=[...document.querySelectorAll('#birthAppRows .birth-app-cb')]; const ch=all.length>0&&all.every(c=>c.checked); all.forEach(c=>c.checked=!ch); syncAppBulk();
+  });
+  if($('birthProcDeleteSelected')) $('birthProcDeleteSelected').addEventListener('click', ()=>{
+    const ids = new Set([...document.querySelectorAll('#birthProcRows .birth-proc-cb:checked')].map(c=>String(c.value)));
+    if(!ids.size || !confirm(`Delete ${ids.size} selected record(s)?`)) return;
+    save(load().filter(r=>!ids.has(String(r.id))));
+    window.birthRefreshAll();
+  });
+  if($('birthAppDeleteSelected')) $('birthAppDeleteSelected').addEventListener('click', ()=>{
+    const ids = new Set([...document.querySelectorAll('#birthAppRows .birth-app-cb:checked')].map(c=>String(c.value)));
+    if(!ids.size || !confirm(`Delete ${ids.size} selected record(s)?`)) return;
+    save(load().filter(r=>!ids.has(String(r.id))));
+    window.birthRefreshAll();
+  });
+
+  // Filters
+  ['birthProcSearch','birthProcSource','birthProcPayment','birthProcYear'].forEach(id=>{ if($(id)) $(id).addEventListener(id==='birthProcSearch'?'input':'change', renderProc); });
+  if($('birthProcClear')) $('birthProcClear').addEventListener('click', ()=>{ ['birthProcSearch','birthProcSource','birthProcPayment','birthProcYear'].forEach(id=>{ if($(id)) $(id).value=''; }); renderProc(); });
+  ['birthAppSearch','birthAppSource','birthAppPayment','birthAppFrom','birthAppTo'].forEach(id=>{ if($(id)) $(id).addEventListener(id==='birthAppSearch'?'input':'change', renderApp); });
+  if($('birthAppClear')) $('birthAppClear').addEventListener('click', ()=>{ ['birthAppSearch','birthAppSource','birthAppPayment','birthAppFrom','birthAppTo'].forEach(id=>{ if($(id)) $(id).value=''; }); renderApp(); });
+
+  // Excel & PDF Exports
+  function exportBirthExcel(rows, filename){
+    if(!rows.length || !window.XLSX){ alert('No records to export.'); return; }
+    const data = rows.map((r,i)=>({
+      'S.No.': i+1, 'File No': r.fileNo||'', 'Name of Child': r.childName||'', 'Fathers Name': r.fatherName||'',
+      'Mothers Name': r.motherName||'', 'Full Address': r.address||'', 'Date of Birth': dmy(r.dob),
+      'Received From': r.receivedFrom||'', 'Payment Status': r.paymentStatus||'', 'Application No': r.appNo||'',
+      'Date of Submission': dmy(r.subDate), 'Date of Approval': dmy(r.approvalDate), 'Status': r.status||''
+    }));
+    const ws = XLSX.utils.json_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Birth Certificates');
+    XLSX.writeFile(wb, filename);
+  }
+  function exportBirthPdf(rows, title){
+    if(!rows.length){ alert('No records to export.'); return; }
+    const w = window.open('','_blank','width=1100,height=780');
+    if(!w){ alert('Allow pop-ups to print PDF.'); return; }
+    w.document.write(`<!doctype html><html><head><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;padding:16px}h2{margin:0 0 10px;color:#0f2b4d}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}th{background:#eef2f7}@page{size:landscape;margin:8mm}</style></head><body><h2>${esc(title)} (${rows.length})</h2><table><thead><tr><th>S.No.</th><th>File No</th><th>Name of Child</th><th>Father's Name</th><th>Mother's Name</th><th>Full Address</th><th>DOB</th><th>App No.</th><th>Sub. Date</th><th>Approval Date</th><th>Received From</th><th>Status</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.fileNo)}</td><td>${esc(r.childName)}</td><td>${esc(r.fatherName)}</td><td>${esc(r.motherName)}</td><td>${esc(r.address)}</td><td>${esc(dmy(r.dob))}</td><td>${esc(r.appNo||'—')}</td><td>${esc(dmy(r.subDate))}</td><td>${esc(dmy(r.approvalDate))}</td><td>${esc(r.receivedFrom)}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+  }
+  if($('birthProcExcel')) $('birthProcExcel').addEventListener('click', ()=>exportBirthExcel(filteredProc(), 'Birth_Certificates_Under_Process.xlsx'));
+  if($('birthProcPdf')) $('birthProcPdf').addEventListener('click', ()=>exportBirthPdf(filteredProc(), 'Birth Certificates - Under Process'));
+  if($('birthAppExcel')) $('birthAppExcel').addEventListener('click', ()=>exportBirthExcel(filteredApp(), 'Birth_Certificates_Approved.xlsx'));
+  if($('birthAppPdf')) $('birthAppPdf').addEventListener('click', ()=>exportBirthPdf(filteredApp(), 'Birth Certificates - Approved & Issued'));
+
   if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
 })();
 </script>
