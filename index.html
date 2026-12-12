@@ -7743,15 +7743,29 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   if($('waterPendingClear')) $('waterPendingClear').addEventListener('click', ()=>{ if($('waterPendingYear')) $('waterPendingYear').value=''; if(typeof renderWaterRecords==='function') renderWaterRecords('pending'); });
 
   // Professional Excel & PDF Export for Electricity & Water Bills
-  async function exportBillsExcel(rows, title, filename){
-    if(!rows.length){ alert('No bills to export with current filters.'); return; }
+  function getSelectedBillRows(rows, tbodyId){
+    const tb = $(tbodyId);
+    if(!tb) return { rows, isSelected: false };
+    const checked = [...tb.querySelectorAll('.bill-select-cb:checked')].map(c=>decodeURIComponent(c.dataset.billId||''));
+    if(!checked.length) return { rows, isSelected: false };
+    const idSet = new Set(checked);
+    const sel = rows.filter(r=>idSet.has(String(r.billNumber)));
+    return sel.length ? { rows: sel, isSelected: true } : { rows, isSelected: false };
+  }
+
+  async function exportBillsExcel(allRows, title, filename, tbodyId){
+    const { rows, isSelected } = getSelectedBillRows(allRows, tbodyId);
+    if(!rows.length){ alert('No bills to export with current filters/selection.'); return; }
+    const sumAmt = rows.reduce((s,r)=>s+Number(r.amount||0),0);
+    const sumChg = rows.reduce((s,r)=>s+Number(r.charges||0),0);
+    const sumTot = sumAmt + sumChg;
     if(window.ExcelJS){
       const wb = new ExcelJS.Workbook();
       const ws = wb.addWorksheet(title);
       ws.pageSetup = { orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 };
       ws.mergeCells('A1:L1');
       const t = ws.getCell('A1');
-      t.value = `CSC HAFRADA · KUPWARA — ${title.toUpperCase()}`;
+      t.value = `CSC HAFRADA · KUPWARA — ${title.toUpperCase()}${isSelected?' (SELECTED '+rows.length+')':''}`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
       t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
@@ -7765,15 +7779,25 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         c.alignment = { vertical:'middle', horizontal:'center' };
       });
       rows.forEach((r,i)=>{
-        const row = ws.addRow([i+1, r.receiptDate||'', r.billNumber||'', r.consumerName||'', r.parentage||'', r.consumerId||'', r.installationId||'', Number(r.amount||0), Number(r.charges||0), Number(r.total||0), r.paymentDate||'—', r.status||'']);
+        const row = ws.addRow([i+1, r.receiptDate||'', r.billNumber||'', r.consumerName||'', r.parentage||'', r.consumerId||'', r.installationId||'', Number(r.amount||0), Number(r.charges||0), Number(r.amount||0)+Number(r.charges||0), r.paymentDate||'—', r.status||'']);
         row.height = 22;
         row.eachCell((c,col)=>{
           c.font = { name:'Calibri', size:10, bold:(col===3||col===10) };
+          c.alignment = { vertical:'middle', horizontal:'center' };
           c.border = { bottom:{style:'thin',color:{argb:'FFE2E8F0'}} };
           if(col>=8 && col<=10) c.numFmt = '₹#,##0.00';
         });
       });
-      [7,13,18,22,20,16,16,13,12,13,14,12].forEach((w,i)=>{ ws.getColumn(i+1).width = w; });
+      const totRow = ws.addRow(['','','','','','','TOTAL ('+rows.length+' BILLS)', sumAmt, sumChg, sumTot, '','']);
+      totRow.height = 24;
+      totRow.eachCell((c,col)=>{
+        c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FF0F2B4D'} };
+        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEAF6EF'} };
+        c.alignment = { vertical:'middle', horizontal:'center' };
+        c.border = { top:{style:'medium',color:{argb:'FF12447E'}}, bottom:{style:'medium',color:{argb:'FF12447E'}} };
+        if(col>=8 && col<=10) c.numFmt = '₹#,##0.00';
+      });
+      [7,13,22,22,20,16,16,13,12,13,14,12].forEach((w,i)=>{ ws.getColumn(i+1).width = w; });
       const buf = await wb.xlsx.writeBuffer();
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
@@ -7782,29 +7806,116 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       return;
     }
     if(window.XLSX){
-      const flat = rows.map((r,i)=>({'S.No.':i+1,'Receipt Date':r.receiptDate,'Bill Number':r.billNumber,'Consumer Name':r.consumerName,'Parentage':r.parentage,'Consumer ID':r.consumerId,'Installation ID':r.installationId,'Amount':r.amount,'Charges':r.charges,'Total':r.total,'Payment Date':r.paymentDate||'—','Status':r.status}));
+      const flat = rows.map((r,i)=>({'S.No.':i+1,'Receipt Date':r.receiptDate,'Bill Number':r.billNumber,'Consumer Name':r.consumerName,'Parentage':r.parentage,'Consumer ID':r.consumerId,'Installation ID':r.installationId,'Amount':Number(r.amount||0),'Charges':Number(r.charges||0),'Total':Number(r.amount||0)+Number(r.charges||0),'Payment Date':r.paymentDate||'—','Status':r.status}));
+      flat.push({'S.No.':'','Receipt Date':'','Bill Number':'TOTAL','Consumer Name':rows.length+' Bills','Parentage':'','Consumer ID':'','Installation ID':'','Amount':sumAmt,'Charges':sumChg,'Total':sumTot,'Payment Date':'','Status':''});
       const ws = XLSX.utils.json_to_sheet(flat);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Bills');
+      XLSX.utils.book_append_sheet(wb, ws, title.slice(0,31));
       XLSX.writeFile(wb, filename);
     }
   }
-  function exportBillsPdf(rows, title){
-    if(!rows.length){ alert('No bills to export with current filters.'); return; }
-    const w = window.open('','_blank'); if(!w) return;
-    const totalSum = rows.reduce((s,r)=>s+Number(r.total||0),0);
-    const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td class="tc">${r.receiptDate||'—'}</td><td><b>${r.billNumber||''}</b></td><td>${r.consumerName||''}</td><td>${r.parentage||''}</td><td>${r.consumerId||''}</td><td>${r.installationId||''}</td><td class="tr">₹${Number(r.amount||0).toFixed(2)}</td><td class="tr">₹${Number(r.charges||0).toFixed(2)}</td><td class="tr"><b>₹${Number(r.total||0).toFixed(2)}</b></td><td class="tc">${r.paymentDate||'—'}</td><td class="tc">${r.status||''}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>${title}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}.tr{text-align:right}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — ${title.toUpperCase()}</h1><p>Records: ${rows.length} · Total Amount: ₹${totalSum.toFixed(2)}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>Receipt Date</th><th>Bill No.</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+
+  async function exportBillsPdf(allRows, title, tbodyId, pdfFilename){
+    const { rows, isSelected } = getSelectedBillRows(allRows, tbodyId);
+    if(!rows.length){ alert('No bills to export with current filters/selection.'); return; }
+    const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const sumAmt = rows.reduce((s,r)=>s+Number(r.amount||0),0);
+    const sumChg = rows.reduce((s,r)=>s+Number(r.charges||0),0);
+    const sumTot = sumAmt + sumChg;
+
+    const buildTableHtml = (chunk, startIdx, includeFooter) => `
+      <div style="width:1060px;background:#fff;padding:18px 20px;font-family:'Segoe UI',Arial,sans-serif;color:#17243a;box-sizing:border-box">
+        <div style="background:#071b3b;color:#fff;padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div>
+            <div style="font-size:15px;font-weight:800">CSC HAFRADA · KUPWARA — ${esc(title.toUpperCase())}${isSelected?' (SELECTED '+rows.length+')':''}</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:3px">Total Bills: ${rows.length} · Amount: ₹${sumAmt.toFixed(2)} · Charges: ₹${sumChg.toFixed(2)} · Grand Total: ₹${sumTot.toFixed(2)}</div>
+          </div>
+          <div style="font-size:12px;font-weight:700">${new Date().toLocaleDateString('en-GB')}</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5px">
+          <thead>
+            <tr style="background:#12447e;color:#fff">
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">S.No.</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Receipt Date</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Bill No.</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Consumer Name</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Parentage</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Consumer ID</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Install ID</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Amount</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Charges</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Total</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Pay Date</th>
+              <th style="border:1px solid #cbd5e1;padding:6px 5px">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${chunk.map((r,idx)=>`<tr style="background:${idx%2===1?'#f8fafd':'#fff'}">
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${startIdx+idx+1}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.receiptDate||'—')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center;font-weight:700">${esc(r.billNumber||'')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.consumerName||'')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.parentage||'')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.consumerId||'')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.installationId||'')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">₹${Number(r.amount||0).toFixed(2)}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">₹${Number(r.charges||0).toFixed(2)}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center;font-weight:700">₹${(Number(r.amount||0)+Number(r.charges||0)).toFixed(2)}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.paymentDate||'—')}</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;text-align:center">${esc(r.status||'')}</td>
+            </tr>`).join('')}
+            ${includeFooter ? `<tr style="background:#eaf6ef;font-weight:800;color:#0f2b4d">
+              <td colspan="7" style="border:1px solid #94a3b8;padding:6px 8px;text-align:right">GRAND TOTAL (${rows.length} BILLS):</td>
+              <td style="border:1px solid #94a3b8;padding:6px 5px;text-align:center">₹${sumAmt.toFixed(2)}</td>
+              <td style="border:1px solid #94a3b8;padding:6px 5px;text-align:center">₹${sumChg.toFixed(2)}</td>
+              <td style="border:1px solid #94a3b8;padding:6px 5px;text-align:center">₹${sumTot.toFixed(2)}</td>
+              <td colspan="2" style="border:1px solid #94a3b8;padding:6px 5px"></td>
+            </tr>` : ''}
+          </tbody>
+        </table>
+      </div>`;
+
+    if(window.html2canvas && window.jspdf && window.jspdf.jsPDF){
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+      const perPage = 22;
+      const holder = document.createElement('div');
+      holder.style.cssText = 'position:fixed;left:-99999px;top:0;z-index:-1';
+      document.body.appendChild(holder);
+      try{
+        for(let p=0; p<rows.length; p+=perPage){
+          const chunk = rows.slice(p, p+perPage);
+          const isLast = (p + perPage) >= rows.length;
+          holder.innerHTML = buildTableHtml(chunk, p, isLast);
+          const canvas = await window.html2canvas(holder.firstElementChild, { scale:2, useCORS:true, backgroundColor:'#ffffff' });
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+          if(p > 0) pdf.addPage();
+          const pageW = pdf.internal.pageSize.getWidth() - 12;
+          const pageH = pdf.internal.pageSize.getHeight() - 12;
+          const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+          pdf.addImage(imgData, 'JPEG', 6, 6, canvas.width * ratio, canvas.height * ratio);
+        }
+        pdf.save(pdfFilename || (title.replace(/[^a-z0-9]+/gi,'_') + '.pdf'));
+        return;
+      } finally {
+        holder.remove();
+      }
+    }
+
+    // Fallback print window
+    const w = window.open('','_blank'); if(!w){ alert('Allow pop-ups to export PDF.'); return; }
+    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm}</style></head><body>${buildTableHtml(rows,0,true)}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     w.document.close();
   }
-  if($('paidExcel')) $('paidExcel').addEventListener('click', ()=>exportBillsExcel(ebRowsFor('paid'), 'Electricity Bills - Paid', 'Electricity_Paid_Bills.xlsx'));
-  if($('paidPdf')) $('paidPdf').addEventListener('click', ()=>exportBillsPdf(ebRowsFor('paid'), 'Electricity Bills - Paid'));
-  if($('pendingExcel')) $('pendingExcel').addEventListener('click', ()=>exportBillsExcel(ebRowsFor('pending'), 'Electricity Bills - Pending', 'Electricity_Pending_Bills.xlsx'));
-  if($('pendingPdf')) $('pendingPdf').addEventListener('click', ()=>exportBillsPdf(ebRowsFor('pending'), 'Electricity Bills - Pending'));
-  if($('waterPaidExcel')) $('waterPaidExcel').addEventListener('click', ()=>exportBillsExcel(wbRowsFor('paid'), 'Water Bills - Paid', 'Water_Paid_Bills.xlsx'));
-  if($('waterPaidPdf')) $('waterPaidPdf').addEventListener('click', ()=>exportBillsPdf(wbRowsFor('paid'), 'Water Bills - Paid'));
-  if($('waterPendingExcel')) $('waterPendingExcel').addEventListener('click', ()=>exportBillsExcel(wbRowsFor('pending'), 'Water Bills - Pending', 'Water_Pending_Bills.xlsx'));
-  if($('waterPendingPdf')) $('waterPendingPdf').addEventListener('click', ()=>exportBillsPdf(wbRowsFor('pending'), 'Water Bills - Pending'));
+
+  if($('paidExcel')) $('paidExcel').addEventListener('click', ()=>exportBillsExcel(ebRowsFor('paid'), 'Electricity Bills - Paid', 'Electricity_Paid_Bills.xlsx', 'paidRows'));
+  if($('paidPdf')) $('paidPdf').addEventListener('click', ()=>exportBillsPdf(ebRowsFor('paid'), 'Electricity Bills - Paid', 'paidRows', 'Electricity_Paid_Bills.pdf'));
+  if($('pendingExcel')) $('pendingExcel').addEventListener('click', ()=>exportBillsExcel(ebRowsFor('pending'), 'Electricity Bills - Pending', 'Electricity_Pending_Bills.xlsx', 'pendingRows'));
+  if($('pendingPdf')) $('pendingPdf').addEventListener('click', ()=>exportBillsPdf(ebRowsFor('pending'), 'Electricity Bills - Pending', 'pendingRows', 'Electricity_Pending_Bills.pdf'));
+  if($('waterPaidExcel')) $('waterPaidExcel').addEventListener('click', ()=>exportBillsExcel(wbRowsFor('paid'), 'Water Bills - Paid', 'Water_Paid_Bills.xlsx', 'waterPaidRows'));
+  if($('waterPaidPdf')) $('waterPaidPdf').addEventListener('click', ()=>exportBillsPdf(wbRowsFor('paid'), 'Water Bills - Paid', 'waterPaidRows', 'Water_Paid_Bills.pdf'));
+  if($('waterPendingExcel')) $('waterPendingExcel').addEventListener('click', ()=>exportBillsExcel(wbRowsFor('pending'), 'Water Bills - Pending', 'Water_Pending_Bills.xlsx', 'waterPendingRows'));
+  if($('waterPendingPdf')) $('waterPendingPdf').addEventListener('click', ()=>exportBillsPdf(wbRowsFor('pending'), 'Water Bills - Pending', 'waterPendingRows', 'Water_Pending_Bills.pdf'));
 
   // Universal Excel Import with Sample Template & Live Preview
   const IMPORT_CFG = {
