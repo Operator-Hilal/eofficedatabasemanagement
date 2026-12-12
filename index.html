@@ -701,10 +701,14 @@ textarea::placeholder {
 }
 .top-back-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
   margin: 12px 0 14px;
+  flex-wrap: wrap;
+}
+.top-back-bar .back {
+  margin-left: auto;
 }
 
 /* === SCHOLARSHIP RECEIPTS (A4 SYSTEM) === */
@@ -1104,7 +1108,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 
 <section id="paidBillsScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Electricity Bills · Records</div><h2>Paid Bills</h2><p>All electricity bill entries marked as Paid.</p></div><div class="user-pill"><strong id="paidCount">0 PAID</strong><small>Filtered records</small></div></div>
- <div class="top-back-bar"><button class="back" id="backFromPaid">← Back to Electricity Bills</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-electricity-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-electricity-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button><button class="back" id="backFromPaid">← Back to Electricity Bills</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="paidYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -1123,7 +1127,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </section>
 <section id="pendingBillsScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Electricity Bills · Records</div><h2>Pending Bills</h2><p>All electricity bill entries marked as Pending.</p></div><div class="user-pill"><strong id="pendingCount">0 PENDING</strong><small>Filtered records</small></div></div>
- <div class="top-back-bar"><button class="back" id="backFromPending">← Back to Electricity Bills</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-electricity-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-electricity-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button><button class="back" id="backFromPending">← Back to Electricity Bills</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="pendingYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -1226,7 +1230,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 
 <section id="waterPaidBillsScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Water Bills · Records</div><h2>Paid Bills</h2><p>All water bill entries marked as Paid.</p></div><div class="user-pill"><strong id="waterPaidCount">0 PAID</strong><small>Filtered records</small></div></div>
- <div class="top-back-bar"><button type="button" class="back" id="waterBackFromPaid" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-water-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-water-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button><button type="button" class="back" id="waterBackFromPaid" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="waterPaidYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -1245,7 +1249,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </section>
 <section id="waterPendingBillsScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Water Bills · Records</div><h2>Pending Bills</h2><p>All water bill entries marked as Pending.</p></div><div class="user-pill"><strong id="waterPendingCount">0 PENDING</strong><small>Filtered records</small></div></div>
- <div class="top-back-bar"><button type="button" class="back" id="waterBackFromPending" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-water-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.querySelector('[data-water-type=\'Add New Entry\']')?.click()">➕ Add New Entry</button><button type="button" class="back" id="waterBackFromPending" data-water-back="waterScreen" onclick="show('waterScreen')">← Back to Water Bills</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="waterPendingYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -1315,7 +1319,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </section>
 <section id="labourUnderProcessScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">New Labour Cards</div><h2>Under Process Cards</h2><p>Select a stage to view only its applications. Each stage has its own filters and export controls.</p></div><div class="user-pill"><strong id="lcProcessTotal">0 RECORDS</strong><small>Under process applications</small></div></div>
- <div class="top-back-bar"><button class="back" id="lcProcessBack">← Back to New Labour Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('labourOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('labourOpenAdd')?.click()">➕ Add New Entry</button><button class="back" id="lcProcessBack">← Back to New Labour Cards</button></div>
  <nav class="lc-stage-tabs" aria-label="Under Process stages">
   <button type="button" class="lc-stage-tab active" data-lc-stage="Not Submitted">📄 Not Submitted <span id="lcTabNotSubmittedCount">0</span></button>
   <button type="button" class="lc-stage-tab" data-lc-stage="Reverted">↩️ Reverted <span id="lcTabRevertedCount">0</span></button>
@@ -1332,12 +1336,13 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <article class="lc-process-column pendingli-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🔎</span><h3>Pending at LI</h3><small id="lcPendingLICount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LI</span></div><div class="lc-column-filters"><input id="lcPendingLISearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLISource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLIPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLIYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLIFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLITo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LI">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LI" id="lcPendingLISelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LI" id="lcPendingLIDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLISelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LI">Excel</button><button type="button" data-lc-pdf="Pending at LI">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLISelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLICards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLISummary"></div></article>
   <article class="lc-process-column pendinglo-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">📋</span><h3>Pending at LO</h3><small id="lcPendingLOCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT LO</span></div><div class="lc-column-filters"><input id="lcPendingLOSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingLOSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingLOPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingLOYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingLOFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingLOTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at LO">Clear</button><button type="button" class="back" data-lc-select-all="Pending at LO" id="lcPendingLOSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at LO" id="lcPendingLODeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingLOSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at LO">Excel</button><button type="button" data-lc-pdf="Pending at LO">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingLOSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingLOCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingLOSummary"></div></article>
   <article class="lc-process-column pendingalc-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">⚖️</span><h3>Pending at ALC</h3><small id="lcPendingALCCount">0 applications</small></div><span class="lc-stage-tag">PENDING AT ALC</span></div><div class="lc-column-filters"><input id="lcPendingALCSearch" type="search" placeholder="Search name, mobile, app no."><select id="lcPendingALCSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcPendingALCPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcPendingALCYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcPendingALCFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcPendingALCTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="Pending at ALC">Clear</button><button type="button" class="back" data-lc-select-all="Pending at ALC" id="lcPendingALCSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="Pending at ALC" id="lcPendingALCDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcPendingALCSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="Pending at ALC">Excel</button><button type="button" data-lc-pdf="Pending at ALC">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcPendingALCSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcPendingALCCards"></tbody></table></div><div class="lc-column-summary" id="lcPendingALCSummary"></div></article>
+  <article class="lc-process-column all-column hidden"><div class="lc-column-head"><div><span class="lc-stage-icon">🌐</span><h3>All Under Process Cards</h3><small id="lcAllCount">0 applications</small></div><span class="lc-stage-tag">ALL STAGES</span></div><div class="lc-column-filters"><input id="lcAllSearch" type="search" placeholder="Search name, mobile, app no, stage..."><select id="lcAllSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select><select id="lcAllPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select><select id="lcAllYear" aria-label="Year filter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select><label class="lc-date-filter">From Date<input id="lcAllFrom" type="date"></label><label class="lc-date-filter">To Date<input id="lcAllTo" type="date"></label><div class="lc-column-actions"><button type="button" class="back" data-lc-clear="ALL">Clear</button><button type="button" class="back" data-lc-select-all="ALL" id="lcAllSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" data-lc-bulk-del="ALL" id="lcAllDeleteSelected" disabled>🗑️ Delete Selected (<span id="lcAllSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="nlc">📥 Import Excel</button><button type="button" data-lc-excel="ALL">Excel</button><button type="button" data-lc-pdf="ALL">PDF</button></div></div><div class="lc-table-wrap"><table class="lc-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="lcAllSelectAll" aria-label="Select all"></th><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th><th>Payment</th><th>Sub. / Entry Date</th><th>Last Updated</th><th class="lc-reverted-only">Reverted Reason</th><th>Actions</th></tr></thead><tbody id="lcAllCards"></tbody></table></div><div class="lc-column-summary" id="lcAllSummary"></div></article>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Under Process Cards</span></div>
 </section>
 <section id="labourApprovedScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">New Labour Cards</div><h2>Approved Cards</h2><p>Applications approved by the department.</p></div></div>
- <div class="top-back-bar"><button class="back" id="lcApprovedBack">← Back to New Labour Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('labourOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('labourOpenAdd')?.click()">➕ Add New Entry</button><button class="back" id="lcApprovedBack">← Back to New Labour Cards</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Search Records<input id="lcApprovedSearch" type="search" placeholder="Worker, registration no., application no., mobile..."></label>
@@ -1395,7 +1400,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </section>
 <section id="renewalUnderProcessScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Under Process Cards</h2><p>Filter and manage applications by their current process stage.</p></div><div class="user-pill"><strong id="rlProcessCount">0 RECORDS</strong><small>Under process applications</small></div></div>
- <div class="top-back-bar"><button type="button" class="back" id="rlProcessBack">← Back to Renewal Labour Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="rlProcessBack">← Back to Renewal Labour Cards</button></div>
  <nav class="lc-stage-tabs" id="rlStageTabs" aria-label="Renewal process status tabs">
   <button type="button" class="lc-stage-tab active" data-rl-stage="Not Submitted">📄 Not Submitted <span id="rlCountNotSubmitted">0</span></button>
   <button type="button" class="lc-stage-tab" data-rl-stage="Reverted">↩️ Reverted <span id="rlCountReverted">0</span></button>
@@ -1413,7 +1418,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </section>
 <section id="renewalRenewedScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Renewed Cards</h2><p>Records with successfully renewed labour cards.</p></div><div class="user-pill"><strong id="rlRenewedCount">0 RECORDS</strong><small>Renewed applications</small></div></div>
- <div class="top-back-bar"><button type="button" class="back" id="rlRenewedBack">← Back to Renewal Labour Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="rlRenewedBack">← Back to Renewal Labour Cards</button></div>
  <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlRenewedSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Received From<select id="rlRenewedSource"><option value="">All Sources</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Payment Status<select id="rlRenewedPayment"><option value="">All Payments</option><option>Received</option><option>Pending</option><option>Exempted</option></select></label><label>Year<select id="rlRenewedYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label><label>Renewal Upto From<input id="rlRenewedFrom" type="date"></label><label>Renewal Upto To<input id="rlRenewedTo" type="date"></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlRenewedClear">Clear Filters</button><button type="button" class="back" id="rlRenewedSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="rlRenewedDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlRenewedSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="rlc">📥 Import Excel</button><button type="button" id="rlRenewedExcel">Export Excel</button><button type="button" id="rlRenewedPdf">Export PDF</button></div></div>
  <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlRenewedSelectAll" aria-label="Select all renewed"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Renewal Years</th><th>Fee</th><th>Application Status</th><th>Renewal Upto</th><th>Received From</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="rlRenewedRows"></tbody></table></div><div class="records-summary" id="rlRenewedSummary"></div>
  <div class="bottom"><span>Database Management System 2.0 · Renewed Cards</span></div>
@@ -1421,7 +1426,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 
 <section id="renewalExpiredScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Renewal Labour Cards</div><h2>Expired Labour Card Renewals</h2><p>Auto-moved cards whose Renewal Upto date has passed or whose New Labour Card Approval completed 1 year.</p></div><div class="user-pill"><strong id="rlExpiredCount">0 RECORDS</strong><small>Expired cards ready for renewal</small></div></div>
- <div class="top-back-bar"><button type="button" class="back" id="rlExpiredBack">← Back to Renewal Labour Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('rlOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="rlExpiredBack">← Back to Renewal Labour Cards</button></div>
  <div class="record-toolbar"><div class="filter-grid"><label>Search Records<input id="rlExpiredSearch" type="search" placeholder="Worker, registration number, mobile..."></label><label>Source Type<select id="rlExpiredSourceType"><option value="">All Sources</option><option value="Renewed Card">Expired Renewed Card</option><option value="New Labour Card">New Card (1 Year Completed)</option></select></label><label>Received From<select id="rlExpiredSource"><option value="">All Centers</option><option>CSC Hafrada</option><option>CSC Budnambal</option><option>CSC Tumina</option><option>Future Point Computers</option><option>CSC Marsary</option><option>Iris Computers</option><option>Quadri 2.0</option><option>CSC Trehgam</option><option>CSC Dhani</option><option>CSC Hirri</option><option>CSC Manzgam</option><option>Talib Computers</option><option>Other Cyber Cafe</option></select></label><label>Expiry Year<select id="rlExpiredYear"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option></select></label></div><div class="toolbar-actions"><button type="button" class="back" id="rlExpiredClear">Clear Filters</button><button type="button" class="back" id="rlExpiredSelectAllBtn">Select All</button><button type="button" class="mini-action receipt bulk-sub-btn" id="rlExpiredSendSelected" disabled>✓ Send For Renewal Selected (<span id="rlExpiredSendSelCount">0</span>)</button><button type="button" class="bulk-del-btn" id="rlExpiredDeleteSelected" disabled>🗑️ Delete Selected (<span id="rlExpiredSelCount">0</span>)</button><button type="button" id="rlExpiredExcel">Export Excel</button><button type="button" id="rlExpiredPdf">Export PDF</button></div></div>
  <div class="toast" id="rlExpiredToast" role="status" style="margin-bottom:12px"></div>
  <div class="table-wrap"><table class="records-table rl-data-table"><thead><tr><th class="sel-col"><input type="checkbox" id="rlExpiredSelectAll" aria-label="Select all expired"></th><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration Number</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th><th>Actions</th></tr></thead><tbody id="rlExpiredRows"></tbody></table></div><div class="records-summary" id="rlExpiredSummary"></div>
@@ -1643,7 +1648,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Labour Scholarships · Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Reverted, Pending for Approval, and Rejected scholarship applications by Session.</p></div>
   <div class="user-pill"><strong id="lspProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="lspBackFromProcess">← Back to Labour Scholarships</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lspOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lspOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="lspBackFromProcess">← Back to Labour Scholarships</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-lsp-stage="Not Submitted">📝 Not Submitted (<span id="lspCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-lsp-stage="Reverted">↩️ Reverted (<span id="lspCountReverted">0</span>)</button>
@@ -1682,7 +1687,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Labour Scholarships · Sanctioned</div><h2>Approved/Sanctioned Applications</h2><p>All approved and sanctioned labour scholarship records by Session.</p></div>
   <div class="user-pill"><strong id="lspAppTotalPill">0 FILES</strong><small>Sanctioned scholarships</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="lspBackFromApproved">← Back to Labour Scholarships</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lspOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lspOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="lspBackFromApproved">← Back to Labour Scholarships</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Session<select id="lspAppSessionFilter"><option value="">All Sessions</option><option value="2024-25">2024-25</option><option value="2025-26">2025-26</option><option value="2026-27">2026-27</option><option value="2027-28">2027-28</option><option value="2028-29">2028-29</option><option value="2029-30">2029-30</option><option value="2030-31">2030-31</option><option value="2031-32">2031-32</option><option value="2032-33">2032-33</option><option value="2033-34">2033-34</option><option value="2034-35">2034-35</option><option value="2035-36">2035-36</option></select></label>
@@ -1946,7 +1951,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Labour Marriage Assistance · Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Reverted, Pending for Approval, and Rejected applications.</p></div>
   <div class="user-pill"><strong id="lmaProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="lmaBackFromProcess">← Back to Marriage Assistance</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lmaOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lmaOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="lmaBackFromProcess">← Back to Marriage Assistance</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-lma-stage="Not Submitted">📝 Not Submitted (<span id="lmaCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-lma-stage="Reverted">↩️ Reverted (<span id="lmaCountReverted">0</span>)</button>
@@ -1980,7 +1985,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Labour Marriage Assistance · Sanctioned</div><h2>Approved / Sanctioned Cases</h2><p>Successfully approved marriage assistance applications and receipts.</p></div>
   <div class="user-pill"><strong id="lmaAppTotalPill">0 FILES</strong><small>Approved cases</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="lmaBackFromApproved">← Back to Marriage Assistance</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lmaOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('lmaOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="lmaBackFromApproved">← Back to Marriage Assistance</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="lmaAppYearFilter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -2128,7 +2133,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Social Welfare · SMAS Under Process</div><h2>Under Process Applications</h2><p>Track applications across Not Submitted, TSWO, DSWO, Reverted, Rejected, DDC &amp; Finance levels.</p></div>
   <div class="user-pill"><strong id="smasProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="smasBackFromProcess">← Back to SMAS</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('smasOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('smasOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="smasBackFromProcess">← Back to SMAS</button></div>
  <div class="lc-stage-tabs" style="flex-wrap:wrap">
   <button type="button" class="lc-stage-tab active" data-smas-stage="Not Submitted">📝 Not Submitted (<span id="smasCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-smas-stage="Pending at TSWO Field Verification">🏘️ Pending at TSWO (<span id="smasCountTSWO">0</span>)</button>
@@ -2165,7 +2170,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Social Welfare · SMAS Approved / Sanctioned</div><h2>Approved / Sanctioned Applications</h2><p>Manage Sanctioned cases, Payment Disbursed cases, and Payment Failed cases.</p></div>
   <div class="user-pill"><strong id="smasAppTotalPill">0 FILES</strong><small>Sanctioned / Disbursed / Failed</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="smasBackFromApproved">← Back to SMAS</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('smasOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('smasOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="smasBackFromApproved">← Back to SMAS</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-smas-app-stage="Sanctioned">✅ Sanctioned (<span id="smasCountSanctioned">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-smas-app-stage="Disbursed Cases">💰 Disbursed Cases (<span id="smasCountDisbursed">0</span>)</button>
@@ -2319,7 +2324,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Social Welfare · OAP Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, TSWO, DSWO, Reverted, Rejected &amp; Push to Pool DSWO cases.</p></div>
   <div class="user-pill"><strong id="oapProcessTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="oapBackFromProcess">← Back to Old Age Pension</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('oapOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('oapOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="oapBackFromProcess">← Back to Old Age Pension</button></div>
  <div class="lc-stage-tabs" style="flex-wrap:wrap">
   <button type="button" class="lc-stage-tab active" data-oap-stage="Not Submitted">📝 Not Submitted (<span id="oapCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-oap-stage="Pending at TSWO Verification">🏘️ Pending at TSWO (<span id="oapCountTSWO">0</span>)</button>
@@ -2355,7 +2360,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Social Welfare · OAP Sanctioned</div><h2>Approved / Sanctioned Applications</h2><p>Successfully verified and sanctioned pension applications.</p></div>
   <div class="user-pill"><strong id="oapAppTotalPill">0 FILES</strong><small>Sanctioned cases</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="oapBackFromApproved">← Back to Old Age Pension</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('oapOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('oapOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="oapBackFromApproved">← Back to Old Age Pension</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="oapAppYearFilter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -2947,7 +2952,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Income Tax · New PAN Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted, and Rejected PAN applications.</p></div>
   <div class="user-pill"><strong id="panNewProcTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="panNewBackFromProcess">← Back to New PAN Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panNewOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panNewOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="panNewBackFromProcess">← Back to New PAN Cards</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-pannew-stage="Not Submitted">📝 Not Submitted (<span id="panNewCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-pannew-stage="Pending at NSDL/UTIITSL">⏳ Pending at NSDL/UTIITSL (<span id="panNewCountPending">0</span>)</button>
@@ -2981,7 +2986,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Income Tax · New PAN Approved</div><h2>Approved / Allotted PAN Cards</h2><p>Successfully allotted PAN numbers and printable acknowledgment receipts.</p></div>
   <div class="user-pill"><strong id="panNewAppTotalPill">0 FILES</strong><small>Allotted PAN cards</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="panNewBackFromApproved">← Back to New PAN Cards</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panNewOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panNewOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="panNewBackFromApproved">← Back to New PAN Cards</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-pannew-appcat="">All (<span id="panNewAppCountAll">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-pannew-appcat="Aadhar Ekyc Based">E-kyc Based (<span id="panNewAppCountEkyc">0</span>)</button>
@@ -3090,7 +3095,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Income Tax · PAN Correction Under Process</div><h2>Under Process Applications</h2><p>Track Not Submitted, Pending at NSDL/UTIITSL, Objection/Reverted, and Rejected PAN corrections.</p></div>
   <div class="user-pill"><strong id="panCorrProcTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="panCorrBackFromProcess">← Back to PAN Correction</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panCorrOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panCorrOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="panCorrBackFromProcess">← Back to PAN Correction</button></div>
  <div class="lc-stage-tabs">
   <button type="button" class="lc-stage-tab active" data-pancorr-stage="Not Submitted">📝 Not Submitted (<span id="panCorrCountNotSub">0</span>)</button>
   <button type="button" class="lc-stage-tab" data-pancorr-stage="Pending at NSDL/UTIITSL">⏳ Pending at NSDL/UTIITSL (<span id="panCorrCountPending">0</span>)</button>
@@ -3124,7 +3129,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Income Tax · PAN Correction Approved</div><h2>Approved / Updated PAN Cards</h2><p>Completed PAN card corrections and printable acknowledgment receipts.</p></div>
   <div class="user-pill"><strong id="panCorrAppTotalPill">0 FILES</strong><small>Updated PAN cards</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="panCorrBackFromApproved">← Back to PAN Correction</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panCorrOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('panCorrOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="panCorrBackFromApproved">← Back to PAN Correction</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Year Wise Filter<select id="panCorrAppYearFilter"><option value="">All Years</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option></select></label>
@@ -3232,7 +3237,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow" id="revProcEyebrow">Revenue Department · Under Process</div><h2 id="revProcHeading">Under Process Applications</h2><p>Track Not Submitted, Dealing Assistant, Patwari, Naib Tehsildar, Issuing Authority, and Reverted applications.</p></div>
   <div class="user-pill"><strong id="revProcTotalPill">0 FILES</strong><small>Under process files</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="revBackFromProcess">← Back</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('revOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('revOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="revBackFromProcess">← Back</button></div>
  <div class="lc-stage-tabs" id="revStageTabs">
   <button type="button" class="lc-stage-tab active" data-rev-stage="Not Submitted">Not Submitted <span class="cnt" id="revCntNotSub">0</span></button>
   <button type="button" class="lc-stage-tab" data-rev-stage="Pending at Dealing Assistant">Pending at Dealing Assistant <span class="cnt" id="revCntDA">0</span></button>
@@ -3288,7 +3293,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow" id="revAppEyebrow">Revenue Department · Approved &amp; Issued</div><h2 id="revAppHeading">Approved and Issued</h2><p>View all approved and issued certificates, filter by Tehsil/Village, export Excel/PDF, and print CSC receipts.</p></div>
   <div class="user-pill"><strong id="revAppTotalPill">0 ISSUED</strong><small>Approved &amp; issued certificates</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="revBackFromApproved">← Back</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('revOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('revOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="revBackFromApproved">← Back</button></div>
  <div class="am-form-card" style="padding:16px 18px;margin-bottom:14px">
   <div class="filter-grid" style="margin-bottom:12px">
    <label style="grid-column:span 2">Search<input type="text" id="revAppSearch" placeholder="File No, Cert No, App No, Name, Father, Mother, Aadhar, Mobile..."></label>
@@ -3490,7 +3495,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Birth Certificates</div><h2>Under Process Certificates</h2><p>Track applications across Not Submitted, Dealing Assistant, Verifying Operator, Payment Authority &amp; Issuing Authority.</p></div>
   <div class="user-pill"><strong id="birthProcCountPill">0 RECORDS</strong><small>Under process certificates</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="birthProcBack">← Back to Birth Certificates</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('birthOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('birthOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="birthProcBack">← Back to Birth Certificates</button></div>
  <div class="lc-stage-tabs" id="birthStageTabs">
   <button type="button" class="lc-stage-tab active" data-birth-stage="Not Submitted">1. Not Submitted <span class="cnt" id="birthCntNotSub">0</span></button>
   <button type="button" class="lc-stage-tab" data-birth-stage="Dealing Assistant">2. Dealing Assistant <span class="cnt" id="birthCntDA">0</span></button>
@@ -3528,7 +3533,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div><div class="eyebrow">Birth Certificates</div><h2>Approved &amp; Issued Certificates</h2><p>Successfully approved &amp; issued Birth Certificates with Excel/PDF export and printable receipts.</p></div>
   <div class="user-pill"><strong id="birthAppCountPill">0 RECORDS</strong><small>Approved &amp; issued</small></div>
  </div>
- <div class="top-back-bar"><button type="button" class="back" id="birthAppBack">← Back to Birth Certificates</button> <button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('birthOpenAdd')?.click()">➕ Add New Entry</button></div>
+ <div class="top-back-bar"><button type="button" class="primary" style="padding:9px 14px;font-size:13px;border-radius:10px" onclick="document.getElementById('birthOpenAdd')?.click()">➕ Add New Entry</button><button type="button" class="back" id="birthAppBack">← Back to Birth Certificates</button></div>
  <div class="record-toolbar">
   <div class="filter-grid">
    <label>Search Records<input type="search" id="birthAppSearch" placeholder="File No, Child, Father, Mother, App No..."></label>
@@ -3704,12 +3709,13 @@ const lcProcessStages=[
   {name:'at ALC Panel',key:'AtAlcPanel',search:'lcAtAlcPanelSearch',source:'lcAtAlcPanelSource',payment:'lcAtAlcPanelPayment',year:'lcAtAlcPanelYear',from:'lcAtAlcPanelFrom',to:'lcAtAlcPanelTo',list:'lcAtAlcPanelCards',count:'lcAtAlcPanelCount',summary:'lcAtAlcPanelSummary'},
   {name:'Pending at LI',key:'PendingLI',search:'lcPendingLISearch',source:'lcPendingLISource',payment:'lcPendingLIPayment',year:'lcPendingLIYear',from:'lcPendingLIFrom',to:'lcPendingLITo',list:'lcPendingLICards',count:'lcPendingLICount',summary:'lcPendingLISummary'},
   {name:'Pending at LO',key:'PendingLO',search:'lcPendingLOSearch',source:'lcPendingLOSource',payment:'lcPendingLOPayment',year:'lcPendingLOYear',from:'lcPendingLOFrom',to:'lcPendingLOTo',list:'lcPendingLOCards',count:'lcPendingLOCount',summary:'lcPendingLOSummary'},
-  {name:'Pending at ALC',key:'PendingALC',search:'lcPendingALCSearch',source:'lcPendingALCSource',payment:'lcPendingALCPayment',year:'lcPendingALCYear',from:'lcPendingALCFrom',to:'lcPendingALCTo',list:'lcPendingALCCards',count:'lcPendingALCCount',summary:'lcPendingALCSummary'}
+  {name:'Pending at ALC',key:'PendingALC',search:'lcPendingALCSearch',source:'lcPendingALCSource',payment:'lcPendingALCPayment',year:'lcPendingALCYear',from:'lcPendingALCFrom',to:'lcPendingALCTo',list:'lcPendingALCCards',count:'lcPendingALCCount',summary:'lcPendingALCSummary'},
+  {name:'ALL',key:'ALL',search:'lcAllSearch',source:'lcAllSource',payment:'lcAllPayment',year:'lcAllYear',from:'lcAllFrom',to:'lcAllTo',list:'lcAllCards',count:'lcAllCount',summary:'lcAllSummary'}
 ];
 function lcNormStage(opt){return opt==='Pending for Approval'?'Pending at ALC':(opt||'Not Submitted')}
-function lcProcessFilteredFor(stage){const rows=lcGet().filter(r=>r.applicationStatus==='Under Process'&&lcNormStage(r.processOption)===stage.name),cfg=stage,q=$(cfg.search).value.trim().toLowerCase(),source=$(cfg.source).value,payment=$(cfg.payment).value,yr=$(cfg.year).value,from=$(cfg.from).value,to=$(cfg.to).value;return rows.filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.receivedFrom,r.revertedReason,r.paymentStatus].join(' ').toLowerCase(),sourceOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.createdAt||'').slice(0,10),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4);return(!q||hay.includes(q))&&sourceOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
+function lcProcessFilteredFor(stage){const rows=lcGet().filter(r=>r.applicationStatus==='Under Process'&&(stage.name==='ALL'||lcNormStage(r.processOption)===stage.name)),cfg=stage,q=$(cfg.search).value.trim().toLowerCase(),source=$(cfg.source).value,payment=$(cfg.payment).value,yr=$(cfg.year).value,from=$(cfg.from).value,to=$(cfg.to).value;return rows.filter(r=>{const hay=[r.fileNo,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,r.receivedFrom,r.revertedReason,r.paymentStatus].join(' ').toLowerCase(),sourceOk=!source||(source==='Other Cyber Cafe'?String(r.receivedFrom||'').startsWith('Other Cyber Cafe'):r.receivedFrom===source),day=String(r.createdAt||'').slice(0,10),rYear=(r.fileNo&&r.fileNo.split('/')[1])||day.slice(0,4);return(!q||hay.includes(q))&&sourceOk&&(!payment||r.paymentStatus===payment)&&(!yr||rYear===yr)&&(!from||day>=from)&&(!to||day<=to)})}
 function lcProcessExport(stage){return lcProcessFilteredFor(stage).map((r,i)=>{const row={'S.No.':i+1,'Worker Name':r.workerName,'Parentage':r.parentage,'Full Address':r.address,'Mobile Number':r.mobile,'Application No.':r.applicationNo,'Application Status':r.processOption||stage.name,'Received From':r.receivedFrom,'Payment Status':r.paymentStatus,'Entry Date':r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB'):'','Last Updated':r.updatedAt?new Date(r.updatedAt).toLocaleDateString('en-GB'):''};if(stage.name==='Reverted')row['Reverted Reason']=r.revertedReason||'';return row})}
-const lcSelections={NotSubmitted:new Set(),Reverted:new Set(),AtAlcPanel:new Set(),PendingLI:new Set(),PendingLO:new Set(),PendingALC:new Set(),Approved:new Set()};
+const lcSelections={NotSubmitted:new Set(),Reverted:new Set(),AtAlcPanel:new Set(),PendingLI:new Set(),PendingLO:new Set(),PendingALC:new Set(),ALL:new Set(),Approved:new Set()};
 function syncLcSelectionUI(key,visibleIds){
  const set=lcSelections[key], valid=new Set(visibleIds);
  [...set].forEach(id=>{if(!valid.has(id))set.delete(id)});
@@ -3776,7 +3782,7 @@ $('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered()
 </style></head><body><h2>New Labour Cards – Approved Cards</h2><p>Exported on ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Approval Date</th><th>Received From</th><th>Payment Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script>
 
 </body></html>`);w.document.close()});
-function lcActivateProcessStage(name){const stageName=name||'Not Submitted';lcActiveProcessOption=stageName;document.querySelectorAll('[data-lc-stage]').forEach(t=>t.classList.toggle('active',t.dataset.lcStage===stageName));document.querySelectorAll('.lc-process-column').forEach(col=>col.classList.add('hidden'));if(stageName==='ALL'){document.querySelectorAll('.lc-process-column').forEach(col=>col.classList.remove('hidden'));return;}const clsMap={'Not Submitted':'.notsubmitted-column','Reverted':'.reverted-column','at ALC Panel':'.atalcpanel-column','Pending at LI':'.pendingli-column','Pending at LO':'.pendinglo-column','Pending at ALC':'.pendingalc-column'};const el=document.querySelector(clsMap[stageName]||'.notsubmitted-column');if(el)el.classList.remove('hidden')}
+function lcActivateProcessStage(name){const stageName=name||'Not Submitted';lcActiveProcessOption=stageName;document.querySelectorAll('[data-lc-stage]').forEach(t=>t.classList.toggle('active',t.dataset.lcStage===stageName));document.querySelectorAll('.lc-process-column').forEach(col=>col.classList.add('hidden'));const clsMap={'Not Submitted':'.notsubmitted-column','Reverted':'.reverted-column','at ALC Panel':'.atalcpanel-column','Pending at LI':'.pendingli-column','Pending at LO':'.pendinglo-column','Pending at ALC':'.pendingalc-column','ALL':'.all-column'};const el=document.querySelector(clsMap[stageName]||'.notsubmitted-column');if(el)el.classList.remove('hidden')}
 document.querySelectorAll('[data-lc-stage]').forEach(tab=>tab.addEventListener('click',()=>lcActivateProcessStage(tab.dataset.lcStage)));
 lcProcessStages.forEach(stage=>{[stage.search,stage.source,stage.payment,stage.from,stage.to].forEach(id=>$(id).addEventListener(id===stage.search?'input':'change',lcRenderProcess))});
 document.querySelectorAll('[data-lc-clear]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcClear);[st.search,st.source,st.payment,st.from,st.to].forEach(id=>$(id).value='');lcRenderProcess()}));
@@ -4929,7 +4935,19 @@ const DBMS_CLOUD_CONFIG = {
       updateLoginUiMode(false);
       return false;
     }
-    sb = window.supabase.createClient(cfg.url, cfg.key);
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && /^sb-.*-auth-token/i.test(k)) localStorage.removeItem(k);
+      }
+    } catch (_) {}
+    sb = window.supabase.createClient(cfg.url, cfg.key, {
+      auth: {
+        storage: window.sessionStorage,
+        persistSession: true,
+        autoRefreshToken: true
+      }
+    });
     setStatusBadge('☁️ Cloud Ready', '#15803d66');
     updateLoginUiMode(true);
     return true;
@@ -5159,6 +5177,84 @@ const DBMS_CLOUD_CONFIG = {
   }
   $('logoutBtn').addEventListener('click', performCloudLogout);
   $('portalLogoutBtn').addEventListener('click', performCloudLogout);
+
+  // Auto-Logout after 15 minutes of inactivity (works across tab sleep/background throttling)
+  const INACTIVITY_LIMIT_MS = 15 * 60 * 1000;
+  const INACTIVITY_WARN_MS = 14 * 60 * 1000;
+  let lastActivityAt = Date.now();
+  let lastActivityStamp = 0;
+  let inactivityWarned = false;
+  let inactivityLoggingOut = false;
+
+  function ensureIdleWarnToast() {
+    let el = $('dbmsIdleWarnToast');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'dbmsIdleWarnToast';
+    el.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:10050;background:#9a3412;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 12px 30px #0004;display:none;max-width:340px;line-height:1.4';
+    el.textContent = '⏱️ No activity detected — auto-logout in 1 minute. Move mouse or tap to stay signed in.';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function hideIdleWarnToast() {
+    const el = $('dbmsIdleWarnToast');
+    if (el) el.style.display = 'none';
+    inactivityWarned = false;
+  }
+
+  function isSessionActive() {
+    const bar = $('topUserSessionBar');
+    return Boolean((bar && !bar.classList.contains('hidden')) || currentUser);
+  }
+
+  function markUserActivity(force) {
+    const now = Date.now();
+    if (!force && now - lastActivityStamp < 1000) return;
+    lastActivityStamp = now;
+    lastActivityAt = now;
+    if (inactivityWarned) hideIdleWarnToast();
+  }
+
+  async function checkInactivityTimeout() {
+    if (inactivityLoggingOut) return;
+    if (!isSessionActive()) {
+      lastActivityAt = Date.now();
+      if (inactivityWarned) hideIdleWarnToast();
+      return;
+    }
+    const idleMs = Date.now() - lastActivityAt;
+    if (idleMs >= INACTIVITY_LIMIT_MS) {
+      inactivityLoggingOut = true;
+      hideIdleWarnToast();
+      try {
+        await performCloudLogout();
+      } catch (_) {}
+      try {
+        for (let i = sessionStorage.length - 1; i >= 0; i--) {
+          const k = sessionStorage.key(i);
+          if (k && /^sb-.*-auth-token/i.test(k)) sessionStorage.removeItem(k);
+        }
+      } catch (_) {}
+      if (typeof performLocalLogout === 'function') performLocalLogout();
+      if ($('loginError')) {
+        $('loginError').textContent = '⏱️ Session expired after 15 minutes of inactivity. Please sign in again.';
+        $('loginError').style.display = 'block';
+      }
+      lastActivityAt = Date.now();
+      inactivityLoggingOut = false;
+    } else if (idleMs >= INACTIVITY_WARN_MS && !inactivityWarned) {
+      inactivityWarned = true;
+      ensureIdleWarnToast().style.display = 'block';
+    }
+  }
+
+  ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click', 'input', 'change', 'wheel'].forEach(evt => {
+    window.addEventListener(evt, () => markUserActivity(evt !== 'mousemove' && evt !== 'scroll' && evt !== 'wheel'), { passive: true, capture: true });
+  });
+  window.addEventListener('focus', () => { checkInactivityTimeout(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkInactivityTimeout(); });
+  setInterval(checkInactivityTimeout, 10000);
 
   // Cloud Setup Modal handlers
   function openModal() {
