@@ -1075,7 +1075,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <h3 class="lsp-section-title"><span>⚡ 1. Bill &amp; Consumer Information</span><span class="eyebrow">Auto Numbering</span></h3>
   <div class="filter-grid">
    <label>S.No. (Auto Generated)<input id="ebSerial" type="text" readonly placeholder="Auto generated"></label>
-   <label>Bill Number (Auto Generated)<input id="ebBillNumber" type="text" readonly placeholder="Auto generated"></label>
+   <label>Bill Number (Auto · Editable)<input id="ebBillNumber" type="text" required placeholder="CSC-HAF-EB/NOV-2026-001"></label>
    <label>Date of Receipt<input id="ebReceiptDate" type="date" required></label>
    <label>Consumer Name<input id="ebConsumerName" type="text" required placeholder="Enter consumer full name"></label>
    <label>Parentage<input id="ebParentage" type="text" required placeholder="Enter father / spouse name"></label>
@@ -1114,7 +1114,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    <label>Minimum Total (₹)<input id="paidMin" type="number" min="0" step="0.01" placeholder="0"></label>
    <label>Maximum Total (₹)<input id="paidMax" type="number" min="0" step="0.01" placeholder="Any"></label>
   </div>
-  <div class="toolbar-actions"><button type="button" class="back" id="paidClear">Clear Filters</button><button type="button" class="back" id="paidSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="paidDeleteSelected" disabled>🗑️ Delete Selected (<span id="paidSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="elec">📥 Import Excel</button><button type="button" class="primary" id="paidExcel">Export Excel</button><button type="button" class="primary" id="paidPdf">Export PDF</button></div>
+  <div class="toolbar-actions"><button type="button" class="back" id="paidClear">Clear Filters</button><button type="button" class="back" id="paidSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="paidDeleteSelected" disabled>🗑️ Delete Selected (<span id="paidSelectedCount">0</span>)</button><button type="button" class="mini-action receipt" id="paidCalcSelected" style="padding:8px 12px;border-radius:10px">🧮 Auto Calculation of Selected Bills</button><button type="button" class="dbms-import-btn" data-open-import="elec">📥 Import Excel</button><button type="button" class="primary" id="paidExcel">Export Excel</button><button type="button" class="primary" id="paidPdf">Export PDF</button></div>
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="paidSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="paidRows"></tbody></table></div>
  <div class="records-summary" id="paidSummary"></div>
@@ -1133,7 +1133,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    <label>Minimum Total (₹)<input id="pendingMin" type="number" min="0" step="0.01" placeholder="0"></label>
    <label>Maximum Total (₹)<input id="pendingMax" type="number" min="0" step="0.01" placeholder="Any"></label>
   </div>
-  <div class="toolbar-actions"><button type="button" class="back" id="pendingClear">Clear Filters</button><button type="button" class="back" id="pendingSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="pendingDeleteSelected" disabled>🗑️ Delete Selected (<span id="pendingSelectedCount">0</span>)</button><button type="button" class="dbms-import-btn" data-open-import="elec">📥 Import Excel</button><button type="button" class="primary" id="pendingExcel">Export Excel</button><button type="button" class="primary" id="pendingPdf">Export PDF</button></div>
+  <div class="toolbar-actions"><button type="button" class="back" id="pendingClear">Clear Filters</button><button type="button" class="back" id="pendingSelectAllBtn">Select All</button><button type="button" class="bulk-del-btn" id="pendingDeleteSelected" disabled>🗑️ Delete Selected (<span id="pendingSelectedCount">0</span>)</button><button type="button" class="mini-action receipt" id="pendingCalcSelected" style="padding:8px 12px;border-radius:10px">🧮 Auto Calculation of Selected Bills</button><button type="button" class="dbms-import-btn" data-open-import="elec">📥 Import Excel</button><button type="button" class="primary" id="pendingExcel">Export Excel</button><button type="button" class="primary" id="pendingPdf">Export PDF</button></div>
  </div>
  <div class="table-wrap"><table class="records-table bills-table"><thead><tr><th class="sel-col"><input type="checkbox" id="pendingSelectAll" aria-label="Select all visible bills"></th><th>S.No.</th><th>Receipt Date</th><th>Bill Number</th><th>Consumer Name</th><th>Parentage</th><th>Consumer ID</th><th>Installation ID</th><th>Amount</th><th>Charges</th><th>Total</th><th>Payment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="pendingRows"></tbody></table></div>
  <div class="records-summary" id="pendingSummary"></div>
@@ -3595,6 +3595,16 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  </div>
 </div>
 
+
+<div id="ebCalcModal" class="am-modal hidden" role="dialog" aria-modal="true">
+ <div class="am-modal-box" style="max-width:460px">
+  <h3 id="ebCalcTitle">Selected Bills Auto Calculation</h3>
+  <div id="ebCalcBody" style="display:flex;flex-direction:column;gap:10px;margin:14px 0;font-size:14px"></div>
+  <div style="display:flex;justify-content:flex-end">
+   <button type="button" class="primary" id="ebCalcClose">Close</button>
+  </div>
+ </div>
+</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -4051,7 +4061,7 @@ const ebStoreKey='dbms20_electricity_entries';
 let ebEditingBillNumber=null;
 function ebGetEntries(){try{return JSON.parse(localStorage.getItem(ebStoreKey)||'[]')}catch(e){return []}}
 function ebMonthCode(dateValue){const d=new Date(dateValue+'T00:00:00');return d.toLocaleString('en-US',{month:'short'}).toUpperCase()}
-function ebBillPrefix(dateValue){const d=new Date((dateValue||new Date().toISOString().slice(0,10))+'T00:00:00');const prev=new Date(d.getFullYear(),d.getMonth()-1,1);const mon=prev.toLocaleString('en-US',{month:'short'}).toUpperCase();return 'CSC-HAF-EB/'+mon+'/'+prev.getFullYear()+'/';}
+function ebBillPrefix(dateValue){const d=new Date((dateValue||new Date().toISOString().slice(0,10))+'T00:00:00');const prev=new Date(d.getFullYear(),d.getMonth()-1,1);const mon=prev.toLocaleString('en-US',{month:'short'}).toUpperCase();return 'CSC-HAF-EB/'+mon+'-'+prev.getFullYear()+'-';}
 function syncEbAdv(){
  if($('ebAdvSno')) $('ebAdvSno').textContent=$('ebSerial').value||'1';
  if($('ebAdvBillNo')) $('ebAdvBillNo').textContent=$('ebBillNumber').value||'CSC-HAF-EB';
@@ -4112,7 +4122,14 @@ prepareElectricityEntry();
 
 const ebMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function ebMonthKey(date){return date?date.slice(0,7):''}
-function ebMonthLabel(key){if(!key)return '';const [y,m]=key.split('-').map(Number);return ebMonths[m-1]+' '+y}
+const ebShortMons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function ebBillMonthKey(billNo, fallbackDate){
+ const s=String(billNo||'').toUpperCase();
+ const m=s.match(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[-\/](\d{4})\b/);
+ if(m){const idx=ebShortMons.indexOf(m[1])+1;return m[2]+'-'+String(idx).padStart(2,'0');}
+ return ebMonthKey(fallbackDate);
+}
+function ebMonthLabel(key){if(!key)return '';const [y,m]=key.split('-').map(Number);const mon=ebMonths[m-1]?ebMonths[m-1].slice(0,3):'';return mon+' '+y+' Bills'}
 function ebRowsFor(status){
  const prefix=status==='paid'?'paid':'pending';
  const month=$(prefix+'Month').value, yr=$(prefix+'Year')?$(prefix+'Year').value:'', query=$(prefix+'Search').value.trim().toLowerCase();
@@ -4121,7 +4138,7 @@ function ebRowsFor(status){
  const max=$(prefix+'Max').value===''?null:Number($(prefix+'Max').value);
  return ebGetEntries().filter(r=>{
   if(r.status!==(status==='paid'?'Paid':'Pending'))return false;
-  if(month&&ebMonthKey(r.receiptDate)!==month)return false;
+  if(month&&ebBillMonthKey(r.billNumber,r.receiptDate)!==month)return false;
   if(yr&&String(r.receiptDate||'').slice(0,4)!==yr)return false;
   if(from&&r.receiptDate<from)return false;if(to&&r.receiptDate>to)return false;
   if(min!==null&&Number(r.total)<min)return false;if(max!==null&&Number(r.total)>max)return false;
@@ -4164,7 +4181,7 @@ function renderElectricityRecords(status){
 }
 function populateElectricityMonths(status){
  const prefix=status==='paid'?'paid':'pending', select=$(prefix+'Month'), current=select.value;
- const months=[...new Set(ebGetEntries().filter(r=>r.status===(status==='paid'?'Paid':'Pending')).map(r=>ebMonthKey(r.receiptDate)).filter(Boolean))].sort().reverse();
+ const months=[...new Set(ebGetEntries().filter(r=>r.status===(status==='paid'?'Paid':'Pending')).map(r=>ebBillMonthKey(r.billNumber,r.receiptDate)).filter(Boolean))].sort().reverse();
  select.innerHTML='<option value="">All Months</option>'+months.map(k=>'<option value="'+k+'">'+ebMonthLabel(k)+'</option>').join('');
  if(months.includes(current))select.value=current;
 }
@@ -12337,6 +12354,42 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   if($('birthAppPdf')) $('birthAppPdf').addEventListener('click', ()=>exportBirthPdf(filteredApp(), 'Birth Certificates - Approved & Issued'));
 
   if(typeof refreshSubmoduleCounts==='function') refreshSubmoduleCounts();
+})();
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  if($('ebBillNumber')) $('ebBillNumber').addEventListener('input', ()=>{
+    if($('ebAdvBillNo')) $('ebAdvBillNo').textContent = $('ebBillNumber').value.trim() || 'CSC-HAF-EB';
+  });
+
+  function showCalcFor(prefix){
+    let entries = [];
+    try{ entries = JSON.parse(localStorage.getItem('dbms20_electricity_entries')||'[]'); }catch(e){ entries=[]; }
+    const checked = [...document.querySelectorAll('#'+prefix+'Rows .bill-select-cb:checked')].map(c=>decodeURIComponent(c.dataset.billId||''));
+    if(!checked.length){ alert('Please select at least one bill first.'); return; }
+    const idSet = new Set(checked);
+    const sel = entries.filter(r=>idSet.has(String(r.billNumber)));
+    let sumAmt = 0, sumChg = 0;
+    sel.forEach(r=>{
+      sumAmt += Number(r.amount) || 0;
+      sumChg += Number(r.charges) || 0;
+    });
+    const grand = sumAmt + sumChg;
+    const fmt = n => '₹' + n.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+    $('ebCalcTitle').textContent = `Auto Calculation (${sel.length} Selected ${prefix==='paid'?'Paid':'Pending'} Bill${sel.length===1?'':'s'})`;
+    $('ebCalcBody').innerHTML = `
+      <div style="display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0"><span>Selected Bills Count</span><strong>${sel.length}</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0"><span>Total Bill Amount</span><strong>${fmt(sumAmt)}</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0"><span>Total CSC Charges</span><strong>${fmt(sumChg)}</strong></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 14px;background:#ecfdf5;border-radius:10px;border:1px solid #86efac;color:#14532d;font-size:16px"><span><strong>Grand Total</strong> <small style="font-weight:600;color:#166534">(Amount + Charges)</small></span><strong>${fmt(grand)}</strong></div>
+    `;
+    $('ebCalcModal').classList.remove('hidden');
+  }
+
+  if($('pendingCalcSelected')) $('pendingCalcSelected').addEventListener('click', ()=>showCalcFor('pending'));
+  if($('paidCalcSelected')) $('paidCalcSelected').addEventListener('click', ()=>showCalcFor('paid'));
+  if($('ebCalcClose')) $('ebCalcClose').addEventListener('click', ()=>$('ebCalcModal').classList.add('hidden'));
 })();
 </script>
 </body></html>
