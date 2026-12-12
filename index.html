@@ -3636,6 +3636,190 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script>
+// === UNIVERSAL PROFESSIONAL CENTER-ALIGNED EXCEL & PDF EXPORTER ===
+window.dbmsProExcel = async function(opts){
+  const { title='Report', subtitle='Database Management System 2.0', sheetName='Report', fileName='Export.xlsx', headers=[], rows=[], colWidths=null, totalRow=null, currencyCols=[] } = opts || {};
+  if(!rows.length){ alert('No records to export with current filters.'); return; }
+  const escName = String(fileName || 'Export.xlsx').endsWith('.xlsx') ? fileName : (fileName + '.xlsx');
+  const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+  const colCount = Math.max(1, headers.length);
+  const colLetter = n => { let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
+
+  if(window.ExcelJS){
+    const wb = new ExcelJS.Workbook();
+    wb.creator = 'CSC Hafrada · Database Management System 2.0';
+    wb.created = new Date();
+    const ws = wb.addWorksheet(String(sheetName||'Report').replace(/[\[\]\*\?\/\\:]/g,'').slice(0,31) || 'Report');
+    ws.pageSetup = { orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 };
+
+    const lastCol = colLetter(colCount);
+    ws.mergeCells('A1:' + lastCol + '1');
+    const tCell = ws.getCell('A1');
+    tCell.value = 'CSC HAFRADA · KUPWARA — ' + String(title).toUpperCase();
+    tCell.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
+    tCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+    tCell.alignment = { vertical:'middle', horizontal:'center' };
+    ws.getRow(1).height = 30;
+
+    ws.mergeCells('A2:' + lastCol + '2');
+    const sCell = ws.getCell('A2');
+    sCell.value = `${subtitle}   •   Exported: ${dateStr}   •   Total Records: ${rows.length}`;
+    sCell.font = { name:'Calibri', size:10, bold:true, color:{argb:'FF12447E'} };
+    sCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEDF4FF'} };
+    sCell.alignment = { vertical:'middle', horizontal:'center' };
+    sCell.border = { bottom:{style:'thin',color:{argb:'FFBFDBFE'}} };
+    ws.getRow(2).height = 22;
+
+    const hr = ws.addRow(headers);
+    hr.height = 28;
+    hr.eachCell(c => {
+      c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FFFFFFFF'} };
+      c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF12447E'} };
+      c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
+      c.border = { top:{style:'thin',color:{argb:'FF93C5FD'}}, bottom:{style:'medium',color:{argb:'FF071B3B'}}, left:{style:'thin',color:{argb:'FF2B5C96'}}, right:{style:'thin',color:{argb:'FF2B5C96'}} };
+    });
+
+    const curSet = new Set(currencyCols || []);
+    const maxLens = headers.map(h => String(h||'').length);
+
+    rows.forEach((r, idx) => {
+      const arr = Array.isArray(r) ? r : headers.map(h => r[h] ?? '');
+      const row = ws.addRow(arr);
+      let maxLines = 1;
+      arr.forEach((val, ci) => {
+        const s = String(val ?? '');
+        maxLens[ci] = Math.max(maxLens[ci] || 10, Math.min(34, s.split('\n').reduce((m,ln)=>Math.max(m,ln.length),0)));
+        maxLines = Math.max(maxLines, s.split('\n').length);
+      });
+      row.height = Math.max(24, Math.min(54, maxLines * 15 + 8));
+      const bg = idx % 2 === 1 ? 'FFF8FAFC' : 'FFFFFFFF';
+      row.eachCell((c, colNum) => {
+        c.font = { name:'Calibri', size:10, bold:(colNum===1), color:{argb:'FF0F172A'} };
+        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:bg} };
+        c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
+        c.border = { top:{style:'thin',color:{argb:'FFE2E8F0'}}, bottom:{style:'thin',color:{argb:'FFE2E8F0'}}, left:{style:'thin',color:{argb:'FFE2E8F0'}}, right:{style:'thin',color:{argb:'FFE2E8F0'}} };
+        if(curSet.has(colNum)) c.numFmt = '₹#,##0.00';
+      });
+    });
+
+    if(totalRow && Array.isArray(totalRow)){
+      const tr = ws.addRow(totalRow);
+      tr.height = 26;
+      tr.eachCell((c, colNum) => {
+        c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FF0F2B4D'} };
+        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEAF6EF'} };
+        c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
+        c.border = { top:{style:'medium',color:{argb:'FF12447E'}}, bottom:{style:'medium',color:{argb:'FF12447E'}}, left:{style:'thin',color:{argb:'FFCBD5E1'}}, right:{style:'thin',color:{argb:'FFCBD5E1'}} };
+        if(curSet.has(colNum)) c.numFmt = '₹#,##0.00';
+      });
+    }
+
+    headers.forEach((_, i) => {
+      const w = (colWidths && colWidths[i]) ? colWidths[i] : Math.max(10, Math.min(34, (maxLens[i] || 12) + 4));
+      ws.getColumn(i + 1).width = w;
+    });
+    ws.views = [{ state:'frozen', ySplit:3 }];
+    ws.autoFilter = { from:{ row:3, column:1 }, to:{ row:3, column:colCount } };
+
+    const buf = await wb.xlsx.writeBuffer();
+    const url = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    const a = document.createElement('a'); a.href = url; a.download = escName; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    return;
+  }
+
+  if(window.XLSX){
+    const objs = rows.map(r => Array.isArray(r) ? Object.fromEntries(headers.map((h,i)=>[h, r[i]??''])) : r);
+    const ws = XLSX.utils.json_to_sheet(objs);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, String(sheetName||'Report').slice(0,31));
+    XLSX.writeFile(wb, escName);
+  }
+};
+
+window.dbmsProPdf = async function(opts){
+  const { title='Report', subtitle='Database Management System 2.0', fileName='Report.pdf', headers=[], rows=[], footerRow=null, perPage=20 } = opts || {};
+  if(!rows.length){ alert('No records to export with current filters.'); return; }
+  const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+  const timeStr = new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
+  const pdfName = String(fileName || 'Report.pdf').endsWith('.pdf') ? fileName : (fileName + '.pdf');
+
+  const buildPage = (chunk, pageNum, isLast) => `
+    <div style="width:1120px;background:#fff;padding:18px 20px;font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;box-sizing:border-box">
+      <div style="background:linear-gradient(110deg,#071b3b,#12447e);color:#fff;padding:14px 18px;border-radius:10px;border-bottom:3px solid #e9c879;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div>
+          <div style="font-size:10px;letter-spacing:1.4px;font-weight:800;color:#e9c879;text-transform:uppercase">CSC Hafrada · Kupwara · Official Report</div>
+          <div style="font-size:18px;font-weight:800;margin-top:3px">${esc(title)}</div>
+          <div style="font-size:11px;color:#dbeafe;margin-top:2px">${esc(subtitle)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="background:#e9c879;color:#071b3b;padding:4px 10px;border-radius:14px;font-size:10.5px;font-weight:800;display:inline-block">TOTAL RECORDS: ${rows.length}</div>
+          <div style="font-size:10.5px;color:#e2e8f0;margin-top:5px">Date: ${esc(dateStr)} · ${esc(timeStr)}</div>
+          <div style="font-size:10px;color:#cbd5e1;margin-top:2px">Page ${pageNum} of ${totalPages}</div>
+        </div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:10px;table-layout:auto">
+        <thead>
+          <tr style="background:#12447e;color:#fff">
+            ${headers.map(h=>`<th style="border:1px solid #2b5c96;padding:7px 5px;text-align:center;vertical-align:middle;font-weight:800;text-transform:uppercase;letter-spacing:.3px">${esc(h)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${chunk.map((r,idx)=>{
+            const arr = Array.isArray(r) ? r : headers.map(h => r[h] ?? '');
+            const bg = idx%2===1 ? '#f8fafc' : '#ffffff';
+            return `<tr style="background:${bg}">${arr.map((cell,ci)=>`<td style="border:1px solid #cbd5e1;padding:6px 5px;text-align:center;vertical-align:middle;${ci===0?'font-weight:800;color:#12447e':''}">${esc(cell===''||cell==null?'—':cell).replace(/\n/g,'<br>')}</td>`).join('')}</tr>`;
+          }).join('')}
+          ${isLast && footerRow ? `<tr style="background:#eaf6ef;font-weight:800;color:#0f2b4d">${footerRow.map(c=>`<td style="border:1.5px solid #12447e;padding:7px 5px;text-align:center;vertical-align:middle">${esc(c)}</td>`).join('')}</tr>` : ''}
+        </tbody>
+      </table>
+      <div style="margin-top:10px;padding-top:6px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:9.5px;color:#64748b">
+        <span>Database Management System 2.0 · CSC Hafrada, Kupwara</span>
+        <span>Computer-generated official report · Page ${pageNum} of ${totalPages}</span>
+      </div>
+    </div>`;
+
+  if(window.html2canvas && window.jspdf && window.jspdf.jsPDF){
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-99999px;top:0;z-index:-1';
+    document.body.appendChild(holder);
+    try{
+      for(let p=0, pg=1; p<rows.length; p+=perPage, pg++){
+        const chunk = rows.slice(p, p+perPage);
+        const isLast = (p+perPage) >= rows.length;
+        holder.innerHTML = buildPage(chunk, pg, isLast);
+        const canvas = await window.html2canvas(holder.firstElementChild, { scale:2, useCORS:true, backgroundColor:'#ffffff' });
+        const imgData = canvas.toDataURL('image/jpeg', 0.94);
+        if(p > 0) pdf.addPage();
+        const pageW = pdf.internal.pageSize.getWidth() - 10;
+        const pageH = pdf.internal.pageSize.getHeight() - 10;
+        const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+        pdf.addImage(imgData, 'JPEG', 5, 5, canvas.width * ratio, canvas.height * ratio);
+      }
+      pdf.save(pdfName);
+      return;
+    } finally {
+      holder.remove();
+    }
+  }
+
+  const w = window.open('','_blank'); if(!w){ alert('Please allow pop-ups to export PDF.'); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;font-family:'Segoe UI',Arial,sans-serif}</style></head><body>${buildPage(rows,1,true)}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  w.document.close();
+};
+
+window.dbmsCenterPdfWindow = function(w, html){
+  const centerCss = '<style>th,td,.tc{text-align:center!important;vertical-align:middle!important}table{border-collapse:collapse}th{background:#12447e!important;color:#fff!important}tbody tr:nth-child(even){background:#f8fafc!important}h2,h1{color:#071b3b}</style>';
+  const out = String(html).replace('</head>', centerCss + '</head>');
+  w.document.write(out);
+  w.document.close();
+};
+</script>
+<script>
 // Shared DOM helper must exist before all module event handlers initialize.
 const $=id=>document.getElementById(id);
 // Department-specific Excel import: New Labour Cards and Electricity Bills only.
@@ -3760,52 +3944,14 @@ function lcRender(status){const rows=lcGet().filter(r=>r.applicationStatus===sta
 function lcApprovedExportData(){return lcApprovedFiltered().map((r,i)=>({'S.No.':i+1,'Worker Name':r.workerName,'Parentage':r.parentage,'Full Address':r.address,'Mobile Number':r.mobile,'Application No.':r.applicationNo,'Application Status':r.applicationStatus||'Approved','Registration No.':r.registrationNo,'Date of Approval':r.approvalDate,'Received From':r.receivedFrom,'Payment Status':r.paymentStatus,'Entry Date':r.createdAt?new Date(r.createdAt).toLocaleDateString('en-GB'):'','Last Updated':r.updatedAt?new Date(r.updatedAt).toLocaleDateString('en-GB'):''}))}
 function lcDownloadCsv(data,name){const keys=Object.keys(data[0]),csv=[keys.join(','),...data.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('lcApprovedRows').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-approved-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcApprovedAction==='delete'){if(!confirm('Delete this approved labour card record? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRender('Approved');return}if(btn.dataset.lcApprovedAction==='edit'){lcEditingId=id;$('lcFileNo').value=r.fileNo||lcNextFileNo();$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value='Approved';$('lcProcessOption').value='';$('lcRevertedReason').value='';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing approved record. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
-$('lcApprovedExcel').addEventListener('click',()=>{const data=lcApprovedExportData();if(!data.length){alert('No approved records to export with the current filters.');return}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Approved Cards');XLSX.writeFile(wb,'Labour_Approved_Cards.xlsx')}else lcDownloadCsv(data,'Labour_Approved_Cards')});
-$('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered();if(!rows.length){alert('No approved records to export with the current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td><span class="lc-data-code">${lcEsc(r.applicationNo)}</span></td><td><span class="lc-data-chip status-approved">Approved</span></td><td><span class="lc-data-code">${lcEsc(r.registrationNo)}</span></td><td><span class="lc-data-date">${lcEsc(r.approvalDate)}</span></td><td>${lcEsc(r.receivedFrom)}</td><td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Approved Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 6px}p{margin:0 0 16px;color:#64748b;font-size:12px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #cbd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}img{border-radius:4px}@page{size:landscape;margin:10mm}
-/* Renewal Labour Cards: same premium data presentation as New Labour Cards */
-#renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
-#renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:9px 8px;line-height:1.35;border-bottom:1px solid #edf1f6;vertical-align:middle;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table tbody tr:nth-child(even),#renewalRenewedScreen .rl-data-table tbody tr:nth-child(even){background:#f8fafd}
-#renewalUnderProcessScreen .rl-data-table tbody tr:hover,#renewalRenewedScreen .rl-data-table tbody tr:hover{background:#edf5ff;box-shadow:inset 3px 0 #3977b8}
-#renewalUnderProcessScreen .rl-data-table td.address-cell,#renewalRenewedScreen .rl-data-table td.address-cell{white-space:normal;width:150px;min-width:120px;max-width:190px;overflow-wrap:anywhere}
-#renewalUnderProcessScreen .rl-data-table .lc-worker-photo,#renewalRenewedScreen .rl-data-table .lc-worker-photo{width:52px;height:52px;border-radius:11px;box-shadow:0 2px 7px #102b4d18}
-#renewalUnderProcessScreen .rl-data-table .lc-no-photo,#renewalRenewedScreen .rl-data-table .lc-no-photo{width:52px;height:52px;border-radius:11px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(4),#renewalRenewedScreen .rl-data-table td:nth-child(4){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(7),#renewalRenewedScreen .rl-data-table td:nth-child(7){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(8),#renewalRenewedScreen .rl-data-table td:nth-child(8){min-width:110px;font-weight:700}
-#renewalUnderProcessScreen .rl-data-table .row-actions,#renewalRenewedScreen .rl-data-table .row-actions{display:flex;flex-direction:column;gap:6px;min-width:124px}
-#renewalUnderProcessScreen .lc-stage-tab,#renewalRenewedScreen .lc-stage-tab{box-shadow:0 2px 8px #102b4d0a}
-#renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
-@media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
-
-</style></head><body><h2>New Labour Cards – Approved Cards</h2><p>Exported on ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Registration No.</th><th>Approval Date</th><th>Received From</th><th>Payment Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script>
-
-</body></html>`);w.document.close()});
+$('lcApprovedExcel').addEventListener('click',()=>{const data=lcApprovedExportData();if(!data.length){alert('No approved records to export with the current filters.');return}const hdr=Object.keys(data[0]);window.dbmsProExcel({title:'New Labour Cards — Approved Cards',subtitle:'JKBOCW Approved Applications',sheetName:'Approved Cards',fileName:'Labour_Approved_Cards.xlsx',headers:hdr,rows:data});});
+$('lcApprovedPdf').addEventListener('click',()=>{const rows=lcApprovedFiltered();if(!rows.length){alert('No approved records to export with the current filters.');return}const hdr=['S.No.','Worker Name','Parentage','Address','Mobile','Application No.','Status','Registration No.','Approval Date','Received From','Payment'];const bodyRows=rows.map((r,i)=>[i+1,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,'Approved',r.registrationNo,r.approvalDate,r.receivedFrom,r.paymentStatus]);window.dbmsProPdf({title:'New Labour Cards — Approved Cards',subtitle:'JKBOCW Approved Applications',fileName:'Labour_Approved_Cards.pdf',headers:hdr,rows:bodyRows});});
 function lcActivateProcessStage(name){const stageName=name||'Not Submitted';lcActiveProcessOption=stageName;document.querySelectorAll('[data-lc-stage]').forEach(t=>t.classList.toggle('active',t.dataset.lcStage===stageName));document.querySelectorAll('.lc-process-column').forEach(col=>col.classList.add('hidden'));const clsMap={'Not Submitted':'.notsubmitted-column','Reverted':'.reverted-column','at ALC Panel':'.atalcpanel-column','Pending at LI':'.pendingli-column','Pending at LO':'.pendinglo-column','Verified by LI/LO – ALC Pending':'.pendingalc-column','ALL':'.all-column'};const el=document.querySelector(clsMap[stageName]||'.notsubmitted-column');if(el)el.classList.remove('hidden')}
 document.querySelectorAll('[data-lc-stage]').forEach(tab=>tab.addEventListener('click',()=>lcActivateProcessStage(tab.dataset.lcStage)));
 lcProcessStages.forEach(stage=>{[stage.search,stage.source,stage.payment,stage.year,stage.from,stage.to].forEach(id=>$(id)&&$(id).addEventListener(id===stage.search?'input':'change',lcRenderProcess))});
 document.querySelectorAll('[data-lc-clear]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcClear);[st.search,st.source,st.payment,st.year,st.from,st.to].forEach(id=>{if($(id))$(id).value=''});lcRenderProcess()}));
-document.querySelectorAll('[data-lc-excel]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcExcel),data=lcProcessExport(st);if(!data.length){alert('No records to export in this column.');return}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,st.name.slice(0,31));XLSX.writeFile(wb,'Labour_'+st.key+'.xlsx')}else lcDownloadCsv(data,'Labour_'+st.key)}));
-document.querySelectorAll('[data-lc-pdf]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcPdf),rows=lcProcessFilteredFor(st);if(!rows.length){alert('No records to export in this column.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${lcEsc(r.workerName)}</td><td>${lcEsc(r.parentage)}</td><td>${lcEsc(r.address)}</td><td>${lcEsc(r.mobile)}</td><td>${lcEsc(r.applicationNo)}</td><td>${lcEsc(r.processOption?lcNormStage(r.processOption):st.name)}</td><td>${lcEsc(r.receivedFrom)}</td>${st.name==='Reverted'?`<td>${lcEsc(r.revertedReason||'—')}</td>`:''}<td>${lcEsc(r.paymentStatus)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>${lcEsc(st.name)}</title><style>body{font-family:Arial;padding:18px}table{width:100%;border-collapse:collapse;font-size:9px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left}th{background:#eef2f7}@page{size:landscape;margin:10mm}
-/* Renewal Labour Cards: same premium data presentation as New Labour Cards */
-#renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
-#renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:9px 8px;line-height:1.35;border-bottom:1px solid #edf1f6;vertical-align:middle;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table tbody tr:nth-child(even),#renewalRenewedScreen .rl-data-table tbody tr:nth-child(even){background:#f8fafd}
-#renewalUnderProcessScreen .rl-data-table tbody tr:hover,#renewalRenewedScreen .rl-data-table tbody tr:hover{background:#edf5ff;box-shadow:inset 3px 0 #3977b8}
-#renewalUnderProcessScreen .rl-data-table td.address-cell,#renewalRenewedScreen .rl-data-table td.address-cell{white-space:normal;width:150px;min-width:120px;max-width:190px;overflow-wrap:anywhere}
-#renewalUnderProcessScreen .rl-data-table .lc-worker-photo,#renewalRenewedScreen .rl-data-table .lc-worker-photo{width:52px;height:52px;border-radius:11px;box-shadow:0 2px 7px #102b4d18}
-#renewalUnderProcessScreen .rl-data-table .lc-no-photo,#renewalRenewedScreen .rl-data-table .lc-no-photo{width:52px;height:52px;border-radius:11px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(4),#renewalRenewedScreen .rl-data-table td:nth-child(4){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(7),#renewalRenewedScreen .rl-data-table td:nth-child(7){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(8),#renewalRenewedScreen .rl-data-table td:nth-child(8){min-width:110px;font-weight:700}
-#renewalUnderProcessScreen .rl-data-table .row-actions,#renewalRenewedScreen .rl-data-table .row-actions{display:flex;flex-direction:column;gap:6px;min-width:124px}
-#renewalUnderProcessScreen .lc-stage-tab,#renewalRenewedScreen .lc-stage-tab{box-shadow:0 2px 8px #102b4d0a}
-#renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
-@media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
-
-</style></head><body><h2>New Labour Cards – ${lcEsc(st.name)}</h2><p>Exported ${new Date().toLocaleDateString('en-GB')} · ${rows.length} records</p><table><thead><tr><th>S.No.</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Mobile</th><th>Application No.</th><th>Application Status</th><th>Received From</th>${st.name==='Reverted'?'<th>Reverted Reason</th>':''}<th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}));
+document.querySelectorAll('[data-lc-excel]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcExcel),data=lcProcessExport(st);if(!data.length){alert('No records to export in this column.');return}const hdr=Object.keys(data[0]);window.dbmsProExcel({title:'New Labour Cards — '+st.name,subtitle:'Under Process Applications',sheetName:st.name,fileName:'Labour_'+st.key+'.xlsx',headers:hdr,rows:data});}));
+document.querySelectorAll('[data-lc-pdf]').forEach(b=>b.addEventListener('click',()=>{const st=lcProcessStages.find(x=>x.name===b.dataset.lcPdf),rows=lcProcessFilteredFor(st);if(!rows.length){alert('No records to export in this column.');return}const hdr=st.name==='Reverted'?['S.No.','Worker Name','Parentage','Address','Mobile','Application No.','Stage','Received From','Reverted Reason','Payment']:['S.No.','Worker Name','Parentage','Address','Mobile','Application No.','Stage','Received From','Payment'];const bodyRows=rows.map((r,i)=>st.name==='Reverted'?[i+1,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,lcNormStage(r.processOption),r.receivedFrom,r.revertedReason||'—',r.paymentStatus]:[i+1,r.workerName,r.parentage,r.address,r.mobile,r.applicationNo,lcNormStage(r.processOption),r.receivedFrom,r.paymentStatus]);window.dbmsProPdf({title:'New Labour Cards — '+st.name,subtitle:'Under Process Applications',fileName:'Labour_'+st.key+'.pdf',headers:hdr,rows:bodyRows});}));
 document.querySelector('.lc-process-board').addEventListener('click',e=>{const btn=e.target.closest('[data-lc-action]');if(!btn)return;const id=Number(btn.dataset.id),rows=lcGet(),r=rows.find(x=>x.id===id);if(!r)return;if(btn.dataset.lcAction==='delete'){if(!confirm('Delete this labour card application? This action cannot be undone.'))return;lcSave(rows.filter(x=>x.id!==id));lcRenderProcess();return}if(btn.dataset.lcAction==='submit'){window.lcPendingSubmitId=id;$('lcSubmitInfo').innerHTML=`<strong>${lcEsc(r.fileNo||'')}</strong> · ${lcEsc(r.workerName)}<div style="margin-top:6px"><a href="${LC_PORTAL_URL}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;$('lcSubmitAppSuffix').value=String(r.applicationNo||'').replace(/^APPN(?:170)?/i,'');$('lcSubmitDate').value=r.submissionDate||new Date().toISOString().slice(0,10);if(window.dbmsInitSubmitChoice)window.dbmsInitSubmitChoice('lcSubmitModal',LC_PORTAL_URL,'JKBOCW');$('lcSubmitModal').classList.remove('hidden');$('lcSubmitAppSuffix').focus();return}if(btn.dataset.lcAction==='advance'){r.processOption=btn.dataset.next||'at ALC Panel';r.applicationStatus='Under Process';r.updatedAt=new Date().toISOString();lcSave(rows);lcRenderProcess();return}if(btn.dataset.lcAction==='revert'){window.lcPendingRevertId=id;$('lcRevertInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcRevertReasonInput').value=r.revertedReason||'';$('lcRevertModal').classList.remove('hidden');$('lcRevertReasonInput').focus();return}if(btn.dataset.lcAction==='approve'){window.lcPendingApproveId=id;$('lcApproveInfo').textContent=`${r.workerName} (${r.applicationNo})`;$('lcApproveRegSuffix').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApproveDate').value=r.approvalDate||new Date().toISOString().slice(0,10);$('lcApproveModal').classList.remove('hidden');$('lcApproveRegSuffix').focus();return}if(btn.dataset.lcAction==='edit'){lcEditingId=id;$('lcWorkerName').value=r.workerName||'';$('lcParentage').value=r.parentage||'';$('lcAddress').value=r.address||'';$('lcMobile').value=r.mobile||'';const recFrom=String(r.receivedFrom||'');if(recFrom.startsWith('Other Cyber Cafe')){$('lcReceivedFrom').value='Other Cyber Cafe';$('lcOtherCafeWrap').classList.remove('hidden');$('lcOtherCafe').value=recFrom.replace(/^Other Cyber Cafe\s*-\s*/,'')}else{$('lcReceivedFrom').value=recFrom;$('lcOtherCafeWrap').classList.add('hidden')}$('lcApplicationStatus').value=r.applicationStatus;$('lcProcessOption').value=r.processOption||'';$('lcRevertedReason').value=r.revertedReason||'';$('lcRegistrationNo').value=String(r.registrationNo||'').replace(/^JK01170/i,'');$('lcApprovalDate').value=r.approvalDate||'';$('lcPaymentStatus').value=r.paymentStatus||'';lcShowPhotoPreview(r.photograph||'',r.photographName||'Existing worker photograph');lcToggleFields();$('lcSaveButton').textContent='Update Entry';$('lcFormMessage').textContent='Editing existing application. Leave photograph empty to keep the current photograph.';$('lcFormMessage').style.display='block';show('labourEntryScreen')}});
 ['lcApprovedSearch','lcApprovedSource','lcApprovedPayment','lcApprovedFrom','lcApprovedTo'].forEach(id=>$(id).addEventListener(id==='lcApprovedSearch'?'input':'change',()=>lcRender('Approved')));
 $('lcApprovedClear').addEventListener('click',()=>{['lcApprovedSearch','lcApprovedSource','lcApprovedPayment','lcApprovedFrom','lcApprovedTo'].forEach(id=>$(id).value='');lcRender('Approved')});
@@ -3893,39 +4039,17 @@ function render(kind){const rows=filtered(kind),body=$r(kind==='process'?'rlProc
  async function csv(kind){
   const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}
   const name=kind==='process'?'Renewal_Under_Process':'Renewed_Labour_Cards';
-  const headers=['S.No.','Worker Name','Parentage/Spouse Name','Full Address','Registration Number','Registered Mobile Number','Renewal Years','Renewal Fee (₹)','Application Status','Process Status','Renewal Upto','Received From','Payment Status'];
-  if(window.ExcelJS){
-   try{
-    const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(kind==='process'?'Under Process':'Renewed Cards');
-    ws.columns=[{width:8},{width:24},{width:24},{width:32},{width:20},{width:16},{width:14},{width:16},{width:18},{width:22},{width:16},{width:22},{width:16}];
-    ws.addRow(headers);ws.getRow(1).height=28;ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF174A7E'}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true}});
-    rows.forEach((r,i)=>{const row=ws.addRow([i+1,r.workerName,r.parentage,r.address,r.registration,r.mobile,`${r.years} ${r.years===1?'Year':'Years'}`,r.fee,r.status,r.processOption?normStage(r.processOption):'',dateFmt(r.renewalUpto),r.receivedFrom,r.payment]);row.height=24;row.alignment={vertical:'middle',wrapText:true};row.eachCell(c=>{c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}}});});
-    ws.views=[{state:'frozen',ySplit:1}];ws.autoFilter={from:'A1',to:'M1'};
-    const buf=await wb.xlsx.writeBuffer(),blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return;
-   }catch(err){console.error('Photo Excel export failed',err);alert('Photo-enabled Excel export could not be generated. Please use Export PDF for photographs.');}
-  }
-  if(window.XLSX){const data=rows.map((r,i)=>({'S.No.':i+1,'Worker Name':r.workerName,'Parentage/Spouse Name':r.parentage,'Full Address':r.address,'Registration Number':r.registration,'Registered Mobile Number':r.mobile,'Renewal Years':r.years,'Renewal Fee':r.fee,'Application Status':r.status,'Process Status':r.processOption?normStage(r.processOption):'','Renewal Upto':dateFmt(r.renewalUpto),'Received From':r.receivedFrom,'Payment Status':r.payment}));const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,kind==='process'?'Under Process':'Renewed Cards');XLSX.writeFile(wb,name+'.xlsx');return}
-  alert('Excel export library is not available. Please check internet connection.');
+  const headers=['S.No.','Worker Name','Parentage/Spouse Name','Full Address','Registration Number','Registered Mobile','Renewal Years','Renewal Fee (₹)','Application Status','Process Status','Renewal Upto','Received From','Payment Status'];
+  const dataRows=rows.map((r,i)=>[i+1,r.workerName,r.parentage,r.address,r.registration,r.mobile,`${r.years} ${r.years===1?'Year':'Years'}`,Number(r.fee||0),r.status,r.processOption?normStage(r.processOption):'',dateFmt(r.renewalUpto),r.receivedFrom,r.payment]);
+  await window.dbmsProExcel({title:'Renewal Labour Cards — '+(kind==='process'?'Under Process':'Renewed Cards'),subtitle:'JKBOCW Renewal Records',sheetName:kind==='process'?'Under Process':'Renewed Cards',fileName:name+'.xlsx',headers,rows:dataRows,currencyCols:[8]});
  }
- function pdf(kind){const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to export PDF.');return}const head=kind==='process'?'Process Status':'Renewal Upto';const body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.workerName)}</td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.registration)}</td><td>${esc(r.mobile)}</td><td>${r.years}</td><td>₹${r.fee}</td><td>${esc(kind==='process'?normStage(r.processOption):dateFmt(r.renewalUpto))}</td><td>${esc(r.receivedFrom)}</td><td>${esc(r.payment)}</td></tr>`).join('');w.document.write(`<!doctype html><html><head><title>Renewal Labour Cards</title><style>body{font-family:Arial;padding:18px;color:#17243a}h2{margin:0 0 5px}p{font-size:11px;color:#64748b;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:8px}th,td{border:1px solid #ccd5e1;padding:5px;text-align:left;vertical-align:middle}th{background:#eef2f7}.worker{width:48px;height:54px;object-fit:cover;border-radius:5px}.nophoto{color:#94a3b8;font-size:7px}@page{size:landscape;margin:8mm}tr{page-break-inside:avoid}
-/* Renewal Labour Cards: same premium data presentation as New Labour Cards */
-#renewalUnderProcessScreen .rl-data-table,#renewalRenewedScreen .rl-data-table{font-family:Inter,Arial,sans-serif;font-size:12px;color:#26364d;letter-spacing:.08px;width:max-content;min-width:100%;table-layout:auto;border-collapse:collapse}
-#renewalUnderProcessScreen .rl-data-table th,#renewalRenewedScreen .rl-data-table th{font-size:10px;text-transform:uppercase;letter-spacing:.045em;color:#52647c;background:linear-gradient(180deg,#f5f8fc,#eaf0f7);padding:10px 8px;border-bottom:1px solid #d9e3ef;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:9px 8px;line-height:1.35;border-bottom:1px solid #edf1f6;vertical-align:middle;white-space:nowrap}
-#renewalUnderProcessScreen .rl-data-table tbody tr:nth-child(even),#renewalRenewedScreen .rl-data-table tbody tr:nth-child(even){background:#f8fafd}
-#renewalUnderProcessScreen .rl-data-table tbody tr:hover,#renewalRenewedScreen .rl-data-table tbody tr:hover{background:#edf5ff;box-shadow:inset 3px 0 #3977b8}
-#renewalUnderProcessScreen .rl-data-table td.address-cell,#renewalRenewedScreen .rl-data-table td.address-cell{white-space:normal;width:150px;min-width:120px;max-width:190px;overflow-wrap:anywhere}
-#renewalUnderProcessScreen .rl-data-table .lc-worker-photo,#renewalRenewedScreen .rl-data-table .lc-worker-photo{width:52px;height:52px;border-radius:11px;box-shadow:0 2px 7px #102b4d18}
-#renewalUnderProcessScreen .rl-data-table .lc-no-photo,#renewalRenewedScreen .rl-data-table .lc-no-photo{width:52px;height:52px;border-radius:11px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(4),#renewalRenewedScreen .rl-data-table td:nth-child(4){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(7),#renewalRenewedScreen .rl-data-table td:nth-child(7){min-width:145px}
-#renewalUnderProcessScreen .rl-data-table td:nth-child(8),#renewalRenewedScreen .rl-data-table td:nth-child(8){min-width:110px;font-weight:700}
-#renewalUnderProcessScreen .rl-data-table .row-actions,#renewalRenewedScreen .rl-data-table .row-actions{display:flex;flex-direction:column;gap:6px;min-width:124px}
-#renewalUnderProcessScreen .lc-stage-tab,#renewalRenewedScreen .lc-stage-tab{box-shadow:0 2px 8px #102b4d0a}
-#renewalUnderProcessScreen .lc-stage-tab.active{box-shadow:0 5px 15px #183b6526}
-@media(max-width:650px){#renewalUnderProcessScreen .rl-data-table td,#renewalRenewedScreen .rl-data-table td{padding:10px 9px}}
-
-</style></head><body><h2>Renewal Labour Cards – ${kind==='process'?'Under Process':'Renewed Cards'}</h2><p>Exported records: ${rows.length}</p><table><thead><tr><th>S.No.</th><th>Worker</th><th>Parentage</th><th>Address</th><th>Registration</th><th>Mobile</th><th>Years</th><th>Fee</th><th>${head}</th><th>Received From</th><th>Payment</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>{setTimeout(()=>window.print(),500)}<\/script></body></html>`);w.document.close()}
+ function pdf(kind){
+  const rows=filtered(kind);if(!rows.length){alert('No records to export with current filters.');return}
+  const head=kind==='process'?'Process Status':'Renewal Upto';
+  const headers=['S.No.','Worker Name','Parentage','Address','Registration No.','Mobile','Years','Fee (₹)',head,'Received From','Payment'];
+  const dataRows=rows.map((r,i)=>[i+1,r.workerName,r.parentage,r.address,r.registration,r.mobile,r.years,'₹'+r.fee,kind==='process'?normStage(r.processOption):dateFmt(r.renewalUpto),r.receivedFrom,r.payment]);
+  window.dbmsProPdf({title:'Renewal Labour Cards — '+(kind==='process'?'Under Process':'Renewed Cards'),subtitle:'JKBOCW Renewal Records',fileName:(kind==='process'?'Renewal_Under_Process':'Renewed_Labour_Cards')+'.pdf',headers,rows:dataRows});
+ }
  document.addEventListener('click',e=>{const sub=e.target.closest('[data-rl-submit]'),adv=e.target.closest('[data-rl-advance]'),rev=e.target.closest('[data-rl-revert]'),ren=e.target.closest('[data-rl-renew]'),rcp=e.target.closest('[data-rl-receipt]'),ed=e.target.closest('[data-rl-edit]'),del=e.target.closest('[data-rl-delete]');if(rcp){const r=get().find(x=>x.id===Number(rcp.dataset.rlReceipt));if(r){const w=window.open('','_blank');if(w){const recNo='CSC-RL-'+String(r.id).slice(-6);w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Renewal Receipt - ${esc(r.workerName)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;background:#eef3f9;margin:0;padding:24px;color:#17243a}.receipt{max-width:680px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #071b3b1f;border:1px solid #d5e1ef}.top{background:linear-gradient(110deg,#071b3b,#12447e);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:20px;letter-spacing:.4px}.top p{margin:4px 0 0;font-size:11px;color:#cbd5e1}.tag{background:#e9c879;color:#071b3b;padding:6px 12px;border-radius:20px;font-weight:800;font-size:11px}.body{padding:24px 26px}.hdr-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2px solid #edf2f8;margin-bottom:16px}.photo{width:76px;height:76px;border-radius:12px;object-fit:cover;border:2px solid #cbd5e1}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:9px 8px;border-bottom:1px solid #edf2f8}td:first-child{color:#64748b;font-weight:700;width:40%}.tot{background:#f0f6ff;border:1px solid #cfe0f5;border-radius:12px;padding:14px 18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}.tot strong{font-size:22px;color:#12447e}.sign{display:flex;justify-content:space-between;margin-top:26px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:11px;color:#475569}.foot{background:#f8fafd;padding:12px 26px;font-size:11px;color:#64748b;text-align:center;border-top:1px solid #e2e8f0}@media print{body{background:#fff;padding:0}.receipt{box-shadow:none;border:1px solid #cbd5e1}}</style></head><body><div class="receipt"><div class="top"><div><h1>CSC HAFRADA · KUPWARA</h1><p>LABOUR DEPARTMENT · RENEWAL LABOUR CARD RECEIPT</p></div><div class="tag">RENEWED</div></div><div class="body"><div class="hdr-row"><div><div style="font-size:11px;color:#64748b;font-weight:700">RECEIPT NO.</div><div style="font-size:16px;font-weight:800;color:#12447e">${esc(recNo)}</div><div style="font-size:11px;color:#64748b;margin-top:4px">Issued: ${new Date().toLocaleDateString('en-GB')}</div></div>${r.photo?`<img class="photo" src="${r.photo}" alt="Worker">`:''}</div><table><tr><td>Worker Name</td><td><b>${esc(r.workerName)}</b></td></tr><tr><td>Parentage / Spouse</td><td>${esc(r.parentage)}</td></tr><tr><td>Address</td><td>${esc(r.address)}</td></tr><tr><td>Registration Number</td><td><b>${esc(r.registration)}</b></td></tr><tr><td>Registered Mobile</td><td>${esc(r.mobile)}</td></tr><tr><td>Renewal From</td><td>${esc(r.renewalFrom?dateFmt(r.renewalFrom):'—')}</td></tr><tr><td>Renewal Period</td><td>${r.years} ${r.years===1?'Year':'Years'}</td></tr><tr><td>Renewal Upto</td><td><b style="color:#15803d">${esc(dateFmt(r.renewalUpto))}</b></td></tr><tr><td>Received From</td><td>${esc(r.receivedFrom)}</td></tr><tr><td>Payment Status</td><td><b>${esc(r.payment)}</b></td></tr></table><div class="tot"><span>TOTAL RENEWAL FEE PAID</span><strong>₹${Number(r.fee||0).toFixed(2)}</strong></div><div class="sign"><div><b>Verified By:</b><br>Operator Hilal (Data Manager)</div><div style="text-align:right"><b>Authorized Seal &amp; Signature</b><br>CSC Village Level Entrepreneur</div></div></div><div class="foot">Thank you for using CSC Hafrada Services · Computer-generated official renewal receipt.</div></div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);w.document.close()}}return}if(rev){const r=get().find(x=>x.id===Number(rev.dataset.rlRevert));if(r){window.rlPendingRevertId=r.id;$('rlRevertInfo').textContent=`${r.workerName} (${r.registration})`;$('rlRevertReasonInput').value=r.revertedReason||'';$('rlRevertModal').classList.remove('hidden');$('rlRevertReasonInput').focus()}return}if(sub){const r=get().find(x=>x.id===Number(sub.dataset.rlSubmit));if(r){const pUrl='https://portal.jkbocw.gov.in/LoginGuest.aspx';window.rlPendingSubmitId=r.id;$('rlSubmitInfo').innerHTML=`<strong>${esc(r.fileNo||'')}</strong> · ${esc(r.workerName)} (${esc(r.registration)})<div style="margin-top:6px"><a href="${pUrl}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;$('rlSubmitDate').value=r.submissionDate||new Date().toISOString().slice(0,10);if(window.dbmsInitSubmitChoice)window.dbmsInitSubmitChoice('rlSubmitModal','https://portal.jkbocw.gov.in/LoginGuest.aspx','JKBOCW');$('rlSubmitModal').classList.remove('hidden')}return}if(adv){const rows=get(),r=rows.find(x=>x.id===Number(adv.dataset.id));if(r){r.processOption=adv.dataset.rlAdvance;r.status='Under Process';save(rows);render('process')}return}if(ren){const r=get().find(x=>x.id===Number(ren.dataset.rlRenew));if(r){window.rlPendingRenewId=r.id;$('rlRenewInfo').textContent=`${r.workerName} (${r.registration}) · ${r.years} Year(s)`;const autoUpto=calcUpto(r.renewalFrom||r.prevRenewalUpto,r.years);const dt=new Date();dt.setFullYear(dt.getFullYear()+Number(r.years||1));$('rlRenewUptoInput').value=r.renewalUpto||autoUpto||dt.toISOString().slice(0,10);$('rlRenewModal').classList.remove('hidden');$('rlRenewUptoInput').focus()}return}if(ed){const r=get().find(x=>x.id===Number(ed.dataset.rlEdit));if(r)openEdit(r)}if(del){const id=Number(del.dataset.rlDelete);if(!confirm('Delete this renewal record? This action cannot be undone.'))return;save(get().filter(x=>x.id!==id));render('process');render('renewed')}});
  $r('rlOpenAdd').addEventListener('click',()=>{reset();show('renewalEntryScreen')});$r('rlOpenProcess').addEventListener('click',()=>{render('process');show('renewalUnderProcessScreen')});$r('rlOpenRenewed').addEventListener('click',()=>{render('renewed');show('renewalRenewedScreen')});
  $r('rlBackDepartment').addEventListener('click',()=>show('labourScreen'));$r('rlEntryBack').addEventListener('click',()=>{reset();show('renewalLabourCardsScreen')});$r('rlProcessBack').addEventListener('click',()=>show('renewalLabourCardsScreen'));$r('rlRenewedBack').addEventListener('click',()=>show('renewalLabourCardsScreen'));
@@ -5725,6 +5849,11 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   function exportXlsx(rows, sheetName, filename){
     if(!rows.length){ showToast('amToast','No records to export.'); return; }
+    if(window.dbmsProExcel){
+      const hdr = Object.keys(rows[0]);
+      window.dbmsProExcel({ title:'Accounts Management — '+sheetName, subtitle:'CSC Hafrada Financial Ledger', sheetName, fileName:filename, headers:hdr, rows });
+      return;
+    }
     if(window.XLSX){
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
@@ -6753,7 +6882,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         row.eachCell((c, colNum)=>{
           c.font = { name:'Calibri', size:10, bold:(colNum===3||colNum===4||colNum===8), color:{argb:'FF17243A'} };
           c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:bg} };
-          c.alignment = { vertical:'middle', horizontal:(colNum===1||colNum===2||colNum===7||colNum===13||colNum===14)?'center':'left', wrapText:true };
+          c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
           c.border = { top:{style:'thin',color:{argb:'FFE2E8F0'}}, bottom:{style:'thin',color:{argb:'FFE2E8F0'}}, left:{style:'thin',color:{argb:'FFE2E8F0'}}, right:{style:'thin',color:{argb:'FFE2E8F0'}} };
         });
       });
@@ -6807,7 +6936,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td class="tc">${esc(r.renewalUpto||'—')}</td>
       </tr>`;
     }).join('');
-    w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Labour Scholarships – ${esc(titleLabel)}</title><style>
+    window.dbmsCenterPdfWindow(w,`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Labour Scholarships – ${esc(titleLabel)}</title><style>
       @page{size:A4 landscape;margin:10mm}
       body{font-family:'Segoe UI',Inter,Arial,sans-serif;color:#17243a;margin:0;font-size:12px;line-height:1.45}
       .hdr{background:#071b3b;color:#fff;padding:16px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -6833,7 +6962,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       <div class="foot"><span>Database Management System 2.0 · Kupwara</span><span>Prepared by Data Manager · CSC Hafrada</span></div>
       <script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
     </body></html>`);
-    w.document.close();
+    
   }
 
   let lspEditId = null;
@@ -7905,7 +8034,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         row.eachCell((c,col)=>{
           c.font = { name:'Calibri', size:10, bold:(col===3||col===10) };
           c.alignment = { vertical:'middle', horizontal:'center' };
-          c.border = { bottom:{style:'thin',color:{argb:'FFE2E8F0'}} };
+          c.border = { top:{style:'thin',color:{argb:'FFE2E8F0'}}, bottom:{style:'thin',color:{argb:'FFE2E8F0'}}, left:{style:'thin',color:{argb:'FFE2E8F0'}}, right:{style:'thin',color:{argb:'FFE2E8F0'}} };
           if(col>=8 && col<=10) c.numFmt = '₹#,##0.00';
         });
       });
@@ -8796,7 +8925,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         const ms = r.members || [];
         const row = ws.addRow([i+1, r.fileNo, r.year, r.workerName, r.parentage, r.regNo, r.mobile, r.appliedFor||'1 Member', ms.map((m,k)=>`${ms.length>1?(k+1)+'. ':''}${m.name}`).join('\n'), ms.map(m=>m.relation).join('\n'), ms.map(m=>m.marriageDate||'—').join('\n'), ms.map(m=>m.status).join('\n'), r.paymentStatus, r.renewalUpto||'—']);
         row.height = ms.length>1 ? 38 : 24;
-        row.eachCell(c=>{ c.alignment={vertical:'middle',wrapText:true}; c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
+        row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
       });
       [7,22,8,20,18,16,13,12,24,13,14,22,12,14].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
@@ -8818,8 +8947,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const st = fn => ms.map((m,k)=>`<div class="st-item">${fn(m,k)}</div>`).join('');
       return `<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td><b>${esc(r.workerName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.regNo)}</td><td class="tc">${esc(r.mobile)}</td><td class="tc">${esc(r.appliedFor||'1 Member')}</td><td>${st((m,k)=>`<b>${ms.length>1?(k+1)+'. ':''}${esc(m.name)}</b>`)}</td><td>${st(m=>esc(m.relation))}</td><td class="tc">${st(m=>esc(m.marriageDate||'—'))}</td><td>${st(m=>esc(m.status))}</td><td class="tc">${esc(r.paymentStatus)}</td><td class="tc">${esc(r.renewalUpto||'—')}</td></tr>`;
     }).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Labour Marriage Assistance - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}.st-item+.st-item{border-top:1.5px dashed #94a3b8;margin-top:8px;padding-top:8px}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-    w.document.close();
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>Labour Marriage Assistance - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}.st-item+.st-item{border-top:1.5px dashed #94a3b8;margin-top:8px;padding-top:8px}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    
   }
 
   $('lmaForm').addEventListener('submit', e=>{
@@ -9271,7 +9400,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{
         const row = ws.addRow([i+1, r.fileNo, r.year, r.appNo||'—', r.brideName, r.fatherName, r.address, r.marriageDate||'—', r.bankAcc, r.sanctionDate||r.subDate||'—', r.status]);
-        row.height = 22; row.eachCell(c=>{ c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
+        row.height = 24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
       });
       [7,24,8,16,22,20,26,14,20,16,28].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
@@ -9287,8 +9416,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.appNo||'—')}</td><td><b>${esc(r.brideName)}</b></td><td>${esc(r.fatherName)}</td><td>${esc(r.address)}</td><td class="tc">${esc(r.marriageDate||'—')}</td><td><code>${esc(r.bankAcc)}</code></td><td>${esc(r.status)}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>SMAS - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — SOCIAL WELFARE MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Address</th><th>Marriage Date</th><th>Bank Account</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-    w.document.close();
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>SMAS - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — SOCIAL WELFARE MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Address</th><th>Marriage Date</th><th>Bank Account</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    
   }
 
   $('smasForm').addEventListener('submit', e=>{
@@ -9705,7 +9834,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{
         const row = ws.addRow([i+1, r.fileNo, r.year, r.refNo||'—', r.name, r.parentage, r.address, r.category, r.sanctionDate||r.subDate||'—', r.status]);
-        row.height = 22; row.eachCell(c=>{ c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
+        row.height = 24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
       });
       [7,24,8,18,22,22,26,18,16,26].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
@@ -9721,8 +9850,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.refNo||'—')}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.category)}</td><td class="tc">${esc(r.sanctionDate||r.subDate||'—')}</td><td>${esc(r.status)}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>OAP Pension - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — OLD AGE PENSION SCHEME (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Date</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-    w.document.close();
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>OAP Pension - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — OLD AGE PENSION SCHEME (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Date</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    
   }
 
   $('oapForm').addEventListener('submit', e=>{
@@ -10147,7 +10276,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','PAN No.','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Status']);
       hr.height = 24;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
-      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.panNo||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category,r.status]); row.height=22; row.eachCell(c=>{c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}};}); });
+      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.panNo||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
       [7,24,8,18,14,22,20,20,16,16,14,24,24,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
       const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=fname; a.click(); return;
@@ -10162,8 +10291,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.panNo||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.mobile||'—')}</td><td>${esc(r.portal)}<br><small>${esc(r.category)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-    w.document.close();
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    
   }
 
   $('panNewForm').addEventListener('submit', e=>{
@@ -10572,7 +10701,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','Existing PAN','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Correction Type','Status']);
       hr.height = 24;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
-      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.oldPan||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category||'—',r.corrType,r.status]); row.height=22; row.eachCell(c=>{c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}};}); });
+      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.oldPan||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category||'—',r.corrType,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
       [7,24,8,18,14,22,20,20,16,16,14,24,22,22,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
       const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=fname; a.click(); return;
@@ -10587,8 +10716,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.oldPan||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.corrType)}</td><td>${esc(r.mobile||'—')}<br><small>${esc(r.portal)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-    w.document.close();
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    
   }
 
   $('panCorrForm').addEventListener('submit', e=>{
@@ -11185,35 +11314,10 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function exportExcel(rows, label){
-    if(typeof XLSX === 'undefined'){
-      exportCsv(rows, label);
-      return;
-    }
-    const data = rows.map(r => ({
-      'File No': r.fileNo,
-      'Year': r.year || '',
-      'Application No': r.appNo || '',
-      'Certificate No': r.certNo || '',
-      'Status': r.status,
-      'Entry Date': fmtDob(r.entryDate),
-      'Submission Date': fmtDob(r.subDate),
-      'Issue Date': fmtDob(r.issueDate),
-      'Applicant Name': r.name,
-      "Father's Name": r.father,
-      "Mother's Name": r.mother,
-      'DOB': fmtDob(r.dob),
-      'Aadhar Number': r.aadhar,
-      'Mobile Number': r.mobile,
-      'Tehsil': r.tehsil,
-      'Village / Halqa': r.village,
-      'Full Address': r.address,
-      'Received From': r.receivedFrom || 'Direct Applicant',
-      'Remarks': r.remarks || ''
-    }));
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, cfg().short.slice(0,30));
-    XLSX.writeFile(wb, `${cfg().key}_${label}_${todayStr()}.xlsx`);
+    if(!rows.length){ alert('No records to export.'); return; }
+    const headers = ['File No','Year','Application No','Certificate No','Status','Entry Date','Submission Date','Issue Date','Applicant Name',"Father's Name","Mother's Name",'DOB','Aadhar Number','Mobile Number','Tehsil','Village / Halqa','Full Address','Received From','Remarks'];
+    const dataRows = rows.map(r => [r.fileNo, r.year||'', r.appNo||'', r.certNo||'', r.status, fmtDob(r.entryDate), fmtDob(r.subDate), fmtDob(r.issueDate), r.name, r.father, r.mother, fmtDob(r.dob), r.aadhar, r.mobile, r.tehsil, r.village, r.address, r.receivedFrom||'Direct Applicant', r.remarks||'']);
+    window.dbmsProExcel({ title:'Revenue Department — '+cfg().short+' ('+label.replace(/_/g,' ').toUpperCase()+')', subtitle:'JanSugam Revenue Records', sheetName:cfg().short, fileName:`${cfg().key}_${label}_${todayStr()}.xlsx`, headers, rows:dataRows });
   }
 
   function exportCsv(rows, label){
@@ -11230,23 +11334,10 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function printTable(rows, title){
-    const w = window.open('', '_blank', 'width=1050,height=700');
-    if(!w) return;
-    const body = rows.map(r => `<tr>
-      <td>${esc(r.fileNo)}</td><td>${esc(r.appNo||'—')}</td><td>${esc(r.certNo||'—')}</td>
-      <td>${esc(r.name)}</td><td>${esc(r.father)}</td><td>${esc(r.mother)}</td>
-      <td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhar)}</td><td>${esc(r.mobile)}</td>
-      <td>${esc(r.tehsil)} / ${esc(r.village)}</td><td>${esc(r.status)}</td>
-    </tr>`).join('');
-    w.document.write(`<!doctype html><html><head><title>${esc(title)}</title><style>
-      body{font-family:Arial,sans-serif;padding:18px} h2{color:#12447e;margin:0 0 12px}
-      table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
-      th{background:#f1f5f9} @media print{button{display:none}}
-    </style></head><body><h2>CSC Hafrada · ${esc(cfg().short)} — ${esc(title)}</h2>
-      <table><thead><tr><th>File No</th><th>App No</th><th>Cert No</th><th>Name</th><th>Father</th><th>Mother</th><th>DOB</th><th>Aadhar</th><th>Mobile</th><th>Tehsil / Village</th><th>Status</th></tr></thead><tbody>${body}</tbody></table>
-      <div style="margin-top:12px"><button onclick="window.print()">Print / Save PDF</button></div>
-    </body></html>`);
-    w.document.close();
+    if(!rows.length){ alert('No records to export.'); return; }
+    const headers = ['S.No.','File No','App No','Cert No','Applicant Name',"Father's Name","Mother's Name",'DOB','Aadhar','Mobile','Tehsil / Village','Status'];
+    const dataRows = rows.map((r,i)=>[i+1, r.fileNo, r.appNo||'—', r.certNo||'—', r.name, r.father, r.mother, fmtDob(r.dob), r.aadhar, r.mobile, `${r.tehsil} / ${r.village}`, r.status]);
+    window.dbmsProPdf({ title:cfg().short+' — '+title, subtitle:'Revenue Department · JanSugam Portal', fileName:`${cfg().key}_${title.replace(/[^a-z0-9]+/gi,'_')}.pdf`, headers, rows:dataRows });
   }
 
   function normDate(v){
@@ -12062,32 +12153,18 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   if($('rlExpiredExcel')) $('rlExpiredExcel').addEventListener('click', ()=>{
     const rows = getFilteredExpired();
-    if(!rows.length || !window.XLSX){ alert('No expired records to export.'); return; }
-    const data = rows.map((r,i)=>({
-      'S.No.': i+1,
-      'File No': r.fileNo||'',
-      'Worker Name': r.workerName||'',
-      'Parentage/Spouse': r.parentage||'',
-      'Full Address': r.address||'',
-      'Registration Number': r.registration||'',
-      'Mobile': r.mobile||'',
-      'Expired From': r.sourceType||'Renewed Card',
-      'Expiry / Renewal Upto': fmtDmy(r.renewalUpto),
-      'Received From': r.receivedFrom||''
-    }));
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Expired Labour Cards');
-    XLSX.writeFile(wb, 'Expired_Labour_Card_Renewals.xlsx');
+    if(!rows.length){ alert('No expired records to export.'); return; }
+    const headers = ['S.No.','Worker Name','Parentage/Spouse','Full Address','Registration Number','Mobile','Expired From','Expiry / Renewal Upto','Received From'];
+    const dataRows = rows.map((r,i)=>[i+1, r.workerName||'', r.parentage||'', r.address||'', r.registration||'', r.mobile||'', r.sourceType||'Renewed Card', fmtDmy(r.renewalUpto), r.receivedFrom||'']);
+    window.dbmsProExcel({ title:'Expired Labour Card Renewals', subtitle:'Renewal Action Required', sheetName:'Expired Labour Cards', fileName:'Expired_Labour_Card_Renewals.xlsx', headers, rows:dataRows });
   });
 
   if($('rlExpiredPdf')) $('rlExpiredPdf').addEventListener('click', ()=>{
     const rows = getFilteredExpired();
     if(!rows.length){ alert('No expired records to export.'); return; }
-    const w = window.open('', '_blank', 'width=1100,height=780');
-    if(!w){ alert('Allow pop-ups to print PDF.'); return; }
-    w.document.write(`<!doctype html><html><head><title>Expired Labour Card Renewals</title><style>body{font-family:Arial,sans-serif;padding:16px}h2{margin:0 0 10px;color:#0f2b4d}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}th{background:#eef2f7}@page{size:landscape;margin:8mm}</style></head><body><h2>Expired Labour Card Renewals (${rows.length})</h2><table><thead><tr><th>S.No.</th><th>Worker Name</th><th>Parentage/Spouse</th><th>Full Address</th><th>Registration No.</th><th>Mobile</th><th>Expired From</th><th>Expiry / Renewal Upto</th><th>Received From</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.workerName)}</td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.registration)}</td><td>${esc(r.mobile)}</td><td>${esc(r.sourceType||'Renewed Card')}</td><td>${esc(fmtDmy(r.renewalUpto))}</td><td>${esc(r.receivedFrom)}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
-    w.document.close();
+    const headers = ['S.No.','Worker Name','Parentage/Spouse','Full Address','Registration No.','Mobile','Expired From','Expiry Date','Received From'];
+    const dataRows = rows.map((r,i)=>[i+1, r.workerName||'', r.parentage||'', r.address||'', r.registration||'', r.mobile||'', r.sourceType||'Renewed Card', fmtDmy(r.renewalUpto), r.receivedFrom||'']);
+    window.dbmsProPdf({ title:'Expired Labour Card Renewals', subtitle:'Renewal Action Required', fileName:'Expired_Labour_Card_Renewals.pdf', headers, rows:dataRows });
   });
 
   // Run initial expiry sync on page load
@@ -12569,24 +12646,16 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   // Excel & PDF Exports
   function exportBirthExcel(rows, filename){
-    if(!rows.length || !window.XLSX){ alert('No records to export.'); return; }
-    const data = rows.map((r,i)=>({
-      'S.No.': i+1, 'File No': r.fileNo||'', 'Name of Child': r.childName||'', 'Fathers Name': r.fatherName||'',
-      'Mothers Name': r.motherName||'', 'Full Address': r.address||'', 'Date of Birth': dmy(r.dob),
-      'Received From': r.receivedFrom||'', 'Payment Status': r.paymentStatus||'', 'Application No': r.appNo||'',
-      'Date of Submission': dmy(r.subDate), 'Date of Approval': dmy(r.approvalDate), 'Status': r.status||''
-    }));
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Birth Certificates');
-    XLSX.writeFile(wb, filename);
+    if(!rows.length){ alert('No records to export.'); return; }
+    const headers = ['S.No.','File No','Name of Child',"Father's Name","Mother's Name",'Full Address','Date of Birth','Received From','Payment Status','Application No','Submission Date','Approval Date','Status'];
+    const dataRows = rows.map((r,i)=>[i+1, r.fileNo||'', r.childName||'', r.fatherName||'', r.motherName||'', r.address||'', dmy(r.dob), r.receivedFrom||'', r.paymentStatus||'', r.appNo||'', dmy(r.subDate), dmy(r.approvalDate), r.status||'']);
+    window.dbmsProExcel({ title:'Birth Certificates Data Management', subtitle:'JanSugam Birth Records', sheetName:'Birth Certificates', fileName:filename, headers, rows:dataRows });
   }
   function exportBirthPdf(rows, title){
     if(!rows.length){ alert('No records to export.'); return; }
-    const w = window.open('','_blank','width=1100,height=780');
-    if(!w){ alert('Allow pop-ups to print PDF.'); return; }
-    w.document.write(`<!doctype html><html><head><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;padding:16px}h2{margin:0 0 10px;color:#0f2b4d}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}th{background:#eef2f7}@page{size:landscape;margin:8mm}</style></head><body><h2>${esc(title)} (${rows.length})</h2><table><thead><tr><th>S.No.</th><th>File No</th><th>Name of Child</th><th>Father's Name</th><th>Mother's Name</th><th>Full Address</th><th>DOB</th><th>App No.</th><th>Sub. Date</th><th>Approval Date</th><th>Received From</th><th>Status</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.fileNo)}</td><td>${esc(r.childName)}</td><td>${esc(r.fatherName)}</td><td>${esc(r.motherName)}</td><td>${esc(r.address)}</td><td>${esc(dmy(r.dob))}</td><td>${esc(r.appNo||'—')}</td><td>${esc(dmy(r.subDate))}</td><td>${esc(dmy(r.approvalDate))}</td><td>${esc(r.receivedFrom)}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
-    w.document.close();
+    const headers = ['S.No.','File No','Name of Child',"Father's Name","Mother's Name",'Full Address','DOB','App No.','Sub. Date','Approval Date','Received From','Status'];
+    const dataRows = rows.map((r,i)=>[i+1, r.fileNo||'', r.childName||'', r.fatherName||'', r.motherName||'', r.address||'', dmy(r.dob), r.appNo||'—', dmy(r.subDate), dmy(r.approvalDate), r.receivedFrom||'', r.status||'']);
+    window.dbmsProPdf({ title:title, subtitle:'Birth Certificates Data Management · JanSugam', fileName:title.replace(/[^a-z0-9]+/gi,'_')+'.pdf', headers, rows:dataRows });
   }
   if($('birthProcExcel')) $('birthProcExcel').addEventListener('click', ()=>exportBirthExcel(filteredProc(), 'Birth_Certificates_Under_Process.xlsx'));
   if($('birthProcPdf')) $('birthProcPdf').addEventListener('click', ()=>exportBirthPdf(filteredProc(), 'Birth Certificates - Under Process'));
