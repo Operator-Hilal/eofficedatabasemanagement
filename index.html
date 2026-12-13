@@ -10916,14 +10916,19 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
 <script>
 (function(){
+  const isSearchOrTextId = el => {
+    const t = (el.getAttribute('type')||'text').toLowerCase();
+    const id = (el.id||'').toLowerCase();
+    return el.readOnly || el.disabled || t==='search' || id.endsWith('search') || Boolean(el.closest('.record-toolbar, .lc-column-filters')) || id.includes('name') || id.includes('father') || id.includes('mother') || id.includes('address');
+  };
   const isAadharEl = el => {
-    if(!el || el.tagName!=='INPUT') return false;
+    if(!el || el.tagName!=='INPUT' || isSearchOrTextId(el)) return false;
     const id = (el.id||'').toLowerCase();
     const ph = (el.placeholder||'').toLowerCase();
-    return id.includes('aadhaar') || id.includes('aadhar') || ph.includes('aadhar') || ph.includes('aadhaar');
+    return id.includes('aadhaar') || id.includes('aadhar') || ph.includes('12-digit aadhar') || ph.includes('12-digit aadhaar');
   };
   const isMobileEl = el => {
-    if(!el || el.tagName!=='INPUT' || isAadharEl(el)) return false;
+    if(!el || el.tagName!=='INPUT' || isSearchOrTextId(el) || isAadharEl(el)) return false;
     const t = (el.getAttribute('type')||'text').toLowerCase();
     const id = (el.id||'').toLowerCase();
     const ph = (el.placeholder||'').toLowerCase();
