@@ -886,7 +886,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   white-space: nowrap;
 }
 
-/* === 3. Masjid Accountant Management === */
+/* === Masjid Accountant Management === */
 #masjidAccountantScreen{max-width:1420px;margin:0 auto;padding:18px 20px 60px}
 .mj-top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .mj-banner{background:linear-gradient(120deg,#064e3b,#065f46 55%,#047857);color:#fff;border-radius:16px;padding:18px 22px;border:1px solid #d4af3799;box-shadow:0 12px 30px #064e3b26;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -1040,7 +1040,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    </button>
    <button type="button" id="openMasjidMgmtBtn" class="workflow-cta" style="background:linear-gradient(135deg,#064e3b,#047857);color:#fef3c7;border:1px solid #d4af3799">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 4h-6l3-4z"/><path d="M5 10c0-3 3-4 7-4s7 1 7 4v10H5V10z"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>
-    3. Masjid Accountant Management&nbsp; →
+    Masjid Accountant Management&nbsp; →
    </button>
   </div>
  </div>
@@ -2826,7 +2826,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  <div class="mj-banner">
   <div>
    <h1>🕌 IMAM AZAM ABU HANFI MASJID SHARIEF WADER HAFRADA</h1>
-   <p>3. Masjid Accountant Management · Month-Wise Chullah Salary, Income &amp; Expenditure, Liabilities &amp; Balances</p>
+   <p>Masjid Accountant Management · Month-Wise Chullah Salary, Income &amp; Expenditure, Liabilities &amp; Balances</p>
   </div>
   <div style="text-align:right">
    <div style="font-size:11px;color:#a7f3d0;font-weight:700">ACTIVE ACCOUNTING MONTH</div>
@@ -2861,6 +2861,9 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
      <option value="Half Paid">Half Paid</option>
      <option value="Pending">Pending</option>
     </select>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="mjChullahDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="mjChullahDelCnt">0</span>)</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="mjSalaryExportExcelBtn">📊 Export Excel</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="mjSalaryExportPdfBtn">📄 Export PDF</button>
    </div>
   </div>
 
@@ -2896,6 +2899,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    <table class="mj-table">
     <thead>
      <tr>
+      <th><input type="checkbox" id="mjChullahSelectAll" title="Select All"></th>
       <th>S.No</th>
       <th>Name of Chullah Head</th>
       <th>Month</th>
@@ -2911,7 +2915,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     <tbody id="mjChullahTbody"></tbody>
     <tfoot>
      <tr>
-      <td colspan="3">TOTAL</td>
+      <td colspan="4">TOTAL</td>
       <td id="mjTotNimaazi">0</td>
       <td>—</td>
       <td id="mjTotPayable">₹0</td>
@@ -2928,6 +2932,10 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
  <div class="mj-card">
   <div class="mj-card-hdr">
    <h2>INCOME &amp; EXPENDITURE ACCOUNT OF MASJID SHARIEF IMAM-E-AZAM ABU HANAFI MALIK MOHALLA WADER</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="mjIEExportExcelBtn">📊 Export Excel (With Balances)</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="mjIEExportPdfBtn">📄 Export PDF (With Balances)</button>
+   </div>
   </div>
   <div class="mj-ie-grid">
    <!-- Expenditure Account -->
@@ -2935,6 +2943,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
      <h3 style="margin:0;color:#991b1b;font-size:14px">EXPENDITURE ACCOUNT</h3>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="mjExpDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="mjExpDelCnt">0</span>)</button>
       <button type="button" class="mj-btn mj-btn-sm" id="mjExpSampleBtn">📥 Sample Format</button>
       <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="mjExpImportBtn">📤 Import Old Expenditure</button>
       <input type="file" id="mjExpImportFile" accept=".xlsx,.xls,.csv" hidden>
@@ -2952,9 +2961,9 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     </form>
     <div class="mj-table-wrap">
      <table class="mj-table">
-      <thead><tr><th>Date</th><th>Particulars</th><th>Amount (₹)</th><th>Action</th></tr></thead>
+      <thead><tr><th><input type="checkbox" id="mjExpSelectAll" title="Select All"></th><th>Date</th><th>Particulars</th><th>Amount (₹)</th><th>Action</th></tr></thead>
       <tbody id="mjExpTbody"></tbody>
-      <tfoot><tr><td colspan="2">TOTAL EXPENDITURE</td><td id="mjExpTotal">₹0</td><td></td></tr></tfoot>
+      <tfoot><tr><td colspan="3">TOTAL EXPENDITURE</td><td id="mjExpTotal">₹0</td><td></td></tr></tfoot>
      </table>
     </div>
    </div>
@@ -2964,6 +2973,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
      <h3 style="margin:0;color:#065f46;font-size:14px">INCOME ACCOUNT</h3>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="mjIncDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="mjIncDelCnt">0</span>)</button>
       <button type="button" class="mj-btn mj-btn-sm" id="mjIncSampleBtn">📥 Sample Format</button>
       <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="mjIncImportBtn">📤 Import Old Income</button>
       <input type="file" id="mjIncImportFile" accept=".xlsx,.xls,.csv" hidden>
@@ -2981,9 +2991,9 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     </form>
     <div class="mj-table-wrap">
      <table class="mj-table">
-      <thead><tr><th>Date</th><th>Particulars</th><th>Amount (₹)</th><th>Action</th></tr></thead>
+      <thead><tr><th><input type="checkbox" id="mjIncSelectAll" title="Select All"></th><th>Date</th><th>Particulars</th><th>Amount (₹)</th><th>Action</th></tr></thead>
       <tbody id="mjIncTbody"></tbody>
-      <tfoot><tr><td colspan="2">TOTAL INCOME</td><td id="mjIncTotal">₹0</td><td></td></tr></tfoot>
+      <tfoot><tr><td colspan="3">TOTAL INCOME</td><td id="mjIncTotal">₹0</td><td></td></tr></tfoot>
      </table>
     </div>
    </div>
@@ -3008,7 +3018,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 
   <!-- Card 2: Liabilities Account -->
   <div class="mj-card" style="margin-bottom:0">
-   <div class="mj-card-hdr"><h2>LIABILITIES ACCOUNT</h2></div>
+   <div class="mj-card-hdr"><h2>LIABILITIES ACCOUNT</h2><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="mjLiabDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="mjLiabDelCnt">0</span>)</button></div>
    <form id="mjLiabForm" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
     <input type="text" id="mjLiabName" placeholder="Liability Particulars" required style="flex:1;min-width:120px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
     <input type="number" id="mjLiabAmt" placeholder="Amount" min="0" step="1" required style="width:90px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
@@ -3020,9 +3030,9 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    </form>
    <div class="mj-table-wrap">
     <table class="mj-table">
-     <thead><tr><th>Liabilities</th><th>Amount (₹)</th><th>Status</th><th>Action</th></tr></thead>
+     <thead><tr><th><input type="checkbox" id="mjLiabSelectAll" title="Select All"></th><th>Liabilities</th><th>Amount (₹)</th><th>Status</th><th>Action</th></tr></thead>
      <tbody id="mjLiabTbody"></tbody>
-     <tfoot><tr><td>ACTIVE LIABILITIES</td><td id="mjLiabActiveTot">₹0</td><td colspan="2"></td></tr></tfoot>
+     <tfoot><tr><td colspan="2">ACTIVE LIABILITIES</td><td id="mjLiabActiveTot">₹0</td><td colspan="2"></td></tr></tfoot>
     </table>
    </div>
   </div>
@@ -3062,6 +3072,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     <option value="Half Paid">Half Paid</option>
     <option value="Pending">Pending</option>
    </select>
+   <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="mjSadkaDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="mjSadkaDelCnt">0</span>)</button>
   </div>
   <form id="mjSadkaForm" class="mj-form-grid">
    <input type="hidden" id="mjSadkaEditId">
@@ -3094,6 +3105,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
    <table class="mj-table">
     <thead>
      <tr>
+      <th><input type="checkbox" id="mjSadkaSelectAll" title="Select All"></th>
       <th>S.No</th>
       <th>Name of Chullah Head</th>
       <th>Month</th>
@@ -3109,7 +3121,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
     <tbody id="mjSadkaTbody"></tbody>
     <tfoot>
      <tr>
-      <td colspan="3">TOTAL</td>
+      <td colspan="4">TOTAL</td>
       <td id="mjSadkaTotNimaazi">0</td>
       <td>—</td>
       <td id="mjSadkaTotAmount">₹0</td>
@@ -5673,8 +5685,8 @@ const DBMS_CLOUD_CONFIG = {
     currentUser = data.user;
     const dm = $('role').value === 'DM';
     setLoggedInUI(dm, currentUser.email, true);
-    await pullAllFromCloud();
     show('welcomePortalScreen');
+    pullAllFromCloud().catch(err => console.warn('Background cloud sync:', err));
   }, true);
 
   // Override logout when Cloud Mode is active
@@ -13261,6 +13273,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
    const pend = Math.max(0, pay - paid);
    const st = salaryStatus(pay, paid);
    return `<tr>
+    <td><input type="checkbox" class="mj-ch-chk" value="${r.id}"></td>
     <td>${r._sno}</td>
     <td style="font-weight:700;text-align:left">${esc(r.name)}</td>
     <td>${esc(mLbl)}</td>
@@ -13271,12 +13284,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     <td style="color:${pend > 0 ? '#991b1b' : '#166534'};font-weight:700">${fmtMoney(pend)}</td>
     <td><span class="mj-badge ${st.cls}">${st.label}</span></td>
     <td style="white-space:nowrap">
-     ${pay > 0 && paid >= pay ? `<button type="button" class="mj-btn mj-btn-sm mj-btn-gold" data-mj-ch-adv="${r.id}">Pay Advance</button>` : `<button type="button" class="mj-btn mj-btn-sm mj-btn-primary" data-mj-ch-pay="${r.id}">+ Pay</button>`}
+     ${pay > 0 && paid >= pay ? `<button type="button" class="mj-btn mj-btn-sm mj-btn-gold" data-mj-ch-adv="${r.id}">Pay Advance Salary</button>` : `<button type="button" class="mj-btn mj-btn-sm mj-btn-primary" data-mj-ch-pay="${r.id}">Pay Pending Salary</button>`}
      <button type="button" class="mj-btn mj-btn-sm" data-mj-ch-edit="${r.id}">Edit</button>
      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-mj-ch-del="${r.id}">Del</button>
     </td>
    </tr>`;
-  }).join('') : '<tr><td colspan="10" style="color:#64748b;padding:16px">No Chullah Heads recorded for this month yet.</td></tr>';
+  }).join('') : '<tr><td colspan="11" style="color:#64748b;padding:16px">No Chullah Heads recorded for this month yet.</td></tr>';
 
   $id('mjTotNimaazi').textContent = fmtNum(sum.totNimaazi);
   $id('mjTotPayable').textContent = fmtMoney(sum.totPayable);
@@ -13287,6 +13300,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   // Expenditure
   const expRows = rec.expenditure || [];
   $id('mjExpTbody').innerHTML = expRows.length ? expRows.map(e => `<tr>
+   <td><input type="checkbox" class="mj-exp-chk" value="${e.id}"></td>
    <td>${esc(dmy(e.date))}</td>
    <td style="text-align:left;font-weight:600">${esc(e.particulars)}</td>
    <td style="font-weight:700">${fmtMoney(e.amount)}</td>
@@ -13294,12 +13308,13 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     <button type="button" class="mj-btn mj-btn-sm" data-mj-exp-edit="${e.id}">Edit</button>
     <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-mj-exp-del="${e.id}">Del</button>
    </td>
-  </tr>`).join('') : '<tr><td colspan="4" style="color:#64748b;padding:12px">No expenditure entries</td></tr>';
+  </tr>`).join('') : '<tr><td colspan="5" style="color:#64748b;padding:12px">No expenditure entries</td></tr>';
   $id('mjExpTotal').textContent = fmtMoney(sum.totExp);
 
   // Income
   const incRows = rec.income || [];
   $id('mjIncTbody').innerHTML = incRows.length ? incRows.map(e => `<tr>
+   <td><input type="checkbox" class="mj-inc-chk" value="${e.id}"></td>
    <td>${esc(dmy(e.date))}</td>
    <td style="text-align:left;font-weight:600">${esc(e.particulars)}</td>
    <td style="font-weight:700">${fmtMoney(e.amount)}</td>
@@ -13307,7 +13322,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     <button type="button" class="mj-btn mj-btn-sm" data-mj-inc-edit="${e.id}">Edit</button>
     <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-mj-inc-del="${e.id}">Del</button>
    </td>
-  </tr>`).join('') : '<tr><td colspan="4" style="color:#64748b;padding:12px">No income entries</td></tr>';
+  </tr>`).join('') : '<tr><td colspan="5" style="color:#64748b;padding:12px">No income entries</td></tr>';
   $id('mjIncTotal').textContent = fmtMoney(sum.totInc);
 
   const prevPendingSal = readStore()
@@ -13326,11 +13341,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   // Bottom Card 2: Liabilities
   const liabRows = rec.liabilities || [];
   $id('mjLiabTbody').innerHTML = liabRows.length ? liabRows.map(l => `<tr>
+   <td><input type="checkbox" class="mj-liab-chk" value="${l.id}"></td>
    <td style="text-align:left;font-weight:600">${esc(l.name)}</td>
    <td style="font-weight:700">${fmtMoney(l.amount)}</td>
    <td><button type="button" class="mj-btn mj-btn-sm ${l.status === 'Settled' ? 'mj-badge-paid' : 'mj-badge-pend'}" data-mj-liab-toggle="${l.id}">${esc(l.status || 'Pending')}</button></td>
    <td><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-mj-liab-del="${l.id}">Del</button></td>
-  </tr>`).join('') : '<tr><td colspan="4" style="color:#64748b;padding:10px">No liabilities</td></tr>';
+  </tr>`).join('') : '<tr><td colspan="5" style="color:#64748b;padding:10px">No liabilities</td></tr>';
   $id('mjLiabActiveTot').textContent = fmtMoney(sum.activeLiab);
 
   // Bottom Card 3: Total Balances
@@ -13373,6 +13389,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const pend = Math.max(0, tot - pd);
     const st = salaryStatus(tot, pd);
     return `<tr>
+     <td><input type="checkbox" class="mj-sk-chk" value="${s.id}"></td>
      <td>${s._sno}</td>
      <td style="font-weight:700;text-align:left">${esc(s.name)}</td>
      <td>${esc(mLbl)}</td>
@@ -13388,7 +13405,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-mj-sk-del="${s.id}">Del</button>
      </td>
     </tr>`;
-   }).join('') : '<tr><td colspan="10" style="color:#64748b;padding:14px">No Additional Sadkas / Chall recorded for this month.</td></tr>';
+   }).join('') : '<tr><td colspan="11" style="color:#64748b;padding:14px">No Additional Sadkas / Chall recorded for this month.</td></tr>';
    $id('mjSadkaTotNimaazi').textContent = fmtNum(sTotNim);
    $id('mjSadkaTotAmount').textContent = fmtMoney(sTotAmt);
    $id('mjSadkaTotPaid').textContent = fmtMoney(sTotPaid);
@@ -13397,6 +13414,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   renderPills();
+  if (typeof mjUpdateSelCounts === 'function') mjUpdateSelCounts();
  }
 
  function updatePayablePreview() {
@@ -14015,18 +14033,19 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
    try {
     const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
     const ws = wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+    const rows = XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
     const rec = getOrCreateMonth(activeMonth, true);
     let added = 0;
     rows.forEach((r, idx) => {
      const keys = Object.keys(r);
-     const kDate = keys.find(k => /date/i.test(k));
-     const kPart = keys.find(k => /part|desc|name|title/i.test(k));
-     const kAmt = keys.find(k => /amt|amount|rs|rupee/i.test(k));
-     const part = String(r[kPart] || '').trim();
-     const amt = Number(String(r[kAmt] || '').replace(/[^0-9.\-]/g, ''));
-     if (!part && !amt) return;
-     const item = { id: Date.now() + idx, date: parseExcelDate(r[kDate]), particulars: part || 'Imported Entry', amount: isNaN(amt) ? 0 : amt };
+     const kDate = keys.find(k => /^\s*date\s*$/i.test(k)) || keys.find(k => /date/i.test(k));
+     const kPart = keys.find(k => /^\s*particulars?\s*$/i.test(k)) || keys.find(k => /part|desc|detail|narration/i.test(k));
+     const kAmt = keys.find(k => /^\s*amount/i.test(k)) || keys.find(k => /amt|amount|rs\.?|rupee/i.test(k));
+     const part = kPart ? String(r[kPart] ?? '').trim() : '';
+     const rawAmt = kAmt ? r[kAmt] : 0;
+     const amt = typeof rawAmt === 'number' ? rawAmt : Number(String(rawAmt || '').replace(/[^0-9.\-]/g, ''));
+     if (!part && (!amt || isNaN(amt))) return;
+     const item = { id: Date.now() + idx, date: parseExcelDate(kDate ? r[kDate] : ''), particulars: part || 'Imported Entry', amount: isNaN(amt) ? 0 : amt };
      if (kind === 'inc') rec.income.push(item);
      else rec.expenditure.push(item);
      added++;
@@ -14316,6 +14335,242 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   } finally {
    sheet.remove();
   }
+ });
+
+
+ // === Select All & Delete Selected across all 5 Masjid Tables ===
+ function mjUpdateSelCounts() {
+  [
+   ['.mj-ch-chk', 'mjChullahSelectAll', 'mjChullahDelCnt', 'mjChullahDelSelectedBtn'],
+   ['.mj-exp-chk', 'mjExpSelectAll', 'mjExpDelCnt', 'mjExpDelSelectedBtn'],
+   ['.mj-inc-chk', 'mjIncSelectAll', 'mjIncDelCnt', 'mjIncDelSelectedBtn'],
+   ['.mj-liab-chk', 'mjLiabSelectAll', 'mjLiabDelCnt', 'mjLiabDelSelectedBtn'],
+   ['.mj-sk-chk', 'mjSadkaSelectAll', 'mjSadkaDelCnt', 'mjSadkaDelSelectedBtn']
+  ].forEach(([cls, allId, cntId, btnId]) => {
+   const all = Array.from(document.querySelectorAll(cls));
+   const checked = all.filter(c => c.checked).length;
+   if ($id(cntId)) $id(cntId).textContent = checked;
+   if ($id(btnId)) $id(btnId).disabled = checked === 0;
+   if ($id(allId)) $id(allId).checked = all.length > 0 && checked === all.length;
+  });
+ }
+
+ function bindBulkTable(allId, cls, btnId, arrKey, label) {
+  $id(allId)?.addEventListener('change', e => {
+   document.querySelectorAll(cls).forEach(c => { c.checked = e.target.checked; });
+   mjUpdateSelCounts();
+  });
+  document.addEventListener('change', e => {
+   if (e.target.matches(cls)) mjUpdateSelCounts();
+  });
+  $id(btnId)?.addEventListener('click', () => {
+   const ids = new Set(Array.from(document.querySelectorAll(cls + ':checked')).map(c => Number(c.value)));
+   if (!ids.size) return;
+   if (!confirm(`Delete ${ids.size} selected ${label} entries?`)) return;
+   const rec = getOrCreateMonth(activeMonth, true);
+   rec[arrKey] = (rec[arrKey] || []).filter(x => !ids.has(Number(x.id)));
+   saveMonth(rec);
+   renderAll();
+  });
+ }
+ bindBulkTable('mjChullahSelectAll', '.mj-ch-chk', 'mjChullahDelSelectedBtn', 'chullahHeads', 'Chullah Salary');
+ bindBulkTable('mjExpSelectAll', '.mj-exp-chk', 'mjExpDelSelectedBtn', 'expenditure', 'Expenditure');
+ bindBulkTable('mjIncSelectAll', '.mj-inc-chk', 'mjIncDelSelectedBtn', 'income', 'Income');
+ bindBulkTable('mjLiabSelectAll', '.mjLiabchk_unused', 'mjLiabDelSelectedBtn', 'liabilities', 'Liabilities');
+ // fix class selector for liabilities
+ document.addEventListener('change', e => { if (e.target.matches('.mj-liab-chk')) mjUpdateSelCounts(); });
+ $id('mjLiabSelectAll')?.addEventListener('change', e => {
+  document.querySelectorAll('.mj-liab-chk').forEach(c => { c.checked = e.target.checked; });
+  mjUpdateSelCounts();
+ });
+ $id('mjLiabDelSelectedBtn')?.addEventListener('click', () => {
+  const ids = new Set(Array.from(document.querySelectorAll('.mj-liab-chk:checked')).map(c => Number(c.value)));
+  if (!ids.size || !confirm(`Delete ${ids.size} selected Liabilities?`)) return;
+  const rec = getOrCreateMonth(activeMonth, true);
+  rec.liabilities = (rec.liabilities || []).filter(x => !ids.has(Number(x.id)));
+  saveMonth(rec);
+  renderAll();
+ });
+ bindBulkTable('mjSadkaSelectAll', '.mj-sk-chk', 'mjSadkaDelSelectedBtn', 'sadkas', 'Sadka / Chall');
+
+ // === Separate Advanced Export: Salary Register Only ===
+ $id('mjSalaryExportExcelBtn')?.addEventListener('click', async () => {
+  const rec = getOrCreateMonth(activeMonth, false);
+  const sum = computeMonthSummary(rec);
+  const mLbl = monthLabel(activeMonth);
+  if (typeof ExcelJS === 'undefined') return alert('ExcelJS not loaded.');
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet('Salary Register', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+  const currFmt = '₹#,##0';
+  const styleCell = (cell, bg, fg, bold, numFmt, sz) => {
+   cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+   cell.border = { top:{style:'thin',color:{argb:'FF94A3B8'}}, bottom:{style:'thin',color:{argb:'FF94A3B8'}}, left:{style:'thin',color:{argb:'FF94A3B8'}}, right:{style:'thin',color:{argb:'FF94A3B8'}} };
+   if (bg) cell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:bg} };
+   cell.font = { name:'Calibri', size:sz || 11, bold:!!bold, color:{argb:fg || 'FF0F172A'} };
+   if (numFmt) cell.numFmt = numFmt;
+  };
+  ws.mergeCells('A1:I1');
+  ws.getCell('A1').value = `IMAM AZAM ABU HANFI MASJID SHARIEF WADER HAFRADA — MONTHLY SALARY REGISTER (${mLbl})`;
+  styleCell(ws.getCell('A1'), 'FF064E3B', 'FFFEF3C7', true, null, 13);
+  ws.getRow(1).height = 28;
+  const h = ws.addRow(['S.No', 'Name of Chullah Head', 'Month', 'Total Nimaazi', 'Per Nimaazi Fees', 'Total Amount Payable', 'Amount Paid', 'Amount Pending', 'Salary Status']);
+  h.height = 24;
+  h.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
+  (rec.chullahHeads || []).forEach((r, i) => {
+   const pay = Number(r.nimaazi || 0) * Number(r.fee || 0), pd = Number(r.paid || 0), pend = Math.max(0, pay - pd);
+   const st = salaryStatus(pay, pd).label;
+   const row = ws.addRow([i + 1, r.name, mLbl, Number(r.nimaazi || 0), Number(r.fee || 0), pay, pd, pend, st]);
+   row.height = 20;
+   row.eachCell((c, col) => {
+    let bg = i % 2 ? 'FFF8FAFC' : 'FFFFFFFF', fg = 'FF0F172A', b = false;
+    if (col === 9) {
+     b = true;
+     if (st === 'Fully Paid') { bg = 'FFDCFCE7'; fg = 'FF166534'; }
+     else if (st === 'Half Paid') { bg = 'FFFEF9C3'; fg = 'FF854D0E'; }
+     else { bg = 'FFFEE2E2'; fg = 'FF991B1B'; }
+    }
+    styleCell(c, bg, fg, b, [5,6,7,8].includes(col) ? currFmt : null);
+   });
+  });
+  const tot = ws.addRow(['', 'TOTAL', '', sum.totNimaazi, '—', sum.totPayable, sum.totPaid, sum.totPending, `${(rec.chullahHeads || []).length} Heads`]);
+  tot.height = 24;
+  tot.eachCell((c, col) => styleCell(c, 'FFECFDF5', 'FF064E3B', true, [6,7,8].includes(col) ? currFmt : null));
+  ws.columns = [{width:8},{width:28},{width:18},{width:14},{width:18},{width:20},{width:16},{width:16},{width:16}];
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `Masjid_Salary_Register_${activeMonth}.xlsx`;
+  a.click();
+ });
+
+ $id('mjSalaryExportPdfBtn')?.addEventListener('click', async () => {
+  const rec = getOrCreateMonth(activeMonth, false);
+  const sum = computeMonthSummary(rec);
+  const mLbl = monthLabel(activeMonth);
+  const bodyHtml = (rec.chullahHeads || []).map((r, i) => {
+   const pay = Number(r.nimaazi || 0) * Number(r.fee || 0), pd = Number(r.paid || 0), pend = Math.max(0, pay - pd);
+   const st = salaryStatus(pay, pd);
+   const stBg = st.label === 'Fully Paid' ? '#dcfce7' : (st.label === 'Half Paid' ? '#fef08a' : '#fecaca');
+   const stFg = st.label === 'Fully Paid' ? '#166534' : (st.label === 'Half Paid' ? '#854d0e' : '#991b1b');
+   return `<tr><td>${i+1}</td><td style="text-align:left;font-weight:700">${esc(r.name)}</td><td>${esc(mLbl)}</td><td>${fmtNum(r.nimaazi)}</td><td>${fmtMoney(r.fee)}</td><td style="font-weight:700">${fmtMoney(pay)}</td><td style="color:#166534;font-weight:700">${fmtMoney(pd)}</td><td style="color:${pend>0?'#991b1b':'#166534'};font-weight:700">${fmtMoney(pend)}</td><td style="background:${stBg};color:${stFg};font-weight:800">${esc(st.label)}</td></tr>`;
+  }).join('') || '<tr><td colspan="9">No Chullah Heads</td></tr>';
+  const sheet = document.createElement('div');
+  sheet.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;background:#fff;padding:18px;font-family:Segoe UI,Arial,sans-serif;color:#0f172a;box-sizing:border-box';
+  sheet.innerHTML = `<div style="background:linear-gradient(120deg,#064e3b,#047857);color:#fef3c7;padding:12px 16px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:16px;font-weight:800">🕌 IMAM AZAM ABU HANFI MASJID SHARIEF WADER HAFRADA</div><div style="font-size:12px;color:#d1fae5">MASJID SHARIEF MONTHLY SALARY REGISTER — ${esc(mLbl)}</div></div><div style="font-size:11.5px;font-weight:700">Generated: ${new Date().toLocaleDateString('en-GB')}</div></div><table style="width:100%;border-collapse:collapse;font-size:11.5px;border:2px solid #064e3b"><thead><tr style="background:#1e293b;color:#fff"><th style="border:1px solid #64748b;padding:7px">S.No</th><th style="border:1px solid #64748b;padding:7px">Name of Chullah Head</th><th style="border:1px solid #64748b;padding:7px">Month</th><th style="border:1px solid #64748b;padding:7px">Total Nimaazi</th><th style="border:1px solid #64748b;padding:7px">Per Nimaazi Fees</th><th style="border:1px solid #64748b;padding:7px">Total Payable</th><th style="border:1px solid #64748b;padding:7px">Amount Paid</th><th style="border:1px solid #64748b;padding:7px">Amount Pending</th><th style="border:1px solid #64748b;padding:7px">Status</th></tr></thead><tbody>${bodyHtml}</tbody><tfoot><tr style="background:#ecfdf5;color:#064e3b;font-weight:800"><td colspan="3" style="border:1px solid #64748b;padding:7px;text-align:center">TOTAL</td><td style="border:1px solid #64748b;padding:7px;text-align:center">${fmtNum(sum.totNimaazi)}</td><td style="border:1px solid #64748b;padding:7px;text-align:center">—</td><td style="border:1px solid #64748b;padding:7px;text-align:center">${fmtMoney(sum.totPayable)}</td><td style="border:1px solid #64748b;padding:7px;text-align:center">${fmtMoney(sum.totPaid)}</td><td style="border:1px solid #64748b;padding:7px;text-align:center">${fmtMoney(sum.totPending)}</td><td style="border:1px solid #64748b;padding:7px;text-align:center">${(rec.chullahHeads||[]).length} Heads</td></tr></tfoot></table>`;
+  sheet.querySelectorAll('td').forEach(td => { if (!td.style.textAlign) td.style.textAlign = 'center'; td.style.border = '1px solid #64748b'; td.style.padding = '6px'; });
+  document.body.appendChild(sheet);
+  try {
+   const canvas = await html2canvas(sheet, { scale: 2.5, backgroundColor: '#fff', useCORS: true });
+   const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+   const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+   const ratio = Math.min((pw - 12) / canvas.width, (ph - 12) / canvas.height);
+   pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (pw - canvas.width * ratio) / 2, (ph - canvas.height * ratio) / 2, canvas.width * ratio, canvas.height * ratio);
+   pdf.save(`Masjid_Salary_Register_${activeMonth}.pdf`);
+  } finally { sheet.remove(); }
+ });
+
+ // === Separate Advanced Export: Income & Expenditure WITH Balances ===
+ $id('mjIEExportExcelBtn')?.addEventListener('click', async () => {
+  const rec = getOrCreateMonth(activeMonth, false);
+  const sum = computeMonthSummary(rec);
+  const prevPendingSal = readStore().filter(r => r.month && r.month < activeMonth).reduce((a, r) => a + computeMonthSummary(r).totPending, 0);
+  const mLbl = monthLabel(activeMonth);
+  if (typeof ExcelJS === 'undefined') return alert('ExcelJS not loaded.');
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet('Income Exp & Balances', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+  const currFmt = '₹#,##0';
+  const styleCell = (cell, bg, fg, bold, numFmt, sz) => {
+   cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+   cell.border = { top:{style:'thin',color:{argb:'FF94A3B8'}}, bottom:{style:'thin',color:{argb:'FF94A3B8'}}, left:{style:'thin',color:{argb:'FF94A3B8'}}, right:{style:'thin',color:{argb:'FF94A3B8'}} };
+   if (bg) cell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:bg} };
+   cell.font = { name:'Calibri', size:sz || 11, bold:!!bold, color:{argb:fg || 'FF0F172A'} };
+   if (numFmt) cell.numFmt = numFmt;
+  };
+  ws.mergeCells('A1:F1');
+  ws.getCell('A1').value = `INCOME & EXPENDITURE ACCOUNT WITH BALANCES — ${mLbl}`;
+  styleCell(ws.getCell('A1'), 'FF064E3B', 'FFFEF3C7', true, null, 13);
+  ws.getRow(1).height = 28;
+  const h = ws.addRow(['Exp. Date', 'Expenditure Particulars', 'Exp. Amount', 'Inc. Date', 'Income Particulars', 'Inc. Amount']);
+  h.height = 24;
+  h.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
+  const maxLen = Math.max((rec.expenditure || []).length, (rec.income || []).length);
+  for (let i = 0; i < maxLen; i++) {
+   const ex = rec.expenditure[i] || {}, inc = rec.income[i] || {};
+   const row = ws.addRow([ex.date ? dmy(ex.date) : '', ex.particulars || '', ex.amount != null ? Number(ex.amount) : '', inc.date ? dmy(inc.date) : '', inc.particulars || '', inc.amount != null ? Number(inc.amount) : '']);
+   row.height = 20;
+   row.eachCell((c, col) => styleCell(c, i % 2 ? 'FFF8FAFC' : 'FFFFFFFF', 'FF0F172A', false, (col === 3 || col === 6) && typeof c.value === 'number' ? currFmt : null));
+  }
+  const t = ws.addRow(['', 'TOTAL EXPENDITURE', sum.totExp, '', 'TOTAL INCOME', sum.totInc]);
+  t.height = 24;
+  t.eachCell((c, col) => styleCell(c, 'FFECFDF5', 'FF064E3B', true, (col === 3 || col === 6) ? currFmt : null));
+  ws.addRow([]);
+  const sHdr = ws.addRow(['Molvi Sahib & Monthly Balance', 'Amount', 'Liabilities Account', 'Amount / Status', 'Total Balances', 'Amount']);
+  sHdr.height = 24;
+  sHdr.eachCell(c => styleCell(c, 'FF12447E', 'FFFFFFFF', true));
+  const liabList = rec.liabilities || [];
+  [
+   ['Molvi Sahib Monthly Salary (Fixed)', sum.molviFixed, liabList[0] ? liabList[0].name : 'Active Liabilities Total', liabList[0] ? `${fmtMoney(liabList[0].amount)} (${liabList[0].status})` : sum.activeLiab, 'Payment In Bank A/c', sum.bankBal],
+   ['Total Salary Received By Molvi Sahib', sum.molviReceived, liabList[1] ? liabList[1].name : '', liabList[1] ? `${fmtMoney(liabList[1].amount)} (${liabList[1].status})` : '', 'Cash Is in Hand of Chairman', sum.cashHand],
+   ['Total Salary Pending to Pay Molvi Sahib', sum.molviPending, liabList[2] ? liabList[2].name : '', liabList[2] ? `${fmtMoney(liabList[2].amount)} (${liabList[2].status})` : '', 'Liabilities (Pending)', sum.activeLiab],
+   ['Opening Balance', sum.openBal, 'ACTIVE LIABILITIES TOTAL', sum.activeLiab, 'Total Balance (Bank + Cash)', sum.totalBal],
+   ['Expenditure in This Month', sum.totExp, '', '', 'Total Salary Pending', sum.totPending],
+   ['Income in This Month', sum.totInc, '', '', 'Total Salary Received', sum.totPaid],
+   ['Closing Balance', sum.closeBal, '', '', 'Total Salary Pending (Prev. Months)', prevPendingSal]
+  ].forEach((p, idx) => {
+   const r = ws.addRow(p);
+   r.height = 20;
+   r.eachCell((c, col) => styleCell(c, ((idx===6&&col<=2)||(idx===3&&col>=5)) ? 'FFECFDF5' : 'FFFFFFFF', 'FF0F172A', true, typeof c.value === 'number' ? currFmt : null));
+  });
+  ws.columns = [{width:34},{width:16},{width:26},{width:22},{width:36},{width:16}];
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `Masjid_Income_Expenditure_Balances_${activeMonth}.xlsx`;
+  a.click();
+ });
+
+ $id('mjIEExportPdfBtn')?.addEventListener('click', async () => {
+  const rec = getOrCreateMonth(activeMonth, false);
+  const sum = computeMonthSummary(rec);
+  const prevPendingSal = readStore().filter(r => r.month && r.month < activeMonth).reduce((a, r) => a + computeMonthSummary(r).totPending, 0);
+  const mLbl = monthLabel(activeMonth);
+  const expRows = (rec.expenditure || []).map(e => `<tr><td>${esc(dmy(e.date))}</td><td style="text-align:left">${esc(e.particulars)}</td><td style="font-weight:700">${fmtMoney(e.amount)}</td></tr>`).join('') || '<tr><td colspan="3">—</td></tr>';
+  const incRows = (rec.income || []).map(e => `<tr><td>${esc(dmy(e.date))}</td><td style="text-align:left">${esc(e.particulars)}</td><td style="font-weight:700">${fmtMoney(e.amount)}</td></tr>`).join('') || '<tr><td colspan="3">—</td></tr>';
+  const liabRows = (rec.liabilities || []).map(l => `<tr><td style="text-align:left">${esc(l.name)}</td><td>${fmtMoney(l.amount)}</td><td style="font-weight:700;color:${l.status==='Settled'?'#166534':'#991b1b'}">${esc(l.status)}</td></tr>`).join('') || '<tr><td colspan="3">Nil</td></tr>';
+  const sheet = document.createElement('div');
+  sheet.style.cssText = 'position:fixed;left:-9999px;top:0;width:1300px;background:#fff;padding:16px;font-family:Segoe UI,Arial,sans-serif;color:#0f172a;box-sizing:border-box';
+  sheet.innerHTML = `
+   <style>
+    .ie-hdr{background:linear-gradient(120deg,#064e3b,#047857);color:#fef3c7;padding:10px 16px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center}
+    .ie-box{border:2px solid #064e3b;padding:10px;border-radius:0 0 8px 8px}
+    .ie-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .ie-bot{display:grid;grid-template-columns:1.1fr 0.9fr 1.1fr;gap:8px}
+    .ie-tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+    .ie-tbl th,.ie-tbl td{border:1px solid #64748b;padding:4.5px 6px;text-align:center;vertical-align:middle}
+    .ie-tbl th{background:#1e293b;color:#fff;font-size:9.8px}
+    .ie-tot td{background:#ecfdf5;color:#064e3b;font-weight:800}
+   </style>
+   <div class="ie-hdr"><div><div style="font-size:15px;font-weight:800">🕌 IMAM AZAM ABU HANFI MASJID SHARIEF WADER HAFRADA</div><div style="font-size:11.5px;color:#d1fae5">INCOME &amp; EXPENDITURE ACCOUNT WITH BALANCES — ${esc(mLbl)}</div></div><div style="font-size:11px;font-weight:700">Generated: ${new Date().toLocaleDateString('en-GB')}</div></div>
+   <div class="ie-box">
+    <div class="ie-grid">
+     <table class="ie-tbl"><thead><tr><th colspan="3">EXPENDITURE ACCOUNT</th></tr><tr><th>Date</th><th>Particulars</th><th>Amount</th></tr></thead><tbody>${expRows}</tbody><tfoot><tr class="ie-tot"><td colspan="2">TOTAL EXPENDITURE</td><td>${fmtMoney(sum.totExp)}</td></tr></tfoot></table>
+     <table class="ie-tbl"><thead><tr><th colspan="3">INCOME ACCOUNT</th></tr><tr><th>Date</th><th>Particulars</th><th>Amount</th></tr></thead><tbody>${incRows}</tbody><tfoot><tr class="ie-tot"><td colspan="2">TOTAL INCOME</td><td>${fmtMoney(sum.totInc)}</td></tr></tfoot></table>
+    </div>
+    <div class="ie-bot">
+     <table class="ie-tbl"><thead><tr><th colspan="2">MOLVI SAHIB &amp; MONTHLY BALANCE</th></tr></thead><tbody><tr><td style="text-align:left;font-weight:700">MOLVI SAHIB SALARY (FIXED)</td><td><b>${fmtMoney(sum.molviFixed)}</b></td></tr><tr><td style="text-align:left;font-weight:700">SALARY RECEIVED BY MOLVI SAHIB</td><td><b>${fmtMoney(sum.molviReceived)}</b></td></tr><tr><td style="text-align:left;font-weight:700">SALARY PENDING TO PAY</td><td><b>${fmtMoney(sum.molviPending)}</b></td></tr><tr><td style="text-align:left;font-weight:700">OPENING BALANCE</td><td><b>${fmtMoney(sum.openBal)}</b></td></tr><tr><td style="text-align:left;font-weight:700">EXPENDITURE IN THIS MONTH</td><td><b>${fmtMoney(sum.totExp)}</b></td></tr><tr><td style="text-align:left;font-weight:700">INCOME IN THIS MONTH</td><td><b>${fmtMoney(sum.totInc)}</b></td></tr><tr class="ie-tot"><td style="text-align:left">CLOSING BALANCE</td><td>${fmtMoney(sum.closeBal)}</td></tr></tbody></table>
+     <table class="ie-tbl"><thead><tr><th colspan="3">LIABILITIES ACCOUNT</th></tr><tr><th>Liabilities</th><th>Amount</th><th>Status</th></tr></thead><tbody>${liabRows}</tbody><tfoot><tr class="ie-tot"><td>ACTIVE TOTAL</td><td colspan="2">${fmtMoney(sum.activeLiab)}</td></tr></tfoot></table>
+     <table class="ie-tbl"><thead><tr><th colspan="2">TOTAL BALANCES</th></tr></thead><tbody><tr><td style="text-align:left;font-weight:700">PAYMENT IN BANK A/C</td><td><b>${fmtMoney(sum.bankBal)}</b></td></tr><tr><td style="text-align:left;font-weight:700">CASH IN HAND OF CHAIRMAN</td><td><b>${fmtMoney(sum.cashHand)}</b></td></tr><tr><td style="text-align:left;font-weight:700">LIABILITIES (PENDING)</td><td><b>${fmtMoney(sum.activeLiab)}</b></td></tr><tr class="ie-tot"><td style="text-align:left">TOTAL BALANCE (Bank + Cash)</td><td>${fmtMoney(sum.totalBal)}</td></tr><tr><td style="text-align:left;font-weight:700">TOTAL SALARY PENDING</td><td><b>${fmtMoney(sum.totPending)}</b></td></tr><tr><td style="text-align:left;font-weight:700">TOTAL SALARY RECEIVED</td><td><b>${fmtMoney(sum.totPaid)}</b></td></tr><tr><td style="text-align:left;font-weight:700;background:#fff7ed;color:#9a3412">TOTAL SALARY PENDING (PREV. MONTHS)</td><td style="background:#fff7ed;color:#9a3412"><b>${fmtMoney(prevPendingSal)}</b></td></tr></tbody></table>
+    </div>
+   </div>`;
+  document.body.appendChild(sheet);
+  try {
+   const canvas = await html2canvas(sheet, { scale: 2.5, backgroundColor: '#fff', useCORS: true });
+   const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+   const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+   const ratio = Math.min((pw - 10) / canvas.width, (ph - 10) / canvas.height);
+   pdf.addImage(canvas.toDataURL('image/png'), 'PNG', (pw - canvas.width * ratio) / 2, (ph - canvas.height * ratio) / 2, canvas.width * ratio, canvas.height * ratio);
+   pdf.save(`Masjid_Income_Expenditure_Balances_${activeMonth}.pdf`);
+  } finally { sheet.remove(); }
  });
 
  window.mjRefreshAll = renderAll;
