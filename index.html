@@ -2917,14 +2917,14 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div class="lsp-student-card">
    <h4><span>🪪 2. Applicant &amp; Identity Details</span><span class="lsp-cat-badge" id="panNewCatBadge">Aadhar Ekyc Based</span></h4>
    <div class="filter-grid">
-    <label>Applicant Full Name<input type="text" id="panNewName" style="text-transform:uppercase" placeholder="ENTER FULL NAME AS PER AADHAAR" required></label>
-    <label>Father's Name<input type="text" id="panNewFather" style="text-transform:uppercase" placeholder="ENTER FATHER'S FULL NAME" required></label>
-    <label>Mother's Name<input type="text" id="panNewMother" style="text-transform:uppercase" placeholder="ENTER MOTHER'S FULL NAME" required></label>
+    <label>Applicant Full Name<input type="text" id="panNewName" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="ENTER FULL NAME AS PER AADHAAR" required></label>
+    <label>Father's Name<input type="text" id="panNewFather" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="ENTER FATHER'S FULL NAME" required></label>
+    <label>Mother's Name<input type="text" id="panNewMother" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="ENTER MOTHER'S FULL NAME" required></label>
     <label>Date of Birth (DD-MM-YYYY)<input type="date" id="panNewDob" required></label>
-    <label>Aadhar Number<input type="text" id="panNewAadhaar" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhar number" required></label>
-    <label>Mobile Number<input type="tel" id="panNewMobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required></label>
+    <label>Aadhar Number<input type="text" id="panNewAadhaar" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" title="Enter 12-digit Aadhar number" placeholder="12-digit Aadhar number" required></label>
+    <label>Mobile Number<input type="tel" id="panNewMobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Enter 10-digit mobile number" placeholder="10-digit mobile number" required></label>
     <label>Email ID<input type="email" id="panNewEmail" value="cschafrada@gmail.com" placeholder="cschafrada@gmail.com"></label>
-    <label>Full Address<input type="text" id="panNewAddress" style="text-transform:uppercase" placeholder="VILLAGE / TEHSIL / DISTRICT" required></label>
+    <label>Full Address<input type="text" id="panNewAddress" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="VILLAGE / TEHSIL / DISTRICT" required></label>
    </div>
   </div>
   <div class="lsp-student-card hidden" id="panNewRepBox">
@@ -3069,14 +3069,14 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
   <div class="lsp-student-card">
    <h4><span>🪪 2. Applicant &amp; Identity Details</span><span class="lsp-cat-badge" id="panCorrTypeBadge">Name Correction</span></h4>
    <div class="filter-grid">
-    <label>Applicant Full Name<input type="text" id="panCorrName" style="text-transform:uppercase" placeholder="UPDATED / CORRECTED FULL NAME" required></label>
-    <label>Father's Name<input type="text" id="panCorrFather" style="text-transform:uppercase" placeholder="FATHER'S FULL NAME" required></label>
-    <label>Mother's Name<input type="text" id="panCorrMother" style="text-transform:uppercase" placeholder="MOTHER'S FULL NAME" required></label>
+    <label>Applicant Full Name<input type="text" id="panCorrName" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="UPDATED / CORRECTED FULL NAME" required></label>
+    <label>Father's Name<input type="text" id="panCorrFather" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="FATHER'S FULL NAME" required></label>
+    <label>Mother's Name<input type="text" id="panCorrMother" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="MOTHER'S FULL NAME" required></label>
     <label>Date of Birth (DD-MM-YYYY)<input type="date" id="panCorrDob" required></label>
     <label>Aadhar Number<input type="text" id="panCorrAadhaar" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhar number" required></label>
     <label>Mobile Number<input type="tel" id="panCorrMobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required></label>
     <label>Email ID<input type="email" id="panCorrEmail" value="cschafrada@gmail.com" placeholder="cschafrada@gmail.com"></label>
-    <label>Full Address<input type="text" id="panCorrAddress" style="text-transform:uppercase" placeholder="VILLAGE / TEHSIL / DISTRICT" required></label>
+    <label>Full Address<input type="text" id="panCorrAddress" inputmode="text" autocomplete="off" style="text-transform:uppercase" placeholder="VILLAGE / TEHSIL / DISTRICT" required></label>
    </div>
   </div>
   <div class="toolbar-actions">
