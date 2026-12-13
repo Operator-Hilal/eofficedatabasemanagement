@@ -933,6 +933,33 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 .mj-btn-danger{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
 .mj-btn-sm{padding:4px 8px;font-size:11.5px;border-radius:6px}
 
+/* === Accounts Management Month-Wise (True Full Screen + Masjid Accountant Emerald Theme) === */
+main:has(> #amDashboard:not(.hidden)){max-width:100%!important;width:100%!important;margin:10px 0!important;padding:0 16px!important}
+#amDashboard{width:100%;max-width:100%;margin:0;padding:8px 4px 50px;box-sizing:border-box}
+#amDashboard .mj-card,#amDashboard .mj-month-bar,#amDashboard .mj-table-wrap{background:#ffffff!important;opacity:1!important;min-width:0;box-sizing:border-box}
+#amDashboard .mj-ie-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+#amDashboard .mj-ie-grid > div{min-width:0}
+#amDashboard .mj-bottom-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#amDashboard .mj-bottom-grid > div{min-width:0}
+@media(max-width:1024px){#amDashboard .mj-bottom-grid{grid-template-columns:minmax(0,1fr)}}
+#amDashboard .mj-table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid #cbd5e1;border-radius:10px}
+#amDashboard .mj-table{width:100%;font-size:13px;border-collapse:collapse}
+#amDashboard .mj-table th{background:#065f46;color:#fff;padding:8px 10px;font-size:11.5px;white-space:nowrap;word-break:normal}
+#amDashboard .mj-table td{padding:8px 10px;word-break:normal;overflow-wrap:break-word;vertical-align:middle}
+#amDashboard .mj-table tbody tr:nth-child(odd) td{background:#ffffff}
+#amDashboard .mj-table tbody tr:nth-child(even) td{background:#f8fafc}
+#amDashboard .mj-table tfoot td{background:#ecfdf5;color:#064e3b;border-top:2px solid #065f46;white-space:nowrap}
+#amDashboard .am-nw{white-space:nowrap!important}
+.am-mw-banner{background:linear-gradient(120deg,#064e3b,#065f46 55%,#047857);color:#fff;border-radius:16px;padding:18px 22px;border:1px solid #d4af3799;box-shadow:0 12px 30px #064e3b26;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.am-mw-banner h1{margin:0;font-size:20px;letter-spacing:.4px;color:#fef3c7}
+.am-mw-banner p{margin:4px 0 0;font-size:12.5px;color:#d1fae5}
+#amDashboard .mj-pill:hover{border-color:#047857;background:#ecfdf5}
+#amDashboard .mj-pill.active{background:#065f46;color:#fff;border-color:#065f46}
+#amDashboard .mj-card-hdr h2{color:#064e3b}
+#amDashboard .mj-btn-primary{background:#065f46;color:#fff;border-color:#065f46}
+.am-mw-totbal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.am-mw-totbal-grid{grid-template-columns:minmax(0,1fr)}}
+
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -2505,88 +2532,352 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 </div>
 
 <section id="amDashboard" class="hidden">
-<div class="welcome">
+ <div class="mj-top-bar">
+  <button type="button" class="mj-btn" id="amBackToWelcomePortal">← Back to Welcome Portal</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button type="button" class="mj-btn mj-btn-gold" id="amMwExportExcelBtn">📊 Export Excel (.xlsx)</button>
+   <button type="button" class="mj-btn mj-btn-primary" id="amMwExportPdfBtn">📄 Export Official PDF</button>
+   <button type="button" class="mj-btn mj-btn-danger" id="amLogoutBtn">Log out</button>
+  </div>
+ </div>
+
+ <div class="am-mw-banner">
   <div>
-   <div class="eyebrow">DBMS-2.0 Accounts Flow · Kupwara</div>
-   <h2>Accounts Management · <span id="amWelcomeRole">Data Manager</span></h2>
-   <p>Signed in as <strong id="amWelcomeName">DM_DBMS_KUP</strong> · CSC Hafrada Financial Control</p>
+   <h1>CSC HAFRADA — ACCOUNTS MANAGEMENT (MONTH-WISE)</h1>
+   <p>Signed in as <strong id="amWelcomeName">DM_DBMS_KUP</strong> (<span id="amWelcomeRole">Data Manager</span><span id="amRoleLabel" class="hidden"></span><span id="amSessionTypeLabel" class="hidden"></span>) · Monthly Income, Expenditure, Cashbook, Liabilities, Dues &amp; Balances</p>
   </div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <div class="user-pill"><strong id="amRoleLabel">ACCOUNTS MANAGER</strong><small id="amSessionTypeLabel">Demo session</small></div>
-  </div>
- </div>
- <div class="top-back-bar"><button type="button" class="back" id="amBackToWelcomePortal">← Back to Welcome Portal</button></div>
- <div class="section-head" style="margin-top:6px;flex-wrap:wrap;gap:12px">
-  <div><h3>Accounts Overview Dashboard</h3><p>Live Total Income, Total Expenses, Net Profit Balance, Category-wise &amp; Month-wise breakdown.</p></div>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-   <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#12447e;background:#fff;padding:6px 12px;border-radius:10px;border:1px solid #cbd5e1">Month:
-    <input type="month" id="amDashMonth" style="border:0;background:transparent;font-weight:700;color:#0f172a;font-size:13px;outline:none">
-   </label>
-   <button type="button" class="back" id="amDashMonthReset" style="padding:7px 12px;font-size:12px">All Months</button>
+  <div style="text-align:right">
+   <div style="font-size:11px;color:#a7f3d0;text-transform:uppercase;font-weight:700">Active Month</div>
+   <div id="amMwActiveMonthBadge" style="font-size:18px;font-weight:800;color:#fef3c7">—</div>
   </div>
  </div>
- <div class="am-kpi-grid" id="amDashKpis">
-  <div class="am-kpi in"><span>Total Income</span><strong id="amKpiTotalIncome">₹0</strong><small id="amKpiIncomeSub">0 income records</small></div>
-  <div class="am-kpi out"><span>Total Expenses</span><strong id="amKpiTotalExpense">₹0</strong><small id="amKpiExpenseSub">0 expense records</small></div>
-  <div class="am-kpi profit"><span>Total Profit / Net Balance</span><strong id="amKpiNetProfit">₹0</strong><small id="amKpiProfitSub">Income − Expenses</small></div>
-  <div class="am-kpi net"><span>Cashbook Balance</span><strong id="amKpiCashBalance">₹0</strong><small id="amKpiCashSub">0 entries</small></div>
-  <div class="am-kpi due"><span>Pending Dues (Udhaar)</span><strong id="amKpiPendingDues">₹0</strong><small id="amKpiDuesSub">0 unsettled</small></div>
+
+ <!-- Month Switcher & Saved Months -->
+ <div class="mj-month-bar">
+  <div class="mj-month-controls">
+   <div class="mj-month-left">
+    <strong style="font-size:13px;color:#071b3b">Select Month:</strong>
+    <button type="button" class="mj-btn mj-btn-sm" id="amMwPrevMonthBtn">◀ Prev</button>
+    <input type="month" id="amMwMonthInput" style="padding:6px 10px;border:1px solid #065f46;border-radius:8px;font-weight:700;font-size:13px">
+    <button type="button" class="mj-btn mj-btn-sm" id="amMwNextMonthBtn">Next ▶</button>
+   </div>
+   <div class="mj-month-right">
+    <button type="button" class="mj-btn mj-btn-gold" id="amMwCarryBalBtn">↻ Carry Forward Opening Balance</button>
+   </div>
+  </div>
+  <div class="mj-pills" id="amMwSavedMonthPills"></div>
  </div>
- <div class="am-cat-dash-grid" id="amDashCategoryGrid">
-  <div class="am-cat-card">
-   <div class="am-cat-card-head"><h4>📈 Category-Wise Income</h4><span class="am-badge in" id="amDashIncCatTotal">₹0</span></div>
-   <div id="amDashCatIncome"><p style="margin:0;color:#64748b;font-size:13px">No income records yet.</p></div>
+
+ <!-- Section 1: Income & Expenditure Account Side-by-Side -->
+ <div class="mj-card">
+  <div class="mj-card-hdr">
+   <h2 id="amMwIETitle">INCOME &amp; EXPENDITURE ACCOUNT —</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwIEExportExcelBtn">📊 Export Excel (With Balances)</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwIEExportPdfBtn">📄 Export PDF (With Balances)</button>
+   </div>
   </div>
-  <div class="am-cat-card">
-   <div class="am-cat-card-head"><h4>📉 Category-Wise Expenses</h4><span class="am-badge out" id="amDashExpCatTotal">₹0</span></div>
-   <div id="amDashCatExpense"><p style="margin:0;color:#64748b;font-size:13px">No expense records yet.</p></div>
+  <div class="mj-ie-grid">
+   <!-- EXPENDITURE -->
+   <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+     <h3 style="margin:0;color:#991b1b;font-size:14px">EXPENDITURE ACCOUNT</h3>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwExpDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwExpDelCnt">0</span>)</button>
+      <button type="button" class="mj-btn mj-btn-sm" id="amMwExpSampleBtn">📥 Sample Format</button>
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwExpImportBtn">📤 Import Excel/CSV</button>
+      <input type="file" id="amMwExpImportFile" accept=".xlsx,.xls,.csv" hidden>
+     </div>
+    </div>
+    <form id="amMwExpForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+     <input type="hidden" id="amMwExpEditId">
+     <div class="mj-field"><label>Date</label><input type="date" id="amMwExpDate" required></div>
+     <div class="mj-field"><label>Category</label><select id="amMwExpCat"></select></div>
+     <div class="mj-field"><label>Mode</label><select id="amMwExpMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option></select></div>
+     <div class="mj-field"><label>Party / Vendor / Customer</label><input type="text" id="amMwExpParty" placeholder="Vendor / Party name"></div>
+     <div class="mj-field"><label>Title / Particular</label><input type="text" id="amMwExpPart" placeholder="e.g. Shop Rent / Wi-Fi" required></div>
+     <div class="mj-field"><label>Amount (₹)</label><input type="number" id="amMwExpAmt" min="0" step="0.01" required></div>
+     <div style="display:flex;gap:4px">
+      <button type="submit" class="mj-btn mj-btn-primary" id="amMwExpSaveBtn" style="flex:1">+ Add</button>
+      <button type="button" class="mj-btn hidden" id="amMwExpCancelBtn">✕</button>
+     </div>
+    </form>
+    <div class="mj-table-wrap">
+     <table class="mj-table">
+      <thead><tr><th style="width:32px"><input type="checkbox" id="amMwExpSelectAll" title="Select All"></th><th>Date</th><th>Category</th><th>Party / Vendor / Customer</th><th>Title / Particular</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="amMwExpTbody"></tbody>
+      <tfoot><tr><td colspan="5">TOTAL EXPENDITURE</td><td id="amMwExpTotal">₹0</td><td></td></tr></tfoot>
+     </table>
+    </div>
+   </div>
+
+   <!-- INCOME -->
+   <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+     <h3 style="margin:0;color:#166534;font-size:14px">INCOME ACCOUNT</h3>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwIncDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwIncDelCnt">0</span>)</button>
+      <button type="button" class="mj-btn mj-btn-sm" id="amMwIncSampleBtn">📥 Sample Format</button>
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwIncImportBtn">📤 Import Excel/CSV</button>
+      <input type="file" id="amMwIncImportFile" accept=".xlsx,.xls,.csv" hidden>
+     </div>
+    </div>
+    <form id="amMwIncForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+     <input type="hidden" id="amMwIncEditId">
+     <div class="mj-field"><label>Date</label><input type="date" id="amMwIncDate" required></div>
+     <div class="mj-field"><label>Category</label><select id="amMwIncCat"></select></div>
+     <div class="mj-field"><label>Mode</label><select id="amMwIncMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option></select></div>
+     <div class="mj-field"><label>Party / Vendor / Customer</label><input type="text" id="amMwIncParty" placeholder="Customer / Party name"></div>
+     <div class="mj-field"><label>Title / Particular</label><input type="text" id="amMwIncPart" placeholder="e.g. CSC Services / Bills" required></div>
+     <div class="mj-field"><label>Amount (₹)</label><input type="number" id="amMwIncAmt" min="0" step="0.01" required></div>
+     <div style="display:flex;gap:4px">
+      <button type="submit" class="mj-btn mj-btn-primary" id="amMwIncSaveBtn" style="flex:1">+ Add</button>
+      <button type="button" class="mj-btn hidden" id="amMwIncCancelBtn">✕</button>
+     </div>
+    </form>
+    <div class="mj-table-wrap">
+     <table class="mj-table">
+      <thead><tr><th style="width:32px"><input type="checkbox" id="amMwIncSelectAll" title="Select All"></th><th>Date</th><th>Category</th><th>Party / Vendor / Customer</th><th>Title / Particular</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="amMwIncTbody"></tbody>
+      <tfoot><tr><td colspan="5">TOTAL INCOME</td><td id="amMwIncTotal">₹0</td><td></td></tr></tfoot>
+     </table>
+    </div>
+   </div>
   </div>
  </div>
- <div class="am-cat-card" id="amDashMonthlyCard" style="margin-bottom:26px">
-  <div class="am-cat-card-head">
-   <h4>📅 Month-Wise Income &amp; Expenses</h4>
-   <span class="eyebrow" style="color:#12447e">Monthly P&amp;L Summary</span>
+
+ <!-- Section 2: 3 Bottom Summary Cards (Monthly Balance, Liabilities, Category-Wise Income & Exp) -->
+ <div class="mj-bottom-grid">
+  <!-- Card 1: Monthly Balance & Profit Summary -->
+  <div class="mj-card">
+   <div class="mj-card-hdr"><h2>MONTHLY BALANCE &amp; PROFIT SUMMARY</h2></div>
+   <table class="mj-kv-table">
+    <tbody>
+     <tr><td>OPENING BALANCE</td><td><input type="number" id="amMwOpeningBalInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td>INCOME IN THIS MONTH</td><td id="amMwSumInc" style="color:#166534">₹0</td></tr>
+     <tr><td>EXPENDITURE IN THIS MONTH</td><td id="amMwSumExp" style="color:#991b1b">₹0</td></tr>
+     <tr><td>NET PROFIT / (LOSS) THIS MONTH</td><td id="amMwSumProfit">₹0</td></tr>
+     <tr><td style="background:#ecfdf5;color:#064e3b">CLOSING BALANCE</td><td id="amMwSumClosing" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+    </tbody>
+   </table>
   </div>
-  <div class="am-table-wrap" style="box-shadow:none;border:1px solid #e2eaf4">
-   <table>
-    <thead>
-     <tr>
-      <th>Month</th>
-      <th>Income Entries</th>
-      <th>Total Income</th>
-      <th>Expense Entries</th>
-      <th>Total Expenses</th>
-      <th>Net Profit / Balance</th>
-     </tr>
-    </thead>
-    <tbody id="amDashMonthlyBody"></tbody>
+
+  <!-- Card 2: Liabilities Account -->
+  <div class="mj-card">
+   <div class="mj-card-hdr"><h2>LIABILITIES / PAYABLES ACCOUNT</h2><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwLiabDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwLiabDelCnt">0</span>)</button></div>
+   <form id="amMwLiabForm" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+    <input type="text" id="amMwLiabName" placeholder="Liability / Payable Particulars" required style="flex:1;min-width:120px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    <input type="number" id="amMwLiabAmt" placeholder="Amount" min="0" step="0.01" required style="width:90px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    <select id="amMwLiabStatus" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+     <option value="Pending">Pending</option>
+     <option value="Settled">Settled</option>
+    </select>
+    <button type="submit" class="mj-btn mj-btn-primary mj-btn-sm">+ Add</button>
+   </form>
+   <div class="mj-table-wrap">
+    <table class="mj-table">
+     <thead><tr><th style="width:32px"><input type="checkbox" id="amMwLiabSelectAll" title="Select All"></th><th>Liabilities</th><th>Amount (₹)</th><th>Status</th><th>Action</th></tr></thead>
+     <tbody id="amMwLiabTbody"></tbody>
+     <tfoot><tr><td colspan="2">ACTIVE LIABILITIES</td><td id="amMwLiabActiveTot">₹0</td><td colspan="2"></td></tr></tfoot>
+    </table>
+   </div>
+  </div>
+
+  <!-- Card 3: Category-Wise Income & Expenditures (Auto-Calculated) -->
+  <div class="mj-card">
+   <div class="mj-card-hdr"><h2>CATEGORY-WISE INCOME &amp; EXPENDITURES</h2><span style="font-size:11px;font-weight:700;color:#64748b">Auto-Calculated</span></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div>
+     <div style="font-size:11.5px;font-weight:800;color:#166534;margin-bottom:6px;text-transform:uppercase">📈 Income Categories</div>
+     <div class="mj-table-wrap">
+      <table class="mj-table">
+       <thead><tr><th>Category</th><th>Cnt</th><th>Amount</th></tr></thead>
+       <tbody id="amMwCatIncTbody"></tbody>
+       <tfoot><tr><td colspan="2">TOTAL</td><td id="amMwCatIncTot">₹0</td></tr></tfoot>
+      </table>
+     </div>
+    </div>
+    <div>
+     <div style="font-size:11.5px;font-weight:800;color:#991b1b;margin-bottom:6px;text-transform:uppercase">📉 Expense Categories</div>
+     <div class="mj-table-wrap">
+      <table class="mj-table">
+       <thead><tr><th>Category</th><th>Cnt</th><th>Amount</th></tr></thead>
+       <tbody id="amMwCatExpTbody"></tbody>
+       <tfoot><tr><td colspan="2">TOTAL</td><td id="amMwCatExpTot">₹0</td></tr></tfoot>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Section 3: Daily Cashbook / Daybook Side-by-Side (Cash Out & Cash In) -->
+ <div class="mj-card">
+  <div class="mj-card-hdr">
+   <h2 id="amMwCbTitle">DAILY CASHBOOK (CASH OUT &amp; CASH IN) —</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwCbExportExcelBtn">📊 Export Cashbook Excel</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwCbExportPdfBtn">📄 Export Cashbook PDF</button>
+   </div>
+  </div>
+  <div class="mj-ie-grid">
+   <!-- CASH OUT (PAYMENT) -->
+   <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+     <h3 style="margin:0;color:#991b1b;font-size:14px">CASH OUT (PAYMENT)</h3>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwCbOutDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwCbOutDelCnt">0</span>)</button>
+      <button type="button" class="mj-btn mj-btn-sm" id="amMwCbOutSampleBtn">📥 Sample Format</button>
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwCbOutImportBtn">📤 Import Excel/CSV</button>
+      <input type="file" id="amMwCbOutImportFile" accept=".xlsx,.xls,.csv" hidden>
+     </div>
+    </div>
+    <form id="amMwCbOutForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
+     <input type="hidden" id="amMwCbOutEditId">
+     <div class="mj-field"><label>Date</label><input type="date" id="amMwCbOutDate" required></div>
+     <div class="mj-field"><label>Category</label><select id="amMwCbOutCat"></select></div>
+     <div class="mj-field"><label>Payment Mode</label><select id="amMwCbOutMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option></select></div>
+     <div class="mj-field"><label>Particular / Description</label><input type="text" id="amMwCbOutPart" placeholder="e.g. Toner refill" required></div>
+     <div class="mj-field"><label>Amount (₹)</label><input type="number" id="amMwCbOutAmt" min="0" step="0.01" required></div>
+     <div class="mj-field"><label>Ref / Receipt No.</label><input type="text" id="amMwCbOutRef" placeholder="Auto if blank"></div>
+     <div class="mj-field"><label>Remarks</label><input type="text" id="amMwCbOutNotes" placeholder="Optional note"></div>
+     <div style="display:flex;gap:4px">
+      <button type="submit" class="mj-btn mj-btn-primary" id="amMwCbOutSaveBtn" style="flex:1">+ Add Cash Out</button>
+      <button type="button" class="mj-btn hidden" id="amMwCbOutCancelBtn">✕</button>
+     </div>
+    </form>
+    <div class="mj-table-wrap">
+     <table class="mj-table">
+      <thead><tr><th style="width:32px"><input type="checkbox" id="amMwCbOutSelectAll" title="Select All"></th><th>Date</th><th>Ref No.</th><th>Category / Mode</th><th>Particular / Description</th><th>Remarks</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="amMwCbOutTbody"></tbody>
+      <tfoot><tr><td colspan="6">TOTAL CASH OUT</td><td id="amMwCbOutTotal">₹0</td><td></td></tr></tfoot>
+     </table>
+    </div>
+   </div>
+
+   <!-- CASH IN (RECEIPT) -->
+   <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+     <h3 style="margin:0;color:#166534;font-size:14px">CASH IN (RECEIPT)</h3>
+     <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwCbInDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwCbInDelCnt">0</span>)</button>
+      <button type="button" class="mj-btn mj-btn-sm" id="amMwCbInSampleBtn">📥 Sample Format</button>
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwCbInImportBtn">📤 Import Excel/CSV</button>
+      <input type="file" id="amMwCbInImportFile" accept=".xlsx,.xls,.csv" hidden>
+     </div>
+    </div>
+    <form id="amMwCbInForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
+     <input type="hidden" id="amMwCbInEditId">
+     <div class="mj-field"><label>Date</label><input type="date" id="amMwCbInDate" required></div>
+     <div class="mj-field"><label>Category</label><select id="amMwCbInCat"></select></div>
+     <div class="mj-field"><label>Payment Mode</label><select id="amMwCbInMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option></select></div>
+     <div class="mj-field"><label>Particular / Description</label><input type="text" id="amMwCbInPart" placeholder="e.g. Domicile fee" required></div>
+     <div class="mj-field"><label>Amount (₹)</label><input type="number" id="amMwCbInAmt" min="0" step="0.01" required></div>
+     <div class="mj-field"><label>Ref / Receipt No.</label><input type="text" id="amMwCbInRef" placeholder="Auto if blank"></div>
+     <div class="mj-field"><label>Remarks</label><input type="text" id="amMwCbInNotes" placeholder="Optional note"></div>
+     <div style="display:flex;gap:4px">
+      <button type="submit" class="mj-btn mj-btn-primary" id="amMwCbInSaveBtn" style="flex:1">+ Add Cash In</button>
+      <button type="button" class="mj-btn hidden" id="amMwCbInCancelBtn">✕</button>
+     </div>
+    </form>
+    <div class="mj-table-wrap">
+     <table class="mj-table">
+      <thead><tr><th style="width:32px"><input type="checkbox" id="amMwCbInSelectAll" title="Select All"></th><th>Date</th><th>Ref No.</th><th>Category / Mode</th><th>Particular / Description</th><th>Remarks</th><th>Amount</th><th>Action</th></tr></thead>
+      <tbody id="amMwCbInTbody"></tbody>
+      <tfoot><tr><td colspan="6">TOTAL CASH IN</td><td id="amMwCbInTotal">₹0</td><td></td></tr></tfoot>
+     </table>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Section 4: Total Balances (Bank + Cash + Cashbook + Dues) -->
+ <div class="mj-card">
+  <div class="mj-card-hdr"><h2>TOTAL BALANCES (BANK + CASH + CASHBOOK + DUES)</h2></div>
+  <div class="am-mw-totbal-grid">
+   <table class="mj-kv-table">
+    <tbody>
+     <tr><td>PAYMENT IN BANK A/C</td><td><input type="number" id="amMwBankBalInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td>CASH IN HAND</td><td><input type="number" id="amMwCashHandInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td style="background:#ecfdf5;color:#064e3b">TOTAL BALANCE (Bank + Cash)</td><td id="amMwSumTotalBal" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+     <tr><td>LIABILITIES (PENDING)</td><td id="amMwSumLiab" style="color:#991b1b">₹0</td></tr>
+     <tr><td>NET WORTH (Total Bal − Liabilities)</td><td id="amMwSumNetWorth">₹0</td></tr>
+    </tbody>
+   </table>
+   <table class="mj-kv-table">
+    <tbody>
+     <tr><td>CASHBOOK IN (THIS MONTH)</td><td id="amMwSumCbIn" style="color:#166534">₹0</td></tr>
+     <tr><td>CASHBOOK OUT (THIS MONTH)</td><td id="amMwSumCbOut" style="color:#991b1b">₹0</td></tr>
+     <tr><td style="background:#ecfdf5;color:#064e3b">CASHBOOK NET BALANCE</td><td id="amMwSumCbNet" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+     <tr><td>PENDING DUES (THIS MONTH)</td><td id="amMwSumDuesPending" style="color:#991b1b">₹0</td></tr>
+     <tr><td style="background:#ecfdf5;color:#064e3b">CASHBOOK CLOSING BALANCE</td><td id="amMwSumCbClosing" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+    </tbody>
    </table>
   </div>
  </div>
- <div class="section-head">
-  <div><h3>Accounts &amp; Finance Modules</h3><p>Select an accounts module below to manage cashbook, income/expenses, dues, or reports.</p></div>
-  <span class="eyebrow">4 modules</span>
+
+ <!-- Section 5: Customer Pending Dues / Udhaar (Month-Wise) -->
+ <div class="mj-card">
+  <div class="mj-card-hdr">
+   <h2 id="amMwDuesTitle">CUSTOMER PENDING DUES / UDHAAR —</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="text" id="amMwDuesSearch" placeholder="Search Customer, Mobile, Service..." style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px">
+    <select id="amMwDuesStatusFilter" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px">
+     <option value="All">All Status</option>
+     <option value="Settled">Settled</option>
+     <option value="Half Paid">Half Paid</option>
+     <option value="Pending">Pending</option>
+    </select>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwDuesDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwDuesDelCnt">0</span>)</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwDuesExportExcelBtn">📊 Export Excel</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwDuesExportPdfBtn">📄 Export PDF</button>
+   </div>
+  </div>
+  <form id="amMwDuesForm" class="mj-form-grid">
+   <input type="hidden" id="amMwDuesEditId">
+   <div class="mj-field"><label>Date</label><input type="date" id="amMwDuesDate" required></div>
+   <div class="mj-field"><label>Customer Name</label><input type="text" id="amMwDuesName" placeholder="Full name" required></div>
+   <div class="mj-field"><label>Mobile</label><input type="tel" id="amMwDuesPhone" placeholder="10-digit mobile" required></div>
+   <div class="mj-field"><label>Service / Particular</label><input type="text" id="amMwDuesService" placeholder="e.g. Domicile + Print" required></div>
+   <div class="mj-field"><label>Total Fee (₹)</label><input type="number" id="amMwDuesTotal" min="1" step="0.01" required></div>
+   <div class="mj-field"><label>Paid (₹)</label><input type="number" id="amMwDuesPaid" min="0" step="0.01" value="0"></div>
+   <div style="display:flex;gap:6px">
+    <button type="submit" class="mj-btn mj-btn-primary" id="amMwDuesSaveBtn" style="flex:1">+ Add Due</button>
+    <button type="button" class="mj-btn hidden" id="amMwDuesCancelBtn">Cancel</button>
+   </div>
+  </form>
+  <div class="mj-table-wrap">
+   <table class="mj-table">
+    <thead>
+     <tr>
+      <th style="width:32px"><input type="checkbox" id="amMwDuesSelectAll" title="Select All"></th>
+      <th>S.No</th>
+      <th>Date</th>
+      <th>Customer Name</th>
+      <th>Mobile</th>
+      <th>Service / Particular</th>
+      <th>Total Fee</th>
+      <th>Paid</th>
+      <th>Pending</th>
+      <th>Status</th>
+      <th>Actions</th>
+     </tr>
+    </thead>
+    <tbody id="amMwDuesTbody"></tbody>
+    <tfoot>
+     <tr>
+      <td colspan="6">TOTAL</td>
+      <td id="amMwDuesTotFee">₹0</td>
+      <td id="amMwDuesTotPaid">₹0</td>
+      <td id="amMwDuesTotPending">₹0</td>
+      <td colspan="2" id="amMwDuesTotCount">0 Accounts</td>
+     </tr>
+    </tfoot>
+   </table>
+  </div>
  </div>
- <div class="cards">
-  <button type="button" class="card" data-am-module="cashbook">
-   <div><div class="card-top"><span class="ico">📒</span><span class="mod-pill live">Live Workspace</span></div><strong>1. Daily Cashbook / Daybook</strong><small>Record daily Cash In &amp; Cash Out, Cash/UPI/Bank mode, and running closing balance.</small></div>
-   <div class="mod-footer"><span>Daybook Ledger</span><span>Open Workspace →</span></div>
-  </button>
-  <button type="button" class="card" data-am-module="incomeExpense">
-   <div><div class="card-top"><span class="ico">💸</span><span class="mod-pill live">Live Workspace</span></div><strong>2. Income &amp; Expenses</strong><small>Track CSC service income vs office expenses (rent, internet, stationery, salary).</small></div>
-   <div class="mod-footer"><span>Categorized Ledger</span><span>Open Workspace →</span></div>
-  </button>
-  <button type="button" class="card" data-am-module="dues">
-   <div><div class="card-top"><span class="ico">🧾</span><span class="mod-pill live">Live Workspace</span></div><strong>3. Pending Dues / Udhaar Register</strong><small>Track customer balances, record partial payments, and mark accounts settled.</small></div>
-   <div class="mod-footer"><span>Credit Control</span><span>Open Workspace →</span></div>
-  </button>
-  <button type="button" class="card" data-am-module="reports">
-   <div><div class="card-top"><span class="ico">📊</span><span class="mod-pill live">Live Workspace</span></div><strong>4. Reports &amp; Profit/Loss Summary</strong><small>View P&amp;L summary, Cash vs UPI split, category bars, and export multi-sheet Excel.</small></div>
-   <div class="mod-footer"><span>Analytics &amp; Export</span><span>Open Workspace →</span></div>
-  </button>
- </div>
+
  <div class="toast" id="amToast" role="status"></div>
- <div class="bottom"><span>Database Management System 2.0 · Accounts Manager</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="back" id="amLogoutBtn">Log out</button></div></div>
 </section>
 
 <!-- 1. DAILY CASHBOOK / DAYBOOK -->
@@ -4073,14 +4364,14 @@ window.dbmsProExcel = async function(opts){
     const tCell = ws.getCell('A1');
     tCell.value = 'CSC HAFRADA · KUPWARA — ' + String(title).toUpperCase();
     tCell.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-    tCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+    tCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
     tCell.alignment = { vertical:'middle', horizontal:'center' };
     ws.getRow(1).height = 30;
 
     ws.mergeCells('A2:' + lastCol + '2');
     const sCell = ws.getCell('A2');
     sCell.value = `${subtitle}   •   Exported: ${dateStr}   •   Total Records: ${rows.length}`;
-    sCell.font = { name:'Calibri', size:10, bold:true, color:{argb:'FF12447E'} };
+    sCell.font = { name:'Calibri', size:10, bold:true, color:{argb:'FF047857'} };
     sCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEDF4FF'} };
     sCell.alignment = { vertical:'middle', horizontal:'center' };
     sCell.border = { bottom:{style:'thin',color:{argb:'FFBFDBFE'}} };
@@ -4090,9 +4381,9 @@ window.dbmsProExcel = async function(opts){
     hr.height = 28;
     hr.eachCell(c => {
       c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FFFFFFFF'} };
-      c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF12447E'} };
+      c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF047857'} };
       c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
-      c.border = { top:{style:'thin',color:{argb:'FF93C5FD'}}, bottom:{style:'medium',color:{argb:'FF071B3B'}}, left:{style:'thin',color:{argb:'FF2B5C96'}}, right:{style:'thin',color:{argb:'FF2B5C96'}} };
+      c.border = { top:{style:'thin',color:{argb:'FF93C5FD'}}, bottom:{style:'medium',color:{argb:'FF064E3B'}}, left:{style:'thin',color:{argb:'FF2B5C96'}}, right:{style:'thin',color:{argb:'FF2B5C96'}} };
     });
 
     const curSet = new Set(currencyCols || []);
@@ -4125,7 +4416,7 @@ window.dbmsProExcel = async function(opts){
         c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FF0F2B4D'} };
         c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEAF6EF'} };
         c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
-        c.border = { top:{style:'medium',color:{argb:'FF12447E'}}, bottom:{style:'medium',color:{argb:'FF12447E'}}, left:{style:'thin',color:{argb:'FFCBD5E1'}}, right:{style:'thin',color:{argb:'FFCBD5E1'}} };
+        c.border = { top:{style:'medium',color:{argb:'FF047857'}}, bottom:{style:'medium',color:{argb:'FF047857'}}, left:{style:'thin',color:{argb:'FFCBD5E1'}}, right:{style:'thin',color:{argb:'FFCBD5E1'}} };
         if(curSet.has(colNum)) c.numFmt = '₹#,##0.00';
       });
     }
@@ -4224,7 +4515,8 @@ window.dbmsProPdf = async function(opts){
   }
 
   const w = window.open('','_blank'); if(!w){ alert('Please allow pop-ups to export PDF.'); return; }
-  w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;font-family:'Segoe UI',Arial,sans-serif}</style></head><body>${buildPage(rows,1,true)}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;font-family:'Segoe UI',Arial,sans-serif}</style></head><body>${buildPage(rows,1,true)}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
+</body></html>`);
   w.document.close();
 };
 
@@ -5558,6 +5850,7 @@ const DBMS_CLOUD_CONFIG = {
     'dbms_am_cashbook_v1',
     'dbms_am_incexp_v1',
     'dbms_am_dues_v1',
+    'dbms_am_monthly_v1',
     'dbms_masjid_accounts_v1'
   ];
 
@@ -6320,6 +6613,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function refreshDashboardKpis(){
+    if(typeof window.amMwRenderAll==='function') window.amMwRenderAll();
+    if(!$('amKpiCashBalance')) return;
     const selMonth = $('amDashMonth') ? $('amDashMonth').value : '';
     const cbAll = loadArr(CB_KEY);
     const ieAll = loadArr(IE_KEY);
@@ -7175,7 +7470,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $('amRepPrint').addEventListener('click',()=>window.print());
 
   seedIfEmpty();
-  window.amRefreshAll = function(){ refreshDashboardKpis(); };
+  window.amRefreshAll = function(){ refreshDashboardKpis(); if(typeof window.amMwRenderAll==='function') window.amMwRenderAll(); };
   window.amAskConfirm = askConfirm;
 })();
 </script>
@@ -7277,14 +7572,14 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const tCell = ws.getCell('A1');
       tCell.value = `CSC HAFRADA · KUPWARA — LABOUR SCHOLARSHIPS (${titleLabel.toUpperCase()})`;
       tCell.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      tCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      tCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       tCell.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 30;
 
       ws.mergeCells('A2:N2');
       const subCell = ws.getCell('A2');
       subCell.value = `Exported: ${new Date().toLocaleDateString('en-GB')}  |  Session: ${sessionFilter || 'All Sessions'}  |  Total Files: ${dataRows.length}`;
-      subCell.font = { name:'Calibri', size:10, bold:true, color:{argb:'FF12447E'} };
+      subCell.font = { name:'Calibri', size:10, bold:true, color:{argb:'FF047857'} };
       subCell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEDF4FF'} };
       subCell.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(2).height = 22;
@@ -7294,9 +7589,9 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       hRow.height = 26;
       hRow.eachCell(c=>{
         c.font = { name:'Calibri', size:10, bold:true, color:{argb:'FFFFFFFF'} };
-        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF12447E'} };
+        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF047857'} };
         c.alignment = { vertical:'middle', horizontal:'center', wrapText:true };
-        c.border = { top:{style:'thin',color:{argb:'FFCBD5E1'}}, bottom:{style:'medium',color:{argb:'FF071B3B'}}, left:{style:'thin',color:{argb:'FF335C8E'}}, right:{style:'thin',color:{argb:'FF335C8E'}} };
+        c.border = { top:{style:'thin',color:{argb:'FFCBD5E1'}}, bottom:{style:'medium',color:{argb:'FF064E3B'}}, left:{style:'thin',color:{argb:'FF335C8E'}}, right:{style:'thin',color:{argb:'FF335C8E'}} };
       });
 
       dataRows.forEach((d, idx)=>{
@@ -7369,7 +7664,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       .hdr-meta{text-align:right;font-size:11px;line-height:1.55;color:#e9c879;font-weight:700}
       table{width:100%;border-collapse:collapse;margin-top:8px}
       th,td{border:1px solid #cbd5e1;padding:9px 7px;vertical-align:middle;text-align:left;font-size:11.5px}
-      th{background:#12447e;color:#fff;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+      th{background:#047857;color:#fff;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;text-align:center}
       tbody tr:nth-child(even){background:#f8fafd}
       .tc{text-align:center}
       code{font-family:Consolas,monospace;font-size:11px;background:#eef4fc;padding:3px 5px;border-radius:4px;color:#12447e;font-weight:700}
@@ -8442,7 +8737,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — ${title.toUpperCase()}${isSelected?' (SELECTED '+rows.length+')':''}`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hdr = ['S.No.','Receipt Date','Bill Number','Consumer Name','Parentage','Consumer ID','Installation ID','Amount (₹)','Charges (₹)','Total (₹)','Payment Date','Status'];
@@ -8450,7 +8745,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       hr.height = 24;
       hr.eachCell(c=>{
         c.font = { name:'Calibri', size:10, bold:true, color:{argb:'FFFFFFFF'} };
-        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF12447E'} };
+        c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF047857'} };
         c.alignment = { vertical:'middle', horizontal:'center' };
       });
       rows.forEach((r,i)=>{
@@ -8469,7 +8764,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         c.font = { name:'Calibri', size:10.5, bold:true, color:{argb:'FF0F2B4D'} };
         c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FFEAF6EF'} };
         c.alignment = { vertical:'middle', horizontal:'center' };
-        c.border = { top:{style:'medium',color:{argb:'FF12447E'}}, bottom:{style:'medium',color:{argb:'FF12447E'}} };
+        c.border = { top:{style:'medium',color:{argb:'FF047857'}}, bottom:{style:'medium',color:{argb:'FF047857'}} };
         if(col>=8 && col<=10) c.numFmt = '₹#,##0.00';
       });
       [7,13,22,22,20,16,16,13,12,13,14,12].forEach((w,i)=>{ ws.getColumn(i+1).width = w; });
@@ -9391,12 +9686,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hr = ws.addRow(['S.No.','File No.','Year','Worker Name','Parentage','Reg. No.','Mobile','Applied For','Beneficiary(s)','Relation','Marriage Date','Status','Payment','Renewal Upto']);
       hr.height = 24;
-      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{
         const ms = r.members || [];
         const row = ws.addRow([i+1, r.fileNo, r.year, r.workerName, r.parentage, r.regNo, r.mobile, r.appliedFor||'1 Member', ms.map((m,k)=>`${ms.length>1?(k+1)+'. ':''}${m.name}`).join('\n'), ms.map(m=>m.relation).join('\n'), ms.map(m=>m.marriageDate||'—').join('\n'), ms.map(m=>m.status).join('\n'), r.paymentStatus, r.renewalUpto||'—']);
@@ -9423,7 +9718,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const st = fn => ms.map((m,k)=>`<div class="st-item">${fn(m,k)}</div>`).join('');
       return `<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td><b>${esc(r.workerName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.regNo)}</td><td class="tc">${esc(r.mobile)}</td><td class="tc">${esc(r.appliedFor||'1 Member')}</td><td>${st((m,k)=>`<b>${ms.length>1?(k+1)+'. ':''}${esc(m.name)}</b>`)}</td><td>${st(m=>esc(m.relation))}</td><td class="tc">${st(m=>esc(m.marriageDate||'—'))}</td><td>${st(m=>esc(m.status))}</td><td class="tc">${esc(r.paymentStatus)}</td><td class="tc">${esc(r.renewalUpto||'—')}</td></tr>`;
     }).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>Labour Marriage Assistance - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}.st-item+.st-item{border-top:1.5px dashed #94a3b8;margin-top:8px;padding-top:8px}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>Labour Marriage Assistance - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:middle}th{background:#047857;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}.st-item+.st-item{border-top:1.5px dashed #94a3b8;margin-top:8px;padding-top:8px}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -9868,12 +10163,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — SOCIAL WELFARE MARRIAGE ASSISTANCE (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hr = ws.addRow(['S.No.','File No.','Year','App. No.','Applicant (Bride)',"Father's Name",'Full Address','Marriage Date','Bank Account','Sub./Sanction Date','Status']);
       hr.height = 24;
-      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{
         const row = ws.addRow([i+1, r.fileNo, r.year, r.appNo||'—', r.brideName, r.fatherName, r.address, r.marriageDate||'—', r.bankAcc, r.sanctionDate||r.subDate||'—', r.status]);
         row.height = 24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
@@ -9892,7 +10187,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.appNo||'—')}</td><td><b>${esc(r.brideName)}</b></td><td>${esc(r.fatherName)}</td><td>${esc(r.address)}</td><td class="tc">${esc(r.marriageDate||'—')}</td><td><code>${esc(r.bankAcc)}</code></td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>SMAS - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — SOCIAL WELFARE MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Address</th><th>Marriage Date</th><th>Bank Account</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>SMAS - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#047857;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — SOCIAL WELFARE MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>App. No.</th><th>Applicant (Bride)</th><th>Father's Name</th><th>Address</th><th>Marriage Date</th><th>Bank Account</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -10302,12 +10597,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — OLD AGE PENSION SCHEME (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hr = ws.addRow(['S.No.','File No.','Year','Reference No.','Name of Applicant','Parentage / Spouse','Full Address','Category','Sub./Sanction Date','Status']);
       hr.height = 24;
-      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{
         const row = ws.addRow([i+1, r.fileNo, r.year, r.refNo||'—', r.name, r.parentage, r.address, r.category, r.sanctionDate||r.subDate||'—', r.status]);
         row.height = 24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
@@ -10326,7 +10621,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.refNo||'—')}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(r.category)}</td><td class="tc">${esc(r.sanctionDate||r.subDate||'—')}</td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>OAP Pension - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — OLD AGE PENSION SCHEME (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Date</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>OAP Pension - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px 6px;vertical-align:middle}th{background:#047857;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — OLD AGE PENSION SCHEME (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Reference No.</th><th>Name of Applicant</th><th>Parentage / Spouse</th><th>Full Address</th><th>Category</th><th>Date</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -10751,12 +11046,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','PAN No.','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Status']);
       hr.height = 24;
-      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.panNo||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
       [7,24,8,18,14,22,20,20,16,16,14,24,24,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
@@ -10772,7 +11067,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.panNo||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.mobile||'—')}</td><td>${esc(r.portal)}<br><small>${esc(r.category)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -11176,12 +11471,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
-      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
       const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','Existing PAN','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Correction Type','Status']);
       hr.height = 24;
-      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
       rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.oldPan||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category||'—',r.corrType,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
       [7,24,8,18,14,22,20,20,16,16,14,24,22,22,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
@@ -11197,7 +11492,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
     const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.oldPan||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.corrType)}</td><td>${esc(r.mobile||'—')}<br><small>${esc(r.portal)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -13904,7 +14199,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   ws2.addRow([]);
   const sHdr = ws2.addRow(['Molvi Sahib & Monthly Balance', 'Amount', 'Liabilities Account', 'Amount / Status', 'Total Balances', 'Amount']);
   sHdr.height = 24;
-  sHdr.eachCell(c => styleCell(c, 'FF12447E', 'FFFFFFFF', true));
+  sHdr.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
   const liabList = rec.liabilities || [];
   const sumPairs = [
    ['Molvi Sahib Monthly Salary (Fixed)', sum.molviFixed, liabList[0] ? liabList[0].name : 'Active Liabilities Total', liabList[0] ? `${fmtMoney(liabList[0].amount)} (${liabList[0].status})` : sum.activeLiab, 'Payment In Bank A/c', sum.bankBal],
@@ -14600,7 +14895,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   ws.addRow([]);
   const sHdr = ws.addRow(['Molvi Sahib & Monthly Balance', 'Amount', 'Liabilities Account', 'Amount / Status', 'Total Balances', 'Amount']);
   sHdr.height = 24;
-  sHdr.eachCell(c => styleCell(c, 'FF12447E', 'FFFFFFFF', true));
+  sHdr.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
   const liabList = rec.liabilities || [];
   [
    ['Molvi Sahib Monthly Salary (Fixed)', sum.molviFixed, liabList[0] ? liabList[0].name : 'Active Liabilities Total', liabList[0] ? `${fmtMoney(liabList[0].amount)} (${liabList[0].status})` : sum.activeLiab, 'Payment In Bank A/c', sum.bankBal],
@@ -14881,4 +15176,1007 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
  window.dbmsMergePreloadedRev(false);
 })();
 </script>
+
+<script>
+(() => {
+ const MW_KEY = 'dbms_am_monthly_v1';
+ const IE_KEY = 'dbms_am_incexp_v1';
+ const CB_KEY = 'dbms_am_cashbook_v1';
+ const DUE_KEY = 'dbms_am_dues_v1';
+ const INC_CATS = ['CSC Services','Bill Payment Collections','Recharge','Source Operators','Forms /Print/Liminating/Photographs','Salary','Other Services'];
+ const EXP_CATS = ['Home Expenses','Medical Expenses','Fare Expenses','EMI/Loan interest Expenses','Recharge Expenses','Laibilities Expenses','Gift/Mubarakas Expenses','Bill Payment Expenses','Personal Expenses','Other Expenses'];
+ const CB_IN_CATS = ['CSC Services','Bill Payment Collections','Recharge','Source Operators','Forms /Print/Liminating/Photographs','Salary','Other Services'];
+ const CB_OUT_CATS = ['Home Expenses','Service Fees','Approval Fees','Recharges','Bill Payments','Loan EMI/Interests','Personal Expenses','Office Expenses','Liabilities','Others'];
+
+ const $id = id => document.getElementById(id);
+ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ const fmtMoney = n => {
+  const num = Number(n || 0);
+  const abs = Math.abs(num).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  return (num < 0 ? '-₹' : '₹') + abs;
+ };
+ const dmy = iso => {
+  if (!iso) return '—';
+  const p = String(iso).split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+ };
+
+ function readArr(key) {
+  try {
+   const arr = JSON.parse(localStorage.getItem(key) || '[]');
+   return Array.isArray(arr) ? arr : [];
+  } catch (_) { return []; }
+ }
+ function writeArr(key, arr) {
+  localStorage.setItem(key, JSON.stringify(arr));
+ }
+ function monthLabel(ym) {
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '';
+  const [y, m] = ym.split('-').map(Number);
+  const names = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  return `${names[m - 1] || ''} ${y}`;
+ }
+ function shiftMonth(ym, delta) {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y, (m - 1) + delta, 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+ }
+
+ let activeMonth = new Date().toISOString().slice(0, 7);
+
+ // Populate category dropdowns
+ if ($id('amMwExpCat')) $id('amMwExpCat').innerHTML = EXP_CATS.map(c => `<option>${esc(c)}</option>`).join('');
+ if ($id('amMwIncCat')) $id('amMwIncCat').innerHTML = INC_CATS.map(c => `<option>${esc(c)}</option>`).join('');
+ if ($id('amMwCbOutCat')) $id('amMwCbOutCat').innerHTML = CB_OUT_CATS.map(c => `<option>${esc(c)}</option>`).join('');
+ if ($id('amMwCbInCat')) $id('amMwCbInCat').innerHTML = CB_IN_CATS.map(c => `<option>${esc(c)}</option>`).join('');
+
+ function getAllKnownMonths() {
+  const set = new Set();
+  readArr(MW_KEY).forEach(r => { if (r.month) set.add(r.month); });
+  readArr(IE_KEY).forEach(r => { if (r.date && r.date.length >= 7) set.add(r.date.slice(0, 7)); });
+  readArr(CB_KEY).forEach(r => { if (r.date && r.date.length >= 7) set.add(r.date.slice(0, 7)); });
+  readArr(DUE_KEY).forEach(r => { if (r.date && r.date.length >= 7) set.add(r.date.slice(0, 7)); });
+  return Array.from(set).sort((a, b) => b.localeCompare(a));
+ }
+
+ function getPrevClosingBalance(ym) {
+  const allMonths = getAllKnownMonths().filter(m => m < ym).sort((a, b) => b.localeCompare(a));
+  if (!allMonths.length) return 0;
+  return computeMonthSummary(allMonths[0]).closeBal;
+ }
+
+ function getOrCreateMonthMeta(ym, saveIfNew = false) {
+  const store = readArr(MW_KEY);
+  let rec = store.find(r => r.month === ym);
+  if (!rec) {
+   rec = {
+    month: ym,
+    openingBalance: getPrevClosingBalance(ym),
+    bankBalance: 0,
+    cashInHand: 0,
+    liabilities: [],
+    updatedAt: new Date().toISOString()
+   };
+   if (saveIfNew) {
+    store.push(rec);
+    writeArr(MW_KEY, store);
+   }
+  }
+  return rec;
+ }
+
+ function saveMonthMeta(rec) {
+  const store = readArr(MW_KEY);
+  rec.updatedAt = new Date().toISOString();
+  const idx = store.findIndex(r => r.month === rec.month);
+  if (idx >= 0) store[idx] = rec;
+  else store.push(rec);
+  writeArr(MW_KEY, store);
+ }
+
+ function computeMonthSummary(ym) {
+  const meta = readArr(MW_KEY).find(r => r.month === ym) || {
+   month: ym, openingBalance: 0, bankBalance: 0, cashInHand: 0, liabilities: []
+  };
+  const ie = readArr(IE_KEY).filter(r => (r.date || '').startsWith(ym));
+  const incRows = ie.filter(r => r.type === 'income');
+  const expRows = ie.filter(r => r.type === 'expense');
+  const totInc = incRows.reduce((a, b) => a + Number(b.amount || 0), 0);
+  const totExp = expRows.reduce((a, b) => a + Number(b.amount || 0), 0);
+
+  const incCatMap = {}, expCatMap = {};
+  incRows.forEach(r => {
+   const k = (r.category || 'Other Services').trim();
+   if (!incCatMap[k]) incCatMap[k] = { cnt: 0, amt: 0 };
+   incCatMap[k].cnt++; incCatMap[k].amt += Number(r.amount || 0);
+  });
+  expRows.forEach(r => {
+   const k = (r.category || 'Other Expenses').trim();
+   if (!expCatMap[k]) expCatMap[k] = { cnt: 0, amt: 0 };
+   expCatMap[k].cnt++; expCatMap[k].amt += Number(r.amount || 0);
+  });
+
+  const cbAll = readArr(CB_KEY);
+  const cb = cbAll.filter(r => (r.date || '').startsWith(ym));
+  const cbInRows = cb.filter(r => r.type === 'in');
+  const cbOutRows = cb.filter(r => r.type === 'out');
+  const totCbIn = cbInRows.reduce((a, b) => a + Number(b.amount || 0), 0);
+  const totCbOut = cbOutRows.reduce((a, b) => a + Number(b.amount || 0), 0);
+  const cbNet = totCbIn - totCbOut;
+  const cbOpening = cbAll.filter(r => r.date && r.date.slice(0, 7) < ym).reduce((a, b) => a + (b.type === 'in' ? Number(b.amount || 0) : -Number(b.amount || 0)), 0);
+  const cbClosing = cbOpening + cbNet;
+
+  const openBal = Number(meta.openingBalance || 0);
+  const profit = totInc - totExp;
+  const closeBal = openBal + profit;
+  const liab = meta.liabilities || [];
+  const activeLiab = liab.filter(l => l.status !== 'Settled').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const bankBal = Number(meta.bankBalance || 0);
+  const cashHand = Number(meta.cashInHand || 0);
+  const totalBal = bankBal + cashHand;
+  const netWorth = totalBal - activeLiab;
+
+  const duesAll = readArr(DUE_KEY);
+  const duesMonth = duesAll.filter(r => (r.date || '').startsWith(ym));
+  let duesTotFee = 0, duesTotPaid = 0, duesTotPending = 0;
+  duesMonth.forEach(d => {
+   const tf = Number(d.total || 0), pd = Number(d.paid || 0);
+   duesTotFee += tf; duesTotPaid += pd; duesTotPending += Math.max(0, tf - pd);
+  });
+  const prevDuesPending = duesAll
+   .filter(r => r.date && r.date.slice(0, 7) < ym)
+   .reduce((a, d) => a + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
+
+  return { meta, incRows, expRows, totInc, totExp, incCatMap, expCatMap, cbInRows, cbOutRows, totCbIn, totCbOut, cbNet, cbOpening, cbClosing, openBal, profit, closeBal, liab, activeLiab, bankBal, cashHand, totalBal, netWorth, duesMonth, duesTotFee, duesTotPaid, duesTotPending, prevDuesPending };
+ }
+
+ function dueStatus(total, paid) {
+  if (total > 0 && paid >= total) return { label: 'Settled', cls: 'mj-badge-paid' };
+  if (paid > 0 && paid < total) return { label: 'Half Paid', cls: 'mj-badge-half' };
+  return { label: 'Pending', cls: 'mj-badge-pend' };
+ }
+
+ function updateSelCount(chkCls, delBtnId, delCntId, selAllId) {
+  const chks = Array.from(document.querySelectorAll('.' + chkCls));
+  const checked = chks.filter(c => c.checked).length;
+  if ($id(delCntId)) $id(delCntId).textContent = checked;
+  if ($id(delBtnId)) $id(delBtnId).disabled = checked === 0;
+  if ($id(selAllId)) $id(selAllId).checked = chks.length > 0 && checked === chks.length;
+ }
+
+ function amMwUpdateAllSelCounts() {
+  updateSelCount('am-mw-exp-chk', 'amMwExpDelSelectedBtn', 'amMwExpDelCnt', 'amMwExpSelectAll');
+  updateSelCount('am-mw-inc-chk', 'amMwIncDelSelectedBtn', 'amMwIncDelCnt', 'amMwIncSelectAll');
+  updateSelCount('am-mw-liab-chk', 'amMwLiabDelSelectedBtn', 'amMwLiabDelCnt', 'amMwLiabSelectAll');
+  updateSelCount('am-mw-cbout-chk', 'amMwCbOutDelSelectedBtn', 'amMwCbOutDelCnt', 'amMwCbOutSelectAll');
+  updateSelCount('am-mw-cbin-chk', 'amMwCbInDelSelectedBtn', 'amMwCbInDelCnt', 'amMwCbInSelectAll');
+  updateSelCount('am-mw-dues-chk', 'amMwDuesDelSelectedBtn', 'amMwDuesDelCnt', 'amMwDuesSelectAll');
+ }
+
+ function renderPills() {
+  const wrap = $id('amMwSavedMonthPills');
+  if (!wrap) return;
+  const months = getAllKnownMonths();
+  if (!months.length) {
+   wrap.innerHTML = '<span style="font-size:12px;color:#64748b">No saved months yet. Add an entry to save this month.</span>';
+   return;
+  }
+  wrap.innerHTML = months.map(m => {
+   const s = computeMonthSummary(m);
+   const act = m === activeMonth ? 'active' : '';
+   return `<button type="button" class="mj-pill ${act}" data-ammw-month="${esc(m)}">${esc(monthLabel(m))} · Bal: ${fmtMoney(s.closeBal)}</button>`;
+  }).join('');
+ }
+
+ function renderAll() {
+  if (!$id('amDashboard')) return;
+  if ($id('amMwMonthInput')) $id('amMwMonthInput').value = activeMonth;
+  const mLbl = monthLabel(activeMonth);
+  if ($id('amMwActiveMonthBadge')) $id('amMwActiveMonthBadge').textContent = mLbl;
+  if ($id('amMwIETitle')) $id('amMwIETitle').textContent = `INCOME & EXPENDITURE ACCOUNT — ${mLbl}`;
+  if ($id('amMwCbTitle')) $id('amMwCbTitle').textContent = `DAILY CASHBOOK (CASH OUT & CASH IN) — ${mLbl}`;
+  if ($id('amMwDuesTitle')) $id('amMwDuesTitle').textContent = `CUSTOMER PENDING DUES / UDHAAR — ${mLbl}`;
+
+  const defDate = activeMonth === new Date().toISOString().slice(0, 7) ? new Date().toISOString().slice(0, 10) : `${activeMonth}-01`;
+  if ($id('amMwExpDate') && !$id('amMwExpEditId').value) $id('amMwExpDate').value = defDate;
+  if ($id('amMwIncDate') && !$id('amMwIncEditId').value) $id('amMwIncDate').value = defDate;
+  if ($id('amMwCbOutDate') && !$id('amMwCbOutEditId').value) $id('amMwCbOutDate').value = defDate;
+  if ($id('amMwCbInDate') && !$id('amMwCbInEditId').value) $id('amMwCbInDate').value = defDate;
+  if ($id('amMwDuesDate') && !$id('amMwDuesEditId').value) $id('amMwDuesDate').value = defDate;
+
+  const meta = getOrCreateMonthMeta(activeMonth, false);
+  const sum = computeMonthSummary(activeMonth);
+
+  // Expenditure table: Date | Category | Party/Vendor/Customer | Title/Particular | Amount | Action
+  $id('amMwExpTbody').innerHTML = sum.expRows.length ? sum.expRows.map(e => `<tr>
+   <td><input type="checkbox" class="am-mw-exp-chk" value="${esc(e.id)}"></td>
+   <td class="am-nw">${esc(dmy(e.date))}</td>
+   <td style="font-size:12px"><strong>${esc(e.category || 'Other')}</strong><br><span style="color:#64748b">${esc(e.mode || 'Cash')}</span></td>
+   <td>${esc(e.party || '—')}</td>
+   <td style="text-align:left;font-weight:600">${esc(e.title || '')}</td>
+   <td class="am-nw" style="font-weight:700;color:#991b1b">${fmtMoney(e.amount)}</td>
+   <td style="white-space:nowrap">
+    <button type="button" class="mj-btn mj-btn-sm" data-ammw-exp-edit="${esc(e.id)}">Edit</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-exp-del="${esc(e.id)}">Del</button>
+   </td>
+  </tr>`).join('') : '<tr><td colspan="7" style="color:#64748b;padding:12px">No expenditure entries for this month</td></tr>';
+  $id('amMwExpTotal').textContent = fmtMoney(sum.totExp);
+
+  // Income table: Date | Category | Party/Vendor/Customer | Title/Particular | Amount | Action
+  $id('amMwIncTbody').innerHTML = sum.incRows.length ? sum.incRows.map(e => `<tr>
+   <td><input type="checkbox" class="am-mw-inc-chk" value="${esc(e.id)}"></td>
+   <td class="am-nw">${esc(dmy(e.date))}</td>
+   <td style="font-size:12px"><strong>${esc(e.category || 'Other')}</strong><br><span style="color:#64748b">${esc(e.mode || 'Cash')}</span></td>
+   <td>${esc(e.party || '—')}</td>
+   <td style="text-align:left;font-weight:600">${esc(e.title || '')}</td>
+   <td class="am-nw" style="font-weight:700;color:#166534">${fmtMoney(e.amount)}</td>
+   <td style="white-space:nowrap">
+    <button type="button" class="mj-btn mj-btn-sm" data-ammw-inc-edit="${esc(e.id)}">Edit</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-inc-del="${esc(e.id)}">Del</button>
+   </td>
+  </tr>`).join('') : '<tr><td colspan="7" style="color:#64748b;padding:12px">No income entries for this month</td></tr>';
+  $id('amMwIncTotal').textContent = fmtMoney(sum.totInc);
+
+  // Bottom Card 1: Monthly Balance
+  $id('amMwOpeningBalInput').value = Number(meta.openingBalance || 0);
+  $id('amMwSumInc').textContent = fmtMoney(sum.totInc);
+  $id('amMwSumExp').textContent = fmtMoney(sum.totExp);
+  $id('amMwSumProfit').textContent = fmtMoney(sum.profit);
+  $id('amMwSumProfit').style.color = sum.profit >= 0 ? '#166534' : '#991b1b';
+  $id('amMwSumClosing').textContent = fmtMoney(sum.closeBal);
+
+  // Bottom Card 2: Liabilities
+  $id('amMwLiabTbody').innerHTML = sum.liab.length ? sum.liab.map(l => `<tr>
+   <td><input type="checkbox" class="am-mw-liab-chk" value="${esc(l.id)}"></td>
+   <td style="text-align:left;font-weight:600">${esc(l.name)}</td>
+   <td style="font-weight:700">${fmtMoney(l.amount)}</td>
+   <td><button type="button" class="mj-btn mj-btn-sm ${l.status === 'Settled' ? 'mj-badge-paid' : 'mj-badge-pend'}" data-ammw-liab-toggle="${esc(l.id)}">${esc(l.status || 'Pending')}</button></td>
+   <td><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-liab-del="${esc(l.id)}">Del</button></td>
+  </tr>`).join('') : '<tr><td colspan="5" style="color:#64748b;padding:10px">No liabilities</td></tr>';
+  $id('amMwLiabActiveTot').textContent = fmtMoney(sum.activeLiab);
+
+  // Bottom Card 3: Category-Wise Income & Expenditures (Auto-Calculated)
+  const incCats = Object.entries(sum.incCatMap).sort((a, b) => b[1].amt - a[1].amt);
+  $id('amMwCatIncTbody').innerHTML = incCats.length ? incCats.map(([cat, v]) => `<tr>
+   <td style="text-align:left;font-weight:600;font-size:11.5px">${esc(cat)}</td>
+   <td>${v.cnt}</td>
+   <td style="font-weight:700;color:#166534">${fmtMoney(v.amt)}</td>
+  </tr>`).join('') : '<tr><td colspan="3" style="color:#64748b;padding:8px">No income</td></tr>';
+  $id('amMwCatIncTot').textContent = fmtMoney(sum.totInc);
+
+  const expCats = Object.entries(sum.expCatMap).sort((a, b) => b[1].amt - a[1].amt);
+  $id('amMwCatExpTbody').innerHTML = expCats.length ? expCats.map(([cat, v]) => `<tr>
+   <td style="text-align:left;font-weight:600;font-size:11.5px">${esc(cat)}</td>
+   <td>${v.cnt}</td>
+   <td style="font-weight:700;color:#991b1b">${fmtMoney(v.amt)}</td>
+  </tr>`).join('') : '<tr><td colspan="3" style="color:#64748b;padding:8px">No expenses</td></tr>';
+  $id('amMwCatExpTot').textContent = fmtMoney(sum.totExp);
+
+  // Cashbook Out & In Tables
+  $id('amMwCbOutTbody').innerHTML = sum.cbOutRows.length ? sum.cbOutRows.map(c => `<tr>
+   <td><input type="checkbox" class="am-mw-cbout-chk" value="${esc(c.id)}"></td>
+   <td class="am-nw">${esc(dmy(c.date))}</td>
+   <td class="am-nw" style="font-size:12px;font-weight:700">${esc(c.ref || '—')}</td>
+   <td style="font-size:11.5px"><strong>${esc(c.category || 'Others')}</strong><br><span style="color:#64748b">${esc(c.mode || 'Cash')}</span></td>
+   <td style="text-align:left;font-weight:600">${esc(c.particular || '')}</td>
+   <td style="font-size:11.5px;color:#475569">${esc(c.notes || '—')}</td>
+   <td class="am-nw" style="font-weight:700;color:#991b1b">${fmtMoney(c.amount)}</td>
+   <td style="white-space:nowrap">
+    <button type="button" class="mj-btn mj-btn-sm" data-ammw-cbout-edit="${esc(c.id)}">Edit</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-cbout-del="${esc(c.id)}">Del</button>
+   </td>
+  </tr>`).join('') : '<tr><td colspan="8" style="color:#64748b;padding:12px">No Cash Out entries for this month</td></tr>';
+  $id('amMwCbOutTotal').textContent = fmtMoney(sum.totCbOut);
+
+  $id('amMwCbInTbody').innerHTML = sum.cbInRows.length ? sum.cbInRows.map(c => `<tr>
+   <td><input type="checkbox" class="am-mw-cbin-chk" value="${esc(c.id)}"></td>
+   <td class="am-nw">${esc(dmy(c.date))}</td>
+   <td class="am-nw" style="font-size:12px;font-weight:700">${esc(c.ref || '—')}</td>
+   <td style="font-size:11.5px"><strong>${esc(c.category || 'CSC Services')}</strong><br><span style="color:#64748b">${esc(c.mode || 'Cash')}</span></td>
+   <td style="text-align:left;font-weight:600">${esc(c.particular || '')}</td>
+   <td style="font-size:11.5px;color:#475569">${esc(c.notes || '—')}</td>
+   <td class="am-nw" style="font-weight:700;color:#166534">${fmtMoney(c.amount)}</td>
+   <td style="white-space:nowrap">
+    <button type="button" class="mj-btn mj-btn-sm" data-ammw-cbin-edit="${esc(c.id)}">Edit</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-cbin-del="${esc(c.id)}">Del</button>
+   </td>
+  </tr>`).join('') : '<tr><td colspan="8" style="color:#64748b;padding:12px">No Cash In entries for this month</td></tr>';
+  $id('amMwCbInTotal').textContent = fmtMoney(sum.totCbIn);
+
+  // Total Balances (Moved below Cashbook)
+  $id('amMwBankBalInput').value = Number(meta.bankBalance || 0);
+  $id('amMwCashHandInput').value = Number(meta.cashInHand || 0);
+  $id('amMwSumLiab').textContent = fmtMoney(sum.activeLiab);
+  $id('amMwSumTotalBal').textContent = fmtMoney(sum.totalBal);
+  $id('amMwSumNetWorth').textContent = fmtMoney(sum.netWorth);
+  $id('amMwSumNetWorth').style.color = sum.netWorth >= 0 ? '#166534' : '#991b1b';
+  $id('amMwSumCbIn').textContent = fmtMoney(sum.totCbIn);
+  $id('amMwSumCbOut').textContent = fmtMoney(sum.totCbOut);
+  $id('amMwSumCbNet').textContent = fmtMoney(sum.cbNet);
+  $id('amMwSumDuesPending').textContent = fmtMoney(sum.duesTotPending);
+  if ($id('amMwSumCbClosing')) $id('amMwSumCbClosing').textContent = fmtMoney(sum.cbClosing);
+
+  // Dues Table (Month-Wise)
+  const dq = ($id('amMwDuesSearch')?.value || '').trim().toLowerCase();
+  const dst = $id('amMwDuesStatusFilter')?.value || 'All';
+  const duesFiltered = sum.duesMonth.map((d, i) => ({ ...d, _sno: i + 1 })).filter(d => {
+   const st = dueStatus(Number(d.total || 0), Number(d.paid || 0)).label;
+   if (dst !== 'All' && st !== dst) return false;
+   if (dq && !`${d.name||''} ${d.phone||''} ${d.service||''}`.toLowerCase().includes(dq)) return false;
+   return true;
+  });
+  $id('amMwDuesTbody').innerHTML = duesFiltered.length ? duesFiltered.map(d => {
+   const tf = Number(d.total || 0), pd = Number(d.paid || 0), pend = Math.max(0, tf - pd);
+   const st = dueStatus(tf, pd);
+   return `<tr>
+    <td><input type="checkbox" class="am-mw-dues-chk" value="${esc(d.id)}"></td>
+    <td>${d._sno}</td>
+    <td>${esc(dmy(d.date))}</td>
+    <td style="text-align:left;font-weight:700">${esc(d.name)}</td>
+    <td>${esc(d.phone || '—')}</td>
+    <td style="text-align:left">${esc(d.service || '')}</td>
+    <td style="font-weight:700">${fmtMoney(tf)}</td>
+    <td style="color:#166534;font-weight:700">${fmtMoney(pd)}</td>
+    <td style="color:${pend > 0 ? '#991b1b' : '#166534'};font-weight:700">${fmtMoney(pend)}</td>
+    <td><span class="mj-badge ${st.cls}">${st.label}</span></td>
+    <td style="white-space:nowrap">
+     ${pend > 0 ? `<button type="button" class="mj-btn mj-btn-sm mj-btn-primary" data-ammw-due-pay="${esc(d.id)}">+ Pay</button>` : ''}
+     <button type="button" class="mj-btn mj-btn-sm" data-ammw-due-edit="${esc(d.id)}">Edit</button>
+     <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-due-del="${esc(d.id)}">Del</button>
+    </td>
+   </tr>`;
+  }).join('') : '<tr><td colspan="11" style="color:#64748b;padding:14px">No customer dues recorded for this month.</td></tr>';
+  $id('amMwDuesTotFee').textContent = fmtMoney(sum.duesTotFee);
+  $id('amMwDuesTotPaid').textContent = fmtMoney(sum.duesTotPaid);
+  $id('amMwDuesTotPending').textContent = fmtMoney(sum.duesTotPending);
+  $id('amMwDuesTotCount').textContent = `${sum.duesMonth.length} Accounts`;
+
+  renderPills();
+  amMwUpdateAllSelCounts();
+ }
+ window.amMwRenderAll = renderAll;
+
+ // Month switching
+ $id('amMwMonthInput')?.addEventListener('change', e => { if (e.target.value) { activeMonth = e.target.value; renderAll(); } });
+ $id('amMwPrevMonthBtn')?.addEventListener('click', () => { activeMonth = shiftMonth(activeMonth, -1); renderAll(); });
+ $id('amMwNextMonthBtn')?.addEventListener('click', () => { activeMonth = shiftMonth(activeMonth, 1); renderAll(); });
+ $id('amMwSavedMonthPills')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-ammw-month]');
+  if (btn) { activeMonth = btn.dataset.ammwMonth; renderAll(); }
+ });
+ $id('amMwCarryBalBtn')?.addEventListener('click', () => {
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.openingBalance = getPrevClosingBalance(activeMonth);
+  saveMonthMeta(rec);
+  renderAll();
+ });
+
+ // Expenditure CRUD
+ $id('amMwExpForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const list = readArr(IE_KEY);
+  const eid = $id('amMwExpEditId').value;
+  const item = {
+   id: eid || ('ie_' + Date.now()),
+   date: $id('amMwExpDate').value,
+   type: 'expense',
+   category: $id('amMwExpCat').value || 'Other Expenses',
+   mode: $id('amMwExpMode').value || 'Cash',
+   party: $id('amMwExpParty').value.trim(),
+   title: $id('amMwExpPart').value.trim(),
+   amount: Number($id('amMwExpAmt').value || 0),
+   notes: ''
+  };
+  if (eid) {
+   const idx = list.findIndex(x => String(x.id) === String(eid));
+   if (idx >= 0) list[idx] = { ...list[idx], ...item };
+  } else list.push(item);
+  writeArr(IE_KEY, list);
+  $id('amMwExpEditId').value = ''; $id('amMwExpParty').value = ''; $id('amMwExpPart').value = ''; $id('amMwExpAmt').value = '';
+  $id('amMwExpSaveBtn').textContent = '+ Add'; $id('amMwExpCancelBtn').classList.add('hidden');
+  renderAll();
+ });
+ $id('amMwExpCancelBtn')?.addEventListener('click', () => {
+  $id('amMwExpEditId').value = ''; $id('amMwExpParty').value = ''; $id('amMwExpPart').value = ''; $id('amMwExpAmt').value = '';
+  $id('amMwExpSaveBtn').textContent = '+ Add'; $id('amMwExpCancelBtn').classList.add('hidden');
+ });
+ $id('amMwExpTbody')?.addEventListener('click', e => {
+  const ed = e.target.closest('[data-ammw-exp-edit]'), dl = e.target.closest('[data-ammw-exp-del]');
+  if (ed) {
+   const r = readArr(IE_KEY).find(x => String(x.id) === String(ed.dataset.ammwExpEdit));
+   if (!r) return;
+   $id('amMwExpEditId').value = r.id; $id('amMwExpDate').value = r.date;
+   if (r.category) $id('amMwExpCat').value = r.category;
+   if (r.mode) $id('amMwExpMode').value = r.mode;
+   $id('amMwExpParty').value = r.party || '';
+   $id('amMwExpPart').value = r.title || ''; $id('amMwExpAmt').value = r.amount || 0;
+   $id('amMwExpSaveBtn').textContent = 'Save'; $id('amMwExpCancelBtn').classList.remove('hidden');
+  } else if (dl) {
+   if (!confirm('Delete this expenditure entry?')) return;
+   writeArr(IE_KEY, readArr(IE_KEY).filter(x => String(x.id) !== String(dl.dataset.ammwExpDel)));
+   renderAll();
+  }
+ });
+
+ // Income CRUD
+ $id('amMwIncForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const list = readArr(IE_KEY);
+  const eid = $id('amMwIncEditId').value;
+  const item = {
+   id: eid || ('ie_' + Date.now()),
+   date: $id('amMwIncDate').value,
+   type: 'income',
+   category: $id('amMwIncCat').value || 'CSC Services',
+   mode: $id('amMwIncMode').value || 'Cash',
+   party: $id('amMwIncParty').value.trim(),
+   title: $id('amMwIncPart').value.trim(),
+   amount: Number($id('amMwIncAmt').value || 0),
+   notes: ''
+  };
+  if (eid) {
+   const idx = list.findIndex(x => String(x.id) === String(eid));
+   if (idx >= 0) list[idx] = { ...list[idx], ...item };
+  } else list.push(item);
+  writeArr(IE_KEY, list);
+  $id('amMwIncEditId').value = ''; $id('amMwIncParty').value = ''; $id('amMwIncPart').value = ''; $id('amMwIncAmt').value = '';
+  $id('amMwIncSaveBtn').textContent = '+ Add'; $id('amMwIncCancelBtn').classList.add('hidden');
+  renderAll();
+ });
+ $id('amMwIncCancelBtn')?.addEventListener('click', () => {
+  $id('amMwIncEditId').value = ''; $id('amMwIncParty').value = ''; $id('amMwIncPart').value = ''; $id('amMwIncAmt').value = '';
+  $id('amMwIncSaveBtn').textContent = '+ Add'; $id('amMwIncCancelBtn').classList.add('hidden');
+ });
+ $id('amMwIncTbody')?.addEventListener('click', e => {
+  const ed = e.target.closest('[data-ammw-inc-edit]'), dl = e.target.closest('[data-ammw-inc-del]');
+  if (ed) {
+   const r = readArr(IE_KEY).find(x => String(x.id) === String(ed.dataset.ammwIncEdit));
+   if (!r) return;
+   $id('amMwIncEditId').value = r.id; $id('amMwIncDate').value = r.date;
+   if (r.category) $id('amMwIncCat').value = r.category;
+   if (r.mode) $id('amMwIncMode').value = r.mode;
+   $id('amMwIncParty').value = r.party || '';
+   $id('amMwIncPart').value = r.title || ''; $id('amMwIncAmt').value = r.amount || 0;
+   $id('amMwIncSaveBtn').textContent = 'Save'; $id('amMwIncCancelBtn').classList.remove('hidden');
+  } else if (dl) {
+   if (!confirm('Delete this income entry?')) return;
+   writeArr(IE_KEY, readArr(IE_KEY).filter(x => String(x.id) !== String(dl.dataset.ammwIncDel)));
+   renderAll();
+  }
+ });
+
+ // Cashbook Out CRUD
+ $id('amMwCbOutForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const list = readArr(CB_KEY);
+  const eid = $id('amMwCbOutEditId').value;
+  const refVal = $id('amMwCbOutRef').value.trim() || ('CB-' + Date.now().toString().slice(-6));
+  const item = {
+   id: eid || ('cb_' + Date.now()),
+   date: $id('amMwCbOutDate').value,
+   type: 'out',
+   category: $id('amMwCbOutCat').value || 'Others',
+   mode: $id('amMwCbOutMode').value || 'Cash',
+   particular: $id('amMwCbOutPart').value.trim(),
+   amount: Number($id('amMwCbOutAmt').value || 0),
+   ref: refVal,
+   notes: $id('amMwCbOutNotes').value.trim()
+  };
+  if (eid) {
+   const idx = list.findIndex(x => String(x.id) === String(eid));
+   if (idx >= 0) list[idx] = { ...list[idx], ...item };
+  } else list.push(item);
+  writeArr(CB_KEY, list);
+  $id('amMwCbOutEditId').value = ''; $id('amMwCbOutPart').value = ''; $id('amMwCbOutAmt').value = ''; $id('amMwCbOutRef').value = ''; $id('amMwCbOutNotes').value = '';
+  $id('amMwCbOutSaveBtn').textContent = '+ Add Cash Out'; $id('amMwCbOutCancelBtn').classList.add('hidden');
+  renderAll();
+ });
+ $id('amMwCbOutCancelBtn')?.addEventListener('click', () => {
+  $id('amMwCbOutEditId').value = ''; $id('amMwCbOutPart').value = ''; $id('amMwCbOutAmt').value = ''; $id('amMwCbOutRef').value = ''; $id('amMwCbOutNotes').value = '';
+  $id('amMwCbOutSaveBtn').textContent = '+ Add Cash Out'; $id('amMwCbOutCancelBtn').classList.add('hidden');
+ });
+ $id('amMwCbOutTbody')?.addEventListener('click', e => {
+  const ed = e.target.closest('[data-ammw-cbout-edit]'), dl = e.target.closest('[data-ammw-cbout-del]');
+  if (ed) {
+   const r = readArr(CB_KEY).find(x => String(x.id) === String(ed.dataset.ammwCboutEdit));
+   if (!r) return;
+   $id('amMwCbOutEditId').value = r.id; $id('amMwCbOutDate').value = r.date;
+   if (r.category) $id('amMwCbOutCat').value = r.category;
+   if (r.mode) $id('amMwCbOutMode').value = r.mode;
+   $id('amMwCbOutPart').value = r.particular || ''; $id('amMwCbOutAmt').value = r.amount || 0;
+   $id('amMwCbOutRef').value = r.ref || ''; $id('amMwCbOutNotes').value = r.notes || '';
+   $id('amMwCbOutSaveBtn').textContent = 'Save'; $id('amMwCbOutCancelBtn').classList.remove('hidden');
+  } else if (dl) {
+   if (!confirm('Delete this Cash Out entry?')) return;
+   writeArr(CB_KEY, readArr(CB_KEY).filter(x => String(x.id) !== String(dl.dataset.ammwCboutDel)));
+   renderAll();
+  }
+ });
+
+ // Cashbook In CRUD
+ $id('amMwCbInForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const list = readArr(CB_KEY);
+  const eid = $id('amMwCbInEditId').value;
+  const refVal = $id('amMwCbInRef').value.trim() || ('CB-' + Date.now().toString().slice(-6));
+  const item = {
+   id: eid || ('cb_' + Date.now()),
+   date: $id('amMwCbInDate').value,
+   type: 'in',
+   category: $id('amMwCbInCat').value || 'CSC Services',
+   mode: $id('amMwCbInMode').value || 'Cash',
+   particular: $id('amMwCbInPart').value.trim(),
+   amount: Number($id('amMwCbInAmt').value || 0),
+   ref: refVal,
+   notes: $id('amMwCbInNotes').value.trim()
+  };
+  if (eid) {
+   const idx = list.findIndex(x => String(x.id) === String(eid));
+   if (idx >= 0) list[idx] = { ...list[idx], ...item };
+  } else list.push(item);
+  writeArr(CB_KEY, list);
+  $id('amMwCbInEditId').value = ''; $id('amMwCbInPart').value = ''; $id('amMwCbInAmt').value = ''; $id('amMwCbInRef').value = ''; $id('amMwCbInNotes').value = '';
+  $id('amMwCbInSaveBtn').textContent = '+ Add Cash In'; $id('amMwCbInCancelBtn').classList.add('hidden');
+  renderAll();
+ });
+ $id('amMwCbInCancelBtn')?.addEventListener('click', () => {
+  $id('amMwCbInEditId').value = ''; $id('amMwCbInPart').value = ''; $id('amMwCbInAmt').value = ''; $id('amMwCbInRef').value = ''; $id('amMwCbInNotes').value = '';
+  $id('amMwCbInSaveBtn').textContent = '+ Add Cash In'; $id('amMwCbInCancelBtn').classList.add('hidden');
+ });
+ $id('amMwCbInTbody')?.addEventListener('click', e => {
+  const ed = e.target.closest('[data-ammw-cbin-edit]'), dl = e.target.closest('[data-ammw-cbin-del]');
+  if (ed) {
+   const r = readArr(CB_KEY).find(x => String(x.id) === String(ed.dataset.ammwCbinEdit));
+   if (!r) return;
+   $id('amMwCbInEditId').value = r.id; $id('amMwCbInDate').value = r.date;
+   if (r.category) $id('amMwCbInCat').value = r.category;
+   if (r.mode) $id('amMwCbInMode').value = r.mode;
+   $id('amMwCbInPart').value = r.particular || ''; $id('amMwCbInAmt').value = r.amount || 0;
+   $id('amMwCbInRef').value = r.ref || ''; $id('amMwCbInNotes').value = r.notes || '';
+   $id('amMwCbInSaveBtn').textContent = 'Save'; $id('amMwCbInCancelBtn').classList.remove('hidden');
+  } else if (dl) {
+   if (!confirm('Delete this Cash In entry?')) return;
+   writeArr(CB_KEY, readArr(CB_KEY).filter(x => String(x.id) !== String(dl.dataset.ammwCbinDel)));
+   renderAll();
+  }
+ });
+
+ // Bottom card numeric inputs
+ [['amMwOpeningBalInput', 'openingBalance'], ['amMwBankBalInput', 'bankBalance'], ['amMwCashHandInput', 'cashInHand']].forEach(([elId, key]) => {
+  $id(elId)?.addEventListener('change', e => {
+   const rec = getOrCreateMonthMeta(activeMonth, true);
+   rec[key] = Number(e.target.value || 0);
+   saveMonthMeta(rec);
+   renderAll();
+  });
+ });
+
+ // Liabilities CRUD
+ $id('amMwLiabForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.liabilities = rec.liabilities || [];
+  rec.liabilities.push({
+   id: Date.now(),
+   name: $id('amMwLiabName').value.trim(),
+   amount: Number($id('amMwLiabAmt').value || 0),
+   status: $id('amMwLiabStatus').value || 'Pending'
+  });
+  saveMonthMeta(rec);
+  $id('amMwLiabName').value = ''; $id('amMwLiabAmt').value = '';
+  renderAll();
+ });
+ $id('amMwLiabTbody')?.addEventListener('click', e => {
+  const tg = e.target.closest('[data-ammw-liab-toggle]'), dl = e.target.closest('[data-ammw-liab-del]');
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  if (tg) {
+   const l = (rec.liabilities || []).find(x => String(x.id) === String(tg.dataset.ammwLiabToggle));
+   if (l) { l.status = l.status === 'Settled' ? 'Pending' : 'Settled'; saveMonthMeta(rec); renderAll(); }
+  } else if (dl) {
+   rec.liabilities = (rec.liabilities || []).filter(x => String(x.id) !== String(dl.dataset.ammwLiabDel));
+   saveMonthMeta(rec); renderAll();
+  }
+ });
+
+ // Dues CRUD
+ $id('amMwDuesSearch')?.addEventListener('input', renderAll);
+ $id('amMwDuesStatusFilter')?.addEventListener('change', renderAll);
+ $id('amMwDuesForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const list = readArr(DUE_KEY);
+  const eid = $id('amMwDuesEditId').value;
+  const item = {
+   id: eid || ('du_' + Date.now()),
+   date: $id('amMwDuesDate').value,
+   name: $id('amMwDuesName').value.trim(),
+   phone: $id('amMwDuesPhone').value.trim(),
+   address: '',
+   service: $id('amMwDuesService').value.trim(),
+   total: Number($id('amMwDuesTotal').value || 0),
+   paid: Number($id('amMwDuesPaid').value || 0),
+   dueDate: '',
+   notes: ''
+  };
+  if (eid) {
+   const idx = list.findIndex(x => String(x.id) === String(eid));
+   if (idx >= 0) list[idx] = { ...list[idx], ...item };
+  } else list.push(item);
+  writeArr(DUE_KEY, list);
+  $id('amMwDuesEditId').value = ''; $id('amMwDuesName').value = ''; $id('amMwDuesPhone').value = '';
+  $id('amMwDuesService').value = ''; $id('amMwDuesTotal').value = ''; $id('amMwDuesPaid').value = '0';
+  $id('amMwDuesSaveBtn').textContent = '+ Add Due'; $id('amMwDuesCancelBtn').classList.add('hidden');
+  renderAll();
+ });
+ $id('amMwDuesCancelBtn')?.addEventListener('click', () => {
+  $id('amMwDuesEditId').value = ''; $id('amMwDuesName').value = ''; $id('amMwDuesPhone').value = '';
+  $id('amMwDuesService').value = ''; $id('amMwDuesTotal').value = ''; $id('amMwDuesPaid').value = '0';
+  $id('amMwDuesSaveBtn').textContent = '+ Add Due'; $id('amMwDuesCancelBtn').classList.add('hidden');
+ });
+ $id('amMwDuesTbody')?.addEventListener('click', e => {
+  const payBtn = e.target.closest('[data-ammw-due-pay]');
+  const edBtn = e.target.closest('[data-ammw-due-edit]');
+  const delBtn = e.target.closest('[data-ammw-due-del]');
+  const list = readArr(DUE_KEY);
+  if (payBtn) {
+   const r = list.find(x => String(x.id) === String(payBtn.dataset.ammwDuePay));
+   if (!r) return;
+   const rem = Math.max(0, Number(r.total || 0) - Number(r.paid || 0));
+   const val = prompt(`Receive payment from ${r.name} (Pending: ₹${rem}):`, rem);
+   if (val === null) return;
+   const amt = Number(val || 0);
+   if (amt <= 0) return;
+   r.paid = Number(r.paid || 0) + amt;
+   writeArr(DUE_KEY, list);
+   if (confirm("Also record this payment in this month's Income Account?")) {
+    const ie = readArr(IE_KEY);
+    ie.push({
+     id: 'ie_' + Date.now(),
+     date: new Date().toISOString().slice(0, 10).startsWith(activeMonth) ? new Date().toISOString().slice(0, 10) : `${activeMonth}-01`,
+     type: 'income',
+     category: 'CSC Services',
+     mode: 'Cash',
+     party: r.name,
+     title: `Due Recovery (${r.service})`,
+     amount: amt,
+     notes: 'Recovered from Pending Dues'
+    });
+    writeArr(IE_KEY, ie);
+   }
+   renderAll();
+  } else if (edBtn) {
+   const r = list.find(x => String(x.id) === String(edBtn.dataset.ammwDueEdit));
+   if (!r) return;
+   $id('amMwDuesEditId').value = r.id; $id('amMwDuesDate').value = r.date;
+   $id('amMwDuesName').value = r.name; $id('amMwDuesPhone').value = r.phone || '';
+   $id('amMwDuesService').value = r.service || ''; $id('amMwDuesTotal').value = r.total || 0;
+   $id('amMwDuesPaid').value = r.paid || 0;
+   $id('amMwDuesSaveBtn').textContent = 'Save Changes'; $id('amMwDuesCancelBtn').classList.remove('hidden');
+  } else if (delBtn) {
+   if (!confirm('Delete this customer due entry?')) return;
+   writeArr(DUE_KEY, list.filter(x => String(x.id) !== String(delBtn.dataset.ammwDueDel)));
+   renderAll();
+  }
+ });
+
+ // Select All & Bulk Delete
+ const wireBulk = (selAllId, chkCls, delBtnId, onDel) => {
+  $id(selAllId)?.addEventListener('change', e => {
+   document.querySelectorAll('.' + chkCls).forEach(c => { c.checked = e.target.checked; });
+   amMwUpdateAllSelCounts();
+  });
+  document.addEventListener('change', e => {
+   if (e.target && e.target.classList && e.target.classList.contains(chkCls)) amMwUpdateAllSelCounts();
+  });
+  $id(delBtnId)?.addEventListener('click', () => {
+   const ids = Array.from(document.querySelectorAll('.' + chkCls + ':checked')).map(c => c.value);
+   if (!ids.length || !confirm(`Delete ${ids.length} selected record(s)?`)) return;
+   onDel(new Set(ids));
+   renderAll();
+  });
+ };
+ wireBulk('amMwExpSelectAll', 'am-mw-exp-chk', 'amMwExpDelSelectedBtn', set => writeArr(IE_KEY, readArr(IE_KEY).filter(x => !set.has(String(x.id)))));
+ wireBulk('amMwIncSelectAll', 'am-mw-inc-chk', 'amMwIncDelSelectedBtn', set => writeArr(IE_KEY, readArr(IE_KEY).filter(x => !set.has(String(x.id)))));
+ wireBulk('amMwCbOutSelectAll', 'am-mw-cbout-chk', 'amMwCbOutDelSelectedBtn', set => writeArr(CB_KEY, readArr(CB_KEY).filter(x => !set.has(String(x.id)))));
+ wireBulk('amMwCbInSelectAll', 'am-mw-cbin-chk', 'amMwCbInDelSelectedBtn', set => writeArr(CB_KEY, readArr(CB_KEY).filter(x => !set.has(String(x.id)))));
+ wireBulk('amMwDuesSelectAll', 'am-mw-dues-chk', 'amMwDuesDelSelectedBtn', set => writeArr(DUE_KEY, readArr(DUE_KEY).filter(x => !set.has(String(x.id)))));
+ wireBulk('amMwLiabSelectAll', 'am-mw-liab-chk', 'amMwLiabDelSelectedBtn', set => {
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.liabilities = (rec.liabilities || []).filter(x => !set.has(String(x.id)));
+  saveMonthMeta(rec);
+ });
+
+ // Sample Format & Excel/CSV Import for IE and Cashbook
+ function parseImportDate(v) {
+  if (typeof v === 'number' && window.XLSX && XLSX.SSF) {
+   const d = XLSX.SSF.parse_date_code(v);
+   if (d) return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+  }
+  const s = String(v || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (m) {
+   const yr = m[3].length === 2 ? '20' + m[3] : m[3];
+   return `${yr}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  }
+  return `${activeMonth}-01`;
+ }
+ function parseAmt(v) {
+  if (typeof v === 'number') return v;
+  return Number(String(v || '0').replace(/[^0-9.\-]/g, '')) || 0;
+ }
+ function downloadSample(kind) {
+  let rows, fname, sname;
+  if (kind === 'expense') {
+   rows = [{ Date: `${activeMonth}-01`, Category: 'Home Expenses', Mode: 'Cash', 'Party/Vendor/Customer': 'Landlord', 'Title/Particular': 'Office Rent', Amount: 3000 }];
+   fname = `Accounts_Expenditure_Sample_${activeMonth}.xlsx`; sname = 'Expenditure';
+  } else if (kind === 'income') {
+   rows = [{ Date: `${activeMonth}-01`, Category: 'CSC Services', Mode: 'Cash', 'Party/Vendor/Customer': 'Walk-in Citizen', 'Title/Particular': 'Domicile & Revenue Fees', Amount: 2400 }];
+   fname = `Accounts_Income_Sample_${activeMonth}.xlsx`; sname = 'Income';
+  } else if (kind === 'cb_out') {
+   rows = [{ Date: `${activeMonth}-01`, Category: 'Office Expenses', Mode: 'Cash', Particular: 'Printer Toner Refill', Amount: 850, RefNo: 'CB-101', Remarks: 'Office' }];
+   fname = `Cashbook_CashOut_Sample_${activeMonth}.xlsx`; sname = 'CashOut';
+  } else {
+   rows = [{ Date: `${activeMonth}-01`, Category: 'CSC Services', Mode: 'Cash', Particular: 'Domicile Fee Receipt', Amount: 1200, RefNo: 'CB-102', Remarks: 'Counter' }];
+   fname = `Cashbook_CashIn_Sample_${activeMonth}.xlsx`; sname = 'CashIn';
+  }
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, sname);
+  XLSX.writeFile(wb, fname);
+ }
+ function importIESheetFile(file, kind) {
+  if (!file || typeof XLSX === 'undefined') return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+   const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+   const ws = wb.Sheets[wb.SheetNames[0]];
+   const rows = XLSX.utils.sheet_to_json(ws, { raw: true, defval: '' });
+   const list = readArr(IE_KEY);
+   let added = 0;
+   rows.forEach((rawRow, idx) => {
+    const r = {};
+    Object.keys(rawRow).forEach(k => { r[String(k).trim().toLowerCase()] = rawRow[k]; });
+    const part = String(r['title/particular'] || r['title / particular'] || r.title || r.particulars || r.particular || r.description || '').trim();
+    const party = String(r['party/vendor/customer'] || r['party / vendor / customer'] || r.party || r.vendor || r.customer || '').trim();
+    const amt = parseAmt(r.amount ?? r['amount (₹)'] ?? r.amt ?? 0);
+    if (!part && !amt) return;
+    list.push({
+     id: 'ie_imp_' + Date.now() + '_' + idx,
+     date: parseImportDate(r.date ?? r['exp. date'] ?? r['inc. date']),
+     type: kind,
+     category: String(r.category || (kind === 'expense' ? 'Other Expenses' : 'CSC Services')).trim(),
+     mode: String(r.mode || r['payment mode'] || 'Cash').trim(),
+     party,
+     title: part || 'Imported Entry',
+     amount: amt,
+     notes: 'Imported'
+    });
+    added++;
+   });
+   writeArr(IE_KEY, list);
+   renderAll();
+   alert(`Imported ${added} ${kind} record(s)!`);
+  };
+  reader.readAsArrayBuffer(file);
+ }
+ function importCbSheetFile(file, cbType) {
+  if (!file || typeof XLSX === 'undefined') return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+   const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+   const ws = wb.Sheets[wb.SheetNames[0]];
+   const rows = XLSX.utils.sheet_to_json(ws, { raw: true, defval: '' });
+   const list = readArr(CB_KEY);
+   let added = 0;
+   rows.forEach((rawRow, idx) => {
+    const r = {};
+    Object.keys(rawRow).forEach(k => { r[String(k).trim().toLowerCase()] = rawRow[k]; });
+    const part = String(r.particular || r.particulars || r['particular / description'] || r.description || r.title || '').trim();
+    const amt = parseAmt(r.amount ?? r['amount (₹)'] ?? r.amt ?? 0);
+    if (!part && !amt) return;
+    list.push({
+     id: 'cb_imp_' + Date.now() + '_' + idx,
+     date: parseImportDate(r.date),
+     type: cbType,
+     category: String(r.category || (cbType === 'out' ? 'Others' : 'CSC Services')).trim(),
+     mode: String(r.mode || r['payment mode'] || 'Cash').trim(),
+     particular: part || 'Imported Entry',
+     amount: amt,
+     ref: String(r.refno || r['ref no.'] || r['ref / receipt no.'] || r.ref || '').trim() || ('CB-' + (Date.now() + idx).toString().slice(-6)),
+     notes: String(r.remarks || r.notes || '').trim()
+    });
+    added++;
+   });
+   writeArr(CB_KEY, list);
+   renderAll();
+   alert(`Imported ${added} Cash ${cbType === 'out' ? 'Out' : 'In'} record(s)!`);
+  };
+  reader.readAsArrayBuffer(file);
+ }
+ $id('amMwExpSampleBtn')?.addEventListener('click', () => downloadSample('expense'));
+ $id('amMwIncSampleBtn')?.addEventListener('click', () => downloadSample('income'));
+ $id('amMwCbOutSampleBtn')?.addEventListener('click', () => downloadSample('cb_out'));
+ $id('amMwCbInSampleBtn')?.addEventListener('click', () => downloadSample('cb_in'));
+ $id('amMwExpImportBtn')?.addEventListener('click', () => $id('amMwExpImportFile').click());
+ $id('amMwIncImportBtn')?.addEventListener('click', () => $id('amMwIncImportFile').click());
+ $id('amMwCbOutImportBtn')?.addEventListener('click', () => $id('amMwCbOutImportFile').click());
+ $id('amMwCbInImportBtn')?.addEventListener('click', () => $id('amMwCbInImportFile').click());
+ $id('amMwExpImportFile')?.addEventListener('change', e => { if (e.target.files[0]) importIESheetFile(e.target.files[0], 'expense'); e.target.value = ''; });
+ $id('amMwIncImportFile')?.addEventListener('change', e => { if (e.target.files[0]) importIESheetFile(e.target.files[0], 'income'); e.target.value = ''; });
+ $id('amMwCbOutImportFile')?.addEventListener('change', e => { if (e.target.files[0]) importCbSheetFile(e.target.files[0], 'out'); e.target.value = ''; });
+ $id('amMwCbInImportFile')?.addEventListener('change', e => { if (e.target.files[0]) importCbSheetFile(e.target.files[0], 'in'); e.target.value = ''; });
+
+ // Excel Export (Full Month-Wise Workbook including Cashbook & Category Summary)
+ async function exportMonthExcel(includeAll = true) {
+  if (typeof ExcelJS === 'undefined') return alert('ExcelJS not loaded.');
+  const sum = computeMonthSummary(activeMonth);
+  const mLbl = monthLabel(activeMonth);
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'CSC Hafrada · Accounts Management (Month-Wise)';
+  const currFmt = '₹#,##0.00';
+  const styleCell = (cell, bg, fg, bold, numFmt, sz) => {
+   cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+   cell.border = { top:{style:'thin',color:{argb:'FF94A3B8'}}, bottom:{style:'thin',color:{argb:'FF94A3B8'}}, left:{style:'thin',color:{argb:'FF94A3B8'}}, right:{style:'thin',color:{argb:'FF94A3B8'}} };
+   if (bg) cell.fill = { type:'pattern', pattern:'solid', fgColor:{argb:bg} };
+   cell.font = { name:'Calibri', size:sz || 11, bold:!!bold, color:{argb:fg || 'FF0F172A'} };
+   if (numFmt) cell.numFmt = numFmt;
+  };
+
+  // Sheet 1: Income & Expenditure
+  const ws1 = wb.addWorksheet('Income Expenditure', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+  ws1.mergeCells('A1:J1');
+  ws1.getCell('A1').value = `CSC HAFRADA · INCOME & EXPENDITURE — ${mLbl}`;
+  styleCell(ws1.getCell('A1'), 'FF064E3B', 'FFFEF3C7', true, null, 13);
+  ws1.getRow(1).height = 28;
+  const h1 = ws1.addRow(['Exp. Date', 'Exp. Category', 'Exp. Party/Vendor', 'Exp. Title/Particular', 'Exp. Amount', 'Inc. Date', 'Inc. Category', 'Inc. Party/Customer', 'Inc. Title/Particular', 'Inc. Amount']);
+  h1.height = 24;
+  h1.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
+  const maxLen = Math.max(sum.expRows.length, sum.incRows.length);
+  for (let i = 0; i < maxLen; i++) {
+   const ex = sum.expRows[i] || {};
+   const inc = sum.incRows[i] || {};
+   const r = ws1.addRow([ex.date ? dmy(ex.date) : '', ex.category || '', ex.party || '', ex.title || '', ex.amount != null ? Number(ex.amount) : '', inc.date ? dmy(inc.date) : '', inc.category || '', inc.party || '', inc.title || '', inc.amount != null ? Number(inc.amount) : '']);
+   r.height = 20;
+   r.eachCell((c, col) => styleCell(c, i % 2 ? 'FFF8FAFC' : 'FFFFFFFF', 'FF0F172A', false, (col === 5 || col === 10) && typeof c.value === 'number' ? currFmt : null));
+  }
+  const t1 = ws1.addRow(['', '', '', 'TOTAL EXPENDITURE', sum.totExp, '', '', '', 'TOTAL INCOME', sum.totInc]);
+  t1.height = 24;
+  t1.eachCell((c, col) => styleCell(c, 'FFECFDF5', 'FF064E3B', true, (col === 5 || col === 10) ? currFmt : null));
+  ws1.columns = [{width:12},{width:18},{width:18},{width:22},{width:14},{width:12},{width:18},{width:18},{width:22},{width:14}];
+
+  if (includeAll) {
+   // Sheet 2: Daily Cashbook
+   const wsCb = wb.addWorksheet('Daily Cashbook', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+   wsCb.mergeCells('A1:J1');
+   wsCb.getCell('A1').value = `CSC HAFRADA · DAILY CASHBOOK (CASH OUT & CASH IN) — ${mLbl}`;
+   styleCell(wsCb.getCell('A1'), 'FF064E3B', 'FFFEF3C7', true, null, 13);
+   const hCb = wsCb.addRow(['Out Date', 'Out Ref', 'Out Category', 'Out Particular', 'Out Amount', 'In Date', 'In Ref', 'In Category', 'In Particular', 'In Amount']);
+   hCb.height = 24;
+   hCb.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
+   const cbLen = Math.max(sum.cbOutRows.length, sum.cbInRows.length);
+   for (let i = 0; i < cbLen; i++) {
+    const o = sum.cbOutRows[i] || {}, n = sum.cbInRows[i] || {};
+    const r = wsCb.addRow([o.date ? dmy(o.date) : '', o.ref || '', o.category || '', o.particular || '', o.amount != null ? Number(o.amount) : '', n.date ? dmy(n.date) : '', n.ref || '', n.category || '', n.particular || '', n.amount != null ? Number(n.amount) : '']);
+    r.height = 20;
+    r.eachCell((c, col) => styleCell(c, i % 2 ? 'FFF8FAFC' : 'FFFFFFFF', 'FF0F172A', false, (col === 5 || col === 10) && typeof c.value === 'number' ? currFmt : null));
+   }
+   const tCb = wsCb.addRow(['', '', '', 'TOTAL CASH OUT', sum.totCbOut, '', '', '', 'TOTAL CASH IN', sum.totCbIn]);
+   tCb.height = 24;
+   tCb.eachCell((c, col) => styleCell(c, 'FFECFDF5', 'FF064E3B', true, (col === 5 || col === 10) ? currFmt : null));
+   wsCb.columns = [{width:12},{width:12},{width:18},{width:22},{width:14},{width:12},{width:12},{width:18},{width:22},{width:14}];
+
+   // Sheet 3: Pending Dues
+   const ws2 = wb.addWorksheet('Pending Dues', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 } });
+   ws2.mergeCells('A1:I1');
+   ws2.getCell('A1').value = `CUSTOMER PENDING DUES / UDHAAR — ${mLbl}`;
+   styleCell(ws2.getCell('A1'), 'FF064E3B', 'FFFEF3C7', true, null, 13);
+   const h2 = ws2.addRow(['S.No', 'Date', 'Customer Name', 'Mobile', 'Service / Particular', 'Total Fee', 'Paid', 'Pending', 'Status']);
+   h2.height = 24;
+   h2.eachCell(c => styleCell(c, 'FF047857', 'FFFFFFFF', true));
+   sum.duesMonth.forEach((d, i) => {
+    const tf = Number(d.total || 0), pd = Number(d.paid || 0), pend = Math.max(0, tf - pd);
+    const r = ws2.addRow([i + 1, dmy(d.date), d.name, d.phone || '', d.service || '', tf, pd, pend, dueStatus(tf, pd).label]);
+    r.height = 20;
+    r.eachCell((c, col) => styleCell(c, i % 2 ? 'FFF8FAFC' : 'FFFFFFFF', 'FF0F172A', col === 9, [6,7,8].includes(col) ? currFmt : null));
+   });
+   const t2 = ws2.addRow(['', '', 'TOTAL', '', '', sum.duesTotFee, sum.duesTotPaid, sum.duesTotPending, `${sum.duesMonth.length} Accounts`]);
+   t2.height = 24;
+   t2.eachCell((c, col) => styleCell(c, 'FFECFDF5', 'FF064E3B', true, [6,7,8].includes(col) ? currFmt : null));
+   ws2.columns = [{width:8},{width:13},{width:24},{width:15},{width:28},{width:14},{width:14},{width:14},{width:14}];
+  }
+
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `CSC_Accounts_${activeMonth}.xlsx`;
+  a.click();
+ }
+ $id('amMwExportExcelBtn')?.addEventListener('click', () => exportMonthExcel(true));
+ $id('amMwIEExportExcelBtn')?.addEventListener('click', () => exportMonthExcel(false));
+ $id('amMwCbExportExcelBtn')?.addEventListener('click', () => exportMonthExcel(true));
+
+ // PDF Print Export
+ function printMonthPdf(includeAll = true) {
+  const sum = computeMonthSummary(activeMonth);
+  const mLbl = monthLabel(activeMonth);
+  const w = window.open('', '_blank');
+  if (!w) return alert('Please allow pop-ups to export PDF.');
+  const maxLen = Math.max(sum.expRows.length, sum.incRows.length, 1);
+  const ieRowsHtml = Array.from({ length: maxLen }, (_, i) => {
+   const ex = sum.expRows[i] || {}, inc = sum.incRows[i] || {};
+   return `<tr>
+    <td>${ex.date ? esc(dmy(ex.date)) : ''}</td><td>${esc(ex.category||'')}</td><td>${esc(ex.party||'')}</td><td>${esc(ex.title||'')}</td><td style="text-align:right">${ex.amount != null ? fmtMoney(ex.amount) : ''}</td>
+    <td>${inc.date ? esc(dmy(inc.date)) : ''}</td><td>${esc(inc.category||'')}</td><td>${esc(inc.party||'')}</td><td>${esc(inc.title||'')}</td><td style="text-align:right">${inc.amount != null ? fmtMoney(inc.amount) : ''}</td>
+   </tr>`;
+  }).join('');
+
+  const cbLen = Math.max(sum.cbOutRows.length, sum.cbInRows.length, 1);
+  const cbRowsHtml = includeAll ? `
+   <h3 style="margin:12px 0 6px;color:#071b3b;font-size:13px">DAILY CASHBOOK (CASH OUT &amp; CASH IN) — ${esc(mLbl)}</h3>
+   <table><thead><tr><th>Out Date</th><th>Ref</th><th>Category</th><th>Particular</th><th>Amount</th><th>In Date</th><th>Ref</th><th>Category</th><th>Particular</th><th>Amount</th></tr></thead>
+   <tbody>${Array.from({ length: cbLen }, (_, i) => {
+    const o = sum.cbOutRows[i] || {}, n = sum.cbInRows[i] || {};
+    return `<tr><td>${o.date?esc(dmy(o.date)):''}</td><td>${esc(o.ref||'')}</td><td>${esc(o.category||'')}</td><td>${esc(o.particular||'')}</td><td style="text-align:right">${o.amount!=null?fmtMoney(o.amount):''}</td>
+     <td>${n.date?esc(dmy(n.date)):''}</td><td>${esc(n.ref||'')}</td><td>${esc(n.category||'')}</td><td>${esc(n.particular||'')}</td><td style="text-align:right">${n.amount!=null?fmtMoney(n.amount):''}</td></tr>`;
+   }).join('')}</tbody>
+   <tfoot><tr><td colspan="4">TOTAL CASH OUT</td><td>${fmtMoney(sum.totCbOut)}</td><td colspan="4">TOTAL CASH IN</td><td>${fmtMoney(sum.totCbIn)}</td></tr></tfoot></table>` : '';
+
+  w.document.write(`<!doctype html><html><head><title>CSC Accounts — ${esc(mLbl)}</title><style>
+   @page{size:landscape;margin:9mm} body{font-family:Arial,sans-serif;font-size:10.5px;color:#0f172a}
+   .hdr{background:#064e3b;color:#fef3c7;padding:10px 14px;border-radius:6px;text-align:center;margin-bottom:10px}
+   .hdr h2{margin:0;font-size:14px} .hdr p{margin:3px 0 0;font-size:10.5px;color:#dbeafe}
+   table{width:100%;border-collapse:collapse;margin-bottom:10px} th,td{border:1px solid #94a3b8;padding:4px 6px;text-align:center}
+   th{background:#047857;color:#fff;font-size:9.5px} tfoot td{background:#ecfdf5;font-weight:bold;color:#064e3b}
+   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+  </style></head><body>
+   <div class="hdr"><h2>CSC HAFRADA · ACCOUNTS MANAGEMENT — ${esc(mLbl)}</h2><p>Income &amp; Expenditure, Category Summary, Daily Cashbook &amp; Total Balances</p></div>
+   <table><thead><tr><th>Exp Date</th><th>Category</th><th>Party/Vendor</th><th>Title/Particular</th><th>Amount</th><th>Inc Date</th><th>Category</th><th>Party/Customer</th><th>Title/Particular</th><th>Amount</th></tr></thead>
+   <tbody>${ieRowsHtml}</tbody>
+   <tfoot><tr><td colspan="4">TOTAL EXPENDITURE</td><td>${fmtMoney(sum.totExp)}</td><td colspan="4">TOTAL INCOME</td><td>${fmtMoney(sum.totInc)}</td></tr></tfoot></table>
+   <div class="grid3">
+    <table><thead><tr><th colspan="2">MONTHLY BALANCE SUMMARY</th></tr></thead><tbody>
+     <tr><td>Opening Balance</td><td>${fmtMoney(sum.openBal)}</td></tr>
+     <tr><td>Income This Month</td><td>${fmtMoney(sum.totInc)}</td></tr>
+     <tr><td>Expenditure This Month</td><td>${fmtMoney(sum.totExp)}</td></tr>
+     <tr><td>Net Profit / (Loss)</td><td>${fmtMoney(sum.profit)}</td></tr>
+     <tr><td><strong>Closing Balance</strong></td><td><strong>${fmtMoney(sum.closeBal)}</strong></td></tr>
+    </tbody></table>
+    <table><thead><tr><th colspan="3">LIABILITIES ACCOUNT</th></tr></thead><tbody>
+     ${sum.liab.length ? sum.liab.map(l => `<tr><td>${esc(l.name)}</td><td>${fmtMoney(l.amount)}</td><td>${esc(l.status)}</td></tr>`).join('') : '<tr><td colspan="3">No liabilities</td></tr>'}
+     <tr><td><strong>Active Liabilities</strong></td><td colspan="2"><strong>${fmtMoney(sum.activeLiab)}</strong></td></tr>
+    </tbody></table>
+    <table><thead><tr><th colspan="2">TOTAL BALANCES</th></tr></thead><tbody>
+     <tr><td>Bank A/c Balance</td><td>${fmtMoney(sum.bankBal)}</td></tr>
+     <tr><td>Cash in Hand</td><td>${fmtMoney(sum.cashHand)}</td></tr>
+     <tr><td><strong>Total (Bank + Cash)</strong></td><td><strong>${fmtMoney(sum.totalBal)}</strong></td></tr>
+     <tr><td>Cashbook Net Balance</td><td>${fmtMoney(sum.cbNet)}</td></tr>
+     <tr><td>Pending Dues (This Month)</td><td>${fmtMoney(sum.duesTotPending)}</td></tr>
+     <tr><td><strong>Cashbook Closing Balance</strong></td><td><strong>${fmtMoney(sum.cbClosing)}</strong></td></tr>
+    </tbody></table>
+   </div>
+   ${cbRowsHtml}
+  </body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 300);
+ }
+ $id('amMwExportPdfBtn')?.addEventListener('click', () => printMonthPdf(true));
+ $id('amMwIEExportPdfBtn')?.addEventListener('click', () => printMonthPdf(false));
+ $id('amMwCbExportPdfBtn')?.addEventListener('click', () => printMonthPdf(true));
+ $id('amMwDuesExportPdfBtn')?.addEventListener('click', () => printMonthPdf(true));
+
+ $id('amMwDuesExportExcelBtn')?.addEventListener('click', () => {
+  const sum = computeMonthSummary(activeMonth);
+  if (!sum.duesMonth.length) return alert('No dues to export for this month.');
+  const rows = sum.duesMonth.map((d, i) => ({
+   'S.No': i + 1, Date: dmy(d.date), Customer: d.name, Mobile: d.phone || '', Service: d.service || '',
+   'Total Fee': Number(d.total || 0), Paid: Number(d.paid || 0), Pending: Math.max(0, Number(d.total || 0) - Number(d.paid || 0)),
+   Status: dueStatus(Number(d.total || 0), Number(d.paid || 0)).label
+  }));
+  if (window.dbmsProExcel) window.dbmsProExcel({ title: `Customer Pending Dues — ${monthLabel(activeMonth)}`, subtitle: 'CSC Hafrada Accounts', sheetName: 'Pending Dues', fileName: `CSC_Dues_${activeMonth}.xlsx`, headers: Object.keys(rows[0]), rows });
+ });
+
+ renderAll();
+})();
+</script>
+
 </body></html>
