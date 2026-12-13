@@ -9300,15 +9300,15 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       'Pending at Director SWD Finance': 'smasCountDirFin',
       'Pending at Pool Director SWD Finance': 'smasCountPoolDir'
     };
-    if($('smasCountAll')) $('smasCountAll').textContent = String(all.length);
     let tot = 0;
     Object.entries(counts).forEach(([st, elId])=>{
       const c = all.filter(r=>r.status===st).length;
       $(elId).textContent = String(c); tot += c;
     });
+    if($('smasCountAll')) $('smasCountAll').textContent = String(tot);
     $('smasProcessTotalPill').textContent = `${tot} FILES`;
 
-    const rows = filterRows(all.filter(r=>procStage==='ALL'||r.status===procStage), 'smasProcYearFilter', 'smasProcFrom', 'smasProcTo', 'smasProcSearch', 'subDate');
+    const rows = filterRows(all.filter(r=>procStage==='ALL'?!['Sanctioned','Disbursed Cases','Payment Failed Cases'].includes(r.status):r.status===procStage), 'smasProcYearFilter', 'smasProcFrom', 'smasProcTo', 'smasProcSearch', 'subDate');
     const tb = $('smasProcTableBody');
     if(!rows.length){
       tb.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`;
@@ -9752,15 +9752,15 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       'Rejected Cases': 'oapCountRejected',
       'Push to Pool DSWO': 'oapCountPoolDSWO'
     };
-    if($('oapCountAll')) $('oapCountAll').textContent = String(all.length);
     let tot = 0;
     Object.entries(counts).forEach(([st, elId])=>{
       const c = all.filter(r=>r.status===st).length;
       $(elId).textContent = String(c); tot += c;
     });
+    if($('oapCountAll')) $('oapCountAll').textContent = String(tot);
     $('oapProcessTotalPill').textContent = `${tot} FILES`;
 
-    const rows = filterRows(all.filter(r=>procStage==='ALL'||r.status===procStage), 'oapProcYearFilter', 'oapProcCatFilter', 'oapProcFrom', 'oapProcTo', 'oapProcSearch', 'subDate');
+    const rows = filterRows(all.filter(r=>procStage==='ALL'?r.status!=='Sanctioned':r.status===procStage), 'oapProcYearFilter', 'oapProcCatFilter', 'oapProcFrom', 'oapProcTo', 'oapProcSearch', 'subDate');
     const tb = $('oapProcTableBody');
     if(!rows.length){
       tb.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`;
@@ -10191,12 +10191,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       'Objection / Reverted':'panNewCountReverted',
       'Rejected':'panNewCountRejected'
     };
-    if($('panNewCountAll')) $('panNewCountAll').textContent = String(all.length);
     let tot = 0;
     Object.entries(counts).forEach(([st, elId])=>{ const c = all.filter(r=>r.status===st).length; $(elId).textContent=String(c); tot+=c; });
+    if($('panNewCountAll')) $('panNewCountAll').textContent = String(tot);
     $('panNewProcTotalPill').textContent = `${tot} FILES`;
 
-    const rows = filterRows(all.filter(r=>procStage==='ALL'||r.status===procStage), 'panNewProcYearFilter', 'panNewProcPortalFilter', 'panNewProcFrom', 'panNewProcTo', 'panNewProcSearch', 'subDate');
+    const rows = filterRows(all.filter(r=>procStage==='ALL'?r.status!=='Approved':r.status===procStage), 'panNewProcYearFilter', 'panNewProcPortalFilter', 'panNewProcFrom', 'panNewProcTo', 'panNewProcSearch', 'subDate');
     const tb = $('panNewProcTableBody');
     if(!rows.length){ tb.innerHTML=`<tr><td colspan="14" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panNewProc'); return; }
     tb.innerHTML = rows.map((r,i)=>{
@@ -10625,12 +10625,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       'Objection / Reverted':'panCorrCountReverted',
       'Rejected':'panCorrCountRejected'
     };
-    if($('panCorrCountAll')) $('panCorrCountAll').textContent = String(all.length);
     let tot = 0;
     Object.entries(counts).forEach(([st, elId])=>{ const c = all.filter(r=>r.status===st).length; $(elId).textContent=String(c); tot+=c; });
+    if($('panCorrCountAll')) $('panCorrCountAll').textContent = String(tot);
     $('panCorrProcTotalPill').textContent = `${tot} FILES`;
 
-    const rows = filterRows(all.filter(r=>procStage==='ALL'||r.status===procStage), 'panCorrProcYearFilter', 'panCorrProcPortalFilter', 'panCorrProcFrom', 'panCorrProcTo', 'panCorrProcSearch', 'subDate');
+    const rows = filterRows(all.filter(r=>procStage==='ALL'?r.status!=='Approved':r.status===procStage), 'panCorrProcYearFilter', 'panCorrProcPortalFilter', 'panCorrProcFrom', 'panCorrProcTo', 'panCorrProcSearch', 'subDate');
     const tb = $('panCorrProcTableBody');
     if(!rows.length){ tb.innerHTML=`<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panCorrProc'); return; }
     tb.innerHTML = rows.map((r,i)=>{
