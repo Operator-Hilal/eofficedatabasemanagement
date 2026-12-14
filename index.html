@@ -969,7 +969,7 @@ main:has(> #amDashboard:not(.hidden)){max-width:100%!important;width:100%!import
 .table-wrap table,.lc-table-wrap table,.records-table,.bills-table,.rl-data-table{border-collapse:collapse!important;border:1px solid #94a3b8!important}
 .table-wrap table th,.lc-table-wrap table th,.records-table th,.bills-table th,.rl-data-table th{border:1px solid #94a3b8!important}
 .table-wrap table td,.lc-table-wrap table td,.records-table td,.bills-table td,.rl-data-table td{border:1px solid #cbd5e1!important}
-.ta-menu{position:fixed;z-index:99999;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:6px;min-width:175px;box-shadow:0 14px 34px rgba(15,23,42,.24);display:flex;flex-direction:column;gap:5px}
+.ta-menu{max-height:calc(100vh - 20px)!important;overflow-y:auto!important;z-index:999999!important;position:fixed;z-index:99999;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:6px;min-width:175px;box-shadow:0 14px 34px rgba(15,23,42,.24);display:flex;flex-direction:column;gap:5px}
 .ta-menu.hidden{display:none!important}
 .ta-menu > button,.ta-menu > a{width:100%!important;text-align:left!important;justify-content:flex-start!important;padding:7px 11px!important;font-size:12px!important;border-radius:8px!important;margin:0!important;display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}
 
@@ -16502,6 +16502,9 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
  function closeOpenMenu() {
   if (openMenu) {
    openMenu.classList.add('hidden');
+   if (openMenu.__origParent && openMenu.parentNode !== openMenu.__origParent) {
+    openMenu.__origParent.appendChild(openMenu);
+   }
    openMenu = null;
   }
  }
@@ -16526,7 +16529,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'ta-trigger';
-  trigger.textContent = 'Take Action ▾';
+  trigger.textContent = 'Take Action ▴';
 
   const menu = document.createElement('div');
   menu.className = 'ta-menu hidden';
@@ -16574,14 +16577,17 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
    closeOpenMenu();
    if (wasOpen) return;
 
+   menu.__origParent = wrap;
+   document.body.appendChild(menu);
    menu.classList.remove('hidden');
    const rect = trig.getBoundingClientRect();
    const mRect = menu.getBoundingClientRect();
    const left = Math.min(window.innerWidth - mRect.width - 10, Math.max(10, rect.right - mRect.width));
-   let top = rect.bottom + 4;
-   if (top + mRect.height + 10 > window.innerHeight) {
-    top = Math.max(10, rect.top - mRect.height - 4);
+   let top = rect.top - mRect.height - 6;
+   if (top < 10) {
+    top = rect.bottom + 6;
    }
+   top = Math.max(10, Math.min(top, window.innerHeight - mRect.height - 10));
    menu.style.left = left + 'px';
    menu.style.top = top + 'px';
    openMenu = menu;
