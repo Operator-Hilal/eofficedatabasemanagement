@@ -960,6 +960,37 @@ main:has(> #amDashboard:not(.hidden)){max-width:100%!important;width:100%!import
 .am-mw-totbal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:900px){.am-mw-totbal-grid{grid-template-columns:minmax(0,1fr)}}
 
+
+/* === Universal "Take Action" Dropdown Menu (Excludes Accounts Management & Masjid Accountant) === */
+.ta-wrap{display:inline-flex;align-items:center;justify-content:center;position:relative}
+.ta-trigger{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border:1px solid #115e59;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(13,148,136,.28);transition:transform .12s,box-shadow .12s}
+.ta-trigger:hover{background:linear-gradient(135deg,#0f766e,#115e59);transform:translateY(-1px);box-shadow:0 4px 10px rgba(13,148,136,.38)}
+/* Full 4-Side Grid Borders on All Module Data Tables */
+.table-wrap table,.lc-table-wrap table,.records-table,.bills-table,.rl-data-table{border-collapse:collapse!important;border:1px solid #94a3b8!important}
+.table-wrap table th,.lc-table-wrap table th,.records-table th,.bills-table th,.rl-data-table th{border:1px solid #94a3b8!important}
+.table-wrap table td,.lc-table-wrap table td,.records-table td,.bills-table td,.rl-data-table td{border:1px solid #cbd5e1!important}
+.ta-menu{position:fixed;z-index:99999;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:6px;min-width:175px;box-shadow:0 14px 34px rgba(15,23,42,.24);display:flex;flex-direction:column;gap:5px}
+.ta-menu.hidden{display:none!important}
+.ta-menu > button,.ta-menu > a{width:100%!important;text-align:left!important;justify-content:flex-start!important;padding:7px 11px!important;font-size:12px!important;border-radius:8px!important;margin:0!important;display:flex!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}
+
+
+/* === Clean Modern Background Theme for All Modules (Excludes Accounts Management & Masjid Accountant) === */
+body:has(> main > section:not(.hidden):not(#homeScreen):not(#loginScreen):not(#welcomePortalScreen):not(#amDashboard):not(#amCashbookScreen):not(#amIncomeExpenseScreen):not(#amDuesScreen):not(#amReportsScreen):not(#masjidAccountantScreen)){
+  background:linear-gradient(135deg,#e0e7ff 0%,#f0f9ff 50%,#e0f2fe 100%)!important;
+}
+main > section:not(#homeScreen):not(#loginScreen):not(#welcomePortalScreen):not(#amDashboard):not(#amCashbookScreen):not(#amIncomeExpenseScreen):not(#amDuesScreen):not(#amReportsScreen):not(#masjidAccountantScreen){
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important;
+  border:1px solid #cbd5e1!important;
+  border-radius:18px!important;
+  padding:18px 20px 28px!important;
+  box-shadow:0 12px 32px rgba(15,23,42,.08)!important;
+}
+main > section:not(#homeScreen):not(#loginScreen):not(#welcomePortalScreen):not(#amDashboard):not(#amCashbookScreen):not(#amIncomeExpenseScreen):not(#amDuesScreen):not(#amReportsScreen):not(#masjidAccountantScreen) .table-wrap,
+main > section:not(#homeScreen):not(#loginScreen):not(#welcomePortalScreen):not(#amDashboard):not(#amCashbookScreen):not(#amIncomeExpenseScreen):not(#amDuesScreen):not(#amReportsScreen):not(#masjidAccountantScreen) .lc-table-wrap,
+main > section:not(#homeScreen):not(#loginScreen):not(#welcomePortalScreen):not(#amDashboard):not(#amCashbookScreen):not(#amIncomeExpenseScreen):not(#amDuesScreen):not(#amReportsScreen):not(#masjidAccountantScreen) .record-toolbar{
+  background:#ffffff!important;
+}
+
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -16176,6 +16207,145 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
  });
 
  renderAll();
+})();
+</script>
+
+
+<script>
+(() => {
+ const EXCLUDED_SELECTOR = '#amDashboard, #amCashbookScreen, #amIncomeExpenseScreen, #amDuesScreen, #amReportsScreen, #masjidAccountantScreen';
+ let openMenu = null;
+
+ function closeOpenMenu() {
+  if (openMenu) {
+   openMenu.classList.add('hidden');
+   openMenu = null;
+  }
+ }
+
+ function getActionColIndex(table) {
+  const ths = table.querySelectorAll('thead tr:first-child th');
+  for (let i = 0; i < ths.length; i++) {
+   const txt = (ths[i].textContent || '').trim().toLowerCase();
+   if (txt === 'actions' || txt === 'action') return i;
+  }
+  return -1;
+ }
+
+ function wrapActionCell(td) {
+  if (!td || td.querySelector('.ta-wrap')) return;
+  const btns = Array.from(td.querySelectorAll('button, a'));
+  if (!btns.length) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'ta-wrap';
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'ta-trigger';
+  trigger.textContent = 'Take Action ▾';
+
+  const menu = document.createElement('div');
+  menu.className = 'ta-menu hidden';
+
+  btns.forEach(b => menu.appendChild(b));
+
+  wrap.appendChild(trigger);
+  wrap.appendChild(menu);
+  td.textContent = '';
+  td.appendChild(wrap);
+ }
+
+ function transformAllTables() {
+  const tables = document.querySelectorAll('table');
+  tables.forEach(table => {
+   if (table.closest(EXCLUDED_SELECTOR)) return;
+   const colIdx = getActionColIndex(table);
+   const tbodies = table.querySelectorAll('tbody');
+   tbodies.forEach(tbody => {
+    Array.from(tbody.rows).forEach(row => {
+     let td = row.querySelector('td.actions');
+     if (!td) {
+      const ra = row.querySelector('.row-actions');
+      if (ra) td = ra.closest('td');
+     }
+     if (!td && colIdx >= 0 && row.cells && row.cells.length > colIdx) {
+      td = row.cells[colIdx];
+     }
+     if (td && !td.hasAttribute('colspan')) {
+      wrapActionCell(td);
+     }
+    });
+   });
+  });
+ }
+
+ document.addEventListener('click', e => {
+  const trig = e.target.closest('.ta-trigger');
+  if (trig) {
+   e.stopPropagation();
+   const wrap = trig.closest('.ta-wrap');
+   const menu = wrap ? wrap.querySelector('.ta-menu') : null;
+   if (!menu) return;
+   const wasOpen = !menu.classList.contains('hidden');
+   closeOpenMenu();
+   if (wasOpen) return;
+
+   menu.classList.remove('hidden');
+   const rect = trig.getBoundingClientRect();
+   const mRect = menu.getBoundingClientRect();
+   const left = Math.min(window.innerWidth - mRect.width - 10, Math.max(10, rect.right - mRect.width));
+   let top = rect.bottom + 4;
+   if (top + mRect.height + 10 > window.innerHeight) {
+    top = Math.max(10, rect.top - mRect.height - 4);
+   }
+   menu.style.left = left + 'px';
+   menu.style.top = top + 'px';
+   openMenu = menu;
+   return;
+  }
+  if (e.target.closest('.ta-menu button, .ta-menu a')) {
+   setTimeout(closeOpenMenu, 0);
+   return;
+  }
+  if (!e.target.closest('.ta-menu')) {
+   closeOpenMenu();
+  }
+ }, true);
+
+ document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeOpenMenu();
+ });
+ window.addEventListener('scroll', closeOpenMenu, true);
+ window.addEventListener('resize', closeOpenMenu);
+
+ let rafId = null;
+ const scheduleTransform = () => {
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => {
+   rafId = null;
+   transformAllTables();
+  });
+ };
+
+ const obs = new MutationObserver(mutations => {
+  for (const m of mutations) {
+   if (m.type === 'childList' && m.addedNodes.length) {
+    const tgt = m.target;
+    if (tgt && tgt.closest && !tgt.closest(EXCLUDED_SELECTOR)) {
+     scheduleTransform();
+     break;
+    }
+   }
+  }
+ });
+ obs.observe(document.body, { childList: true, subtree: true });
+
+ if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', transformAllTables);
+ } else {
+  transformAllTables();
+ }
 })();
 </script>
 
