@@ -1333,6 +1333,72 @@ html body #electricityEntryScreen form button[type='submit'], html body #waterEn
   cursor:pointer!important;
 }
 
+
+/* === 7. Chullah Registry Module Theme & Family Member Rows === */
+html body #dashboard .cards .card:nth-child(7),
+html body #dashboard .cards #chullahModule,
+html body main > section#chullahHubScreen,
+html body main > section#chullahEntryScreen,
+html body main > section#chullahListScreen{
+  background:linear-gradient(135deg,#ccfbf1 0%,#99f6e4 50%,#f0fdfa 100%)!important;
+  border:2px solid #14b8a6!important;
+  border-left:6px solid #0f766e!important;
+}
+html body #chullahEntryScreen .am-form-card{
+  background:linear-gradient(155deg,#dbeafe 0%,#eff6ff 48%,#e0e7ff 100%)!important;
+  border:2px solid #2563eb!important;
+  border-top:6px solid #1d4ed8!important;
+  border-radius:18px!important;
+  padding:22px 24px!important;
+  box-shadow:0 16px 36px rgba(15,38,82,0.16)!important;
+}
+html body #chullahEntryScreen .lsp-adv-bar{
+  background:linear-gradient(135deg,#0f3d7a 0%,#1d4ed8 58%,#0284c7 100%)!important;
+  color:#ffffff!important;border-radius:12px!important;padding:12px 16px!important;margin-bottom:16px!important;
+  border-bottom:3px solid #f59e0b!important;
+}
+html body #chullahEntryScreen .lsp-adv-chip{
+  background:rgba(255,255,255,0.16)!important;color:#ffffff!important;
+  border:1px solid rgba(253,230,138,0.65)!important;font-weight:700!important;
+}
+html body #chullahEntryScreen form label{
+  background:#ffffff!important;border:1.5px solid #93c5fd!important;border-radius:12px!important;
+  padding:10px 12px!important;color:#0f172a!important;font-weight:800!important;font-size:12px!important;
+  box-shadow:0 3px 10px rgba(37,99,235,0.08)!important;
+}
+html body #chullahEntryScreen form input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html body #chullahEntryScreen form select,
+html body #chullahEntryScreen form textarea{
+  background:#f8fafc!important;border:1.5px solid #cbd5e1!important;border-radius:8px!important;
+  padding:9px 11px!important;color:#0f172a!important;font-weight:600!important;margin-top:5px!important;
+}
+html body #chullahEntryScreen form button[type='submit']{
+  background:linear-gradient(135deg,#059669 0%,#10b981 100%)!important;color:#ffffff!important;
+  border:none!important;border-radius:10px!important;padding:12px 22px!important;font-weight:800!important;
+  font-size:13.5px!important;box-shadow:0 8px 20px rgba(5,150,105,0.28)!important;cursor:pointer!important;
+}
+.ch-members-box{
+  margin-top:18px;background:#ffffff;border:2px solid #14b8a6;border-radius:14px;padding:16px;
+  box-shadow:0 6px 18px rgba(15,118,110,0.10);
+}
+.ch-members-hdr{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid #ccfbf1;
+}
+.ch-member-row{
+  display:grid;grid-template-columns:34px 1.3fr 1fr 1.1fr 0.95fr 1fr 38px;gap:8px;align-items:end;
+  background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:10px;padding:10px;margin-bottom:8px;
+}
+@media(max-width:960px){.ch-member-row{grid-template-columns:1fr 1fr}}
+.ch-member-idx{
+  width:30px;height:34px;border-radius:8px;background:#0f766e;color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.ch-member-del{
+  height:36px;border-radius:8px;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;
+  font-weight:800;cursor:pointer;font-size:14px;
+}
+
 </style></head><body>
 <header><div class="brand"><div class="logo">▦</div><div><h1>DATABASE MANAGEMENT SYSTEM 2.0</h1><p>KUPWARA · DATA MANAGEMENT PORTAL</p></div></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div id="topUserSessionBar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><img id="headerProfileAvatar" src="data:image/jpeg;base64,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" alt="Profile" title="Click to update profile picture" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fde68a;box-shadow:0 3px 10px rgba(0,0,0,0.3);cursor:pointer;flex-shrink:0"><button type="button" id="updateProfilePicBtn" title="Update Profile Picture" style="padding:5px 10px;font-size:11px;border-radius:14px;background:rgba(255,255,255,0.18);color:#fde68a;border:1px solid rgba(253,230,138,0.65);font-weight:700;cursor:pointer">📷 Update Pic</button><input type="file" id="profilePicFileInput" accept="image/*" style="display:none"><span style="font-size:12px;padding:7px 13px;border-radius:20px;background:#ffffff1f;border:1px solid #e9c87988;color:#fff;font-weight:700">👤 Logged in as <strong style="color:#e9c879">Mr. Hilal Ahmad Malik (Data Manager)</strong></span><button type="button" id="headerLogoutBtn" style="padding:7px 13px;font-size:12px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;border:1px solid #ffffff33;cursor:pointer">Log out</button></div><span id="cloudStatusBadge" style="font-size:11px;padding:6px 10px;border-radius:20px;background:#ffffff1a;border:1px solid #ffffff33;color:#e2edf9;font-weight:700">⚪ Local Demo Mode</span><button type="button" id="openCloudSetup" style="padding:7px 12px;font-size:11px;border-radius:8px;background:#e9c879;color:#071b3b;font-weight:800">☁️ Cloud Setup</button></div></header>
 <main>
@@ -1461,7 +1527,7 @@ html body #electricityEntryScreen form button[type='submit'], html body #waterEn
  <div class="top-back-bar"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;width:100%"><button type="button" class="back" id="backToWelcomePortal">← Back to Welcome Portal</button><button type="button" class="back wf-change-pin-trigger" id="wfChangePinBtn" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:800">🔐 Change Workflow PIN</button></div></div>
  <div class="section-head">
   <div><h3>Department &amp; System Modules</h3><p>Select a department module below to open its operational workspace.</p></div>
-  <span class="eyebrow">6 modules</span>
+  <span class="eyebrow">7 modules</span>
  </div>
  <div class="cards">
   <button type="button" class="card" data-module="Bills Payment System" id="billsModule">
@@ -1487,6 +1553,10 @@ html body #electricityEntryScreen form button[type='submit'], html body #waterEn
   <button type="button" class="card" data-module="Birth Certificates Data Management" id="birthModule">
    <div><div class="card-top"><span class="ico ico-birth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M4 21v-2a7 7 0 0 1 16 0v2"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span><span class="mod-pill live">Live Workspace</span></div><strong>6. Birth Certificates Data Management</strong><small>Birth Certificate registrations, 5-stage tracking &amp; issued certificates.</small></div>
    <div class="mod-footer"><span>3 Sub-Modules</span><span>Open Workspace →</span></div>
+  </button>
+  <button type="button" class="card" data-module="Chullah Registry" id="chullahModule">
+   <div><div class="card-top"><span class="ico" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="mod-pill live">2 Active</span></div><strong>7. Chullah Registry</strong><small>Add New Chullah, Head of Family &amp; Family Member Details, and Registered Chullahs.</small></div>
+   <div class="mod-footer"><span>2 Sub-Modules</span><span>Open Workspace →</span></div>
   </button>
  </div>
  <div class="toast" id="moduleToast" role="status"></div>
@@ -4714,6 +4784,153 @@ html body #electricityEntryScreen form button[type='submit'], html body #waterEn
   </div>
  </div>
 </div>
+
+<section id="chullahHubScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Department Module 7 · Kupwara</div><h2>Chullah Registry</h2><p>Register new Chullahs with Head of Family &amp; Family Member details, and manage Registered Chullahs.</p></div>
+  <div class="user-pill"><strong id="chHubTotalPill">0 CHULLAHS</strong><small>Chullah Registry</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="chHubBackBtn">← Back to Department Modules</button></div>
+ <div class="cards">
+  <button type="button" class="card" id="chOpenEntryBtn">
+   <div><div class="card-top"><span class="ico">➕</span><span class="mod-pill live">New Entry</span></div><strong>1. Add New Chullah</strong><small>Register Head of Family, Chullah No, Aadhar, Ration Card, Strength (1–20) &amp; Family Members.</small></div>
+   <div class="mod-footer"><span>Entry Form</span><span>Open →</span></div>
+  </button>
+  <button type="button" class="card" id="chOpenListBtn">
+   <div><div class="card-top"><span class="ico">🏠</span><span class="mod-pill live" id="chHubCountBadge">0 Records</span></div><strong>2. Registered Chullahs</strong><small>Advanced search, Select All &amp; Delete Selected, Import/Export Excel &amp; PDF, and Family Member details.</small></div>
+   <div class="mod-footer"><span>All Records</span><span>Open →</span></div>
+  </button>
+ </div>
+</section>
+
+<section id="chullahEntryScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Chullah Registry · Advanced Entry Form</div><h2 id="chEntryTitle">Add New Chullah</h2><p>Enter Head of Family details, Family Strength (1–20), and add Family Members below.</p></div>
+  <div class="user-pill"><strong id="chFileNoPill">AUTO CHULLAH NO</strong><small>CSC-HAF-CH Auto Numbering</small></div>
+ </div>
+ <div class="top-back-bar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <button type="button" class="back" id="chEntryBackBtn">← Back to Chullah Registry</button>
+  <button type="button" class="back" id="chEntryViewListBtn" style="background:#0f766e;color:#fff;border:none">📋 View Registered Chullahs →</button>
+ </div>
+ <form id="chullahEntryForm" class="am-form-card">
+  <div class="lsp-adv-bar">
+   <div class="lsp-adv-chips">
+    <span class="lsp-adv-chip">Chullah No: <strong id="chAdvFileNo">AUTO</strong></span>
+    <span class="lsp-adv-chip">Head of Family: <strong id="chAdvHof">Pending</strong></span>
+    <span class="lsp-adv-chip">Mobile: <strong id="chAdvMobile">—</strong></span>
+    <span class="lsp-adv-chip">Family Strength: <strong id="chAdvStrength">1</strong></span>
+    <span class="lsp-adv-chip">Members Added: <strong id="chAdvMemberCount">0</strong></span>
+   </div>
+   <span style="font-size:11.5px;color:#fde68a;font-weight:700">New entries are saved at the TOP (S.No 1)</span>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:8px 14px;border-radius:10px;font-weight:800;font-size:13px;margin-bottom:12px">
+   Step 1 · Head of the Family &amp; Chullah Details
+  </div>
+  <div class="filter-grid">
+   <label>Chullah No (Auto)<input id="chChullahNoDisplay" readonly style="background:#eef4fc!important;color:#0f3d7a!important;font-weight:800!important"></label>
+   <label>1. Name of Head of the Family<input id="chHofName" required placeholder="Enter Head of Family full name"></label>
+   <label>2. Parentage / Spouse Name<input id="chParentage" required placeholder="Enter Father / Spouse name"></label>
+   <label>3. Full Address<input id="chAddress" required placeholder="Village, Mohalla, Tehsil, District"></label>
+   <label>4. Date of Birth<input id="chDob" type="date" required></label>
+   <label>5. Aadhar Number (12 Digits)<input id="chAadhar" required maxlength="12" inputmode="numeric" placeholder="12-digit Aadhar number"></label>
+   <label>6. Mobile Number (10 Digits)<input id="chMobile" required maxlength="10" inputmode="numeric" placeholder="10-digit Mobile number"></label>
+   <label>7. Ration Card No<input id="chRationCard" placeholder="Enter Ration Card number"></label>
+   <label>8. Total Family Strength (1 to 20)
+    <select id="chFamilyStrength" required></select>
+   </label>
+  </div>
+
+  <div class="ch-members-box">
+   <div class="ch-members-hdr">
+    <div>
+     <strong style="font-size:14px;color:#0f766e">Step 2 · Family Member Details</strong>
+     <div style="font-size:11.5px;color:#475569">Add each family member with Name, Relation with HOF (including Grand relations), Aadhar, DOB &amp; Mobile (if available).</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" id="chSyncStrengthBtn" style="background:#eff6ff;color:#1d4ed8;border:1.5px solid #93c5fd;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer">⚡ Match Strength Rows</button>
+     <button type="button" id="chAddMemberBtn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer">+ Add Family Member</button>
+    </div>
+   </div>
+   <div id="chMembersContainer"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
+   <button type="submit" id="chSubmitBtn">Save Chullah Record</button>
+   <button type="button" id="chResetBtn" class="back" style="background:#f1f5f9;color:#334155">Reset Form</button>
+   <button type="button" id="chCancelEditBtn" class="back hidden" style="background:#fee2e2;color:#b91c1c">Cancel Edit</button>
+  </div>
+  <div id="chEntryMsg" class="toast" role="status" style="margin-top:12px"></div>
+ </form>
+</section>
+
+<section id="chullahListScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Chullah Registry · Records</div><h2>Registered Chullahs</h2><p>Search, filter, bulk delete selected, import/export Excel &amp; PDF, and inspect Family Members.</p></div>
+  <div class="user-pill"><strong id="chListCountPill">0 CHULLAHS</strong><small>Registered Database</small></div>
+ </div>
+ <div class="top-back-bar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <button type="button" class="back" id="chListBackBtn">← Back to Chullah Registry</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button type="button" class="back" id="chListAddBtn" style="background:#0f766e;color:#fff;border:none">+ Add New Chullah</button>
+   <button type="button" class="back" id="chImportExcelBtn" style="background:#7c3aed;color:#fff;border:none">📥 Import Excel / CSV</button>
+   <input type="file" id="chImportFileInput" accept=".xlsx,.xls,.csv" style="display:none">
+   <button type="button" class="back" id="chExportExcelBtn" style="background:#059669;color:#fff;border:none">📊 Export Excel (.xlsx)</button>
+   <button type="button" class="back" id="chExportPdfBtn" style="background:#1d4ed8;color:#fff;border:none">📄 Print / Official PDF</button>
+   <button type="button" class="back hidden" id="chDeleteSelectedBtn" style="background:#dc2626;color:#fff;border:none">🗑️ Delete Selected (<span id="chSelectedCount">0</span>)</button>
+  </div>
+ </div>
+
+ <div class="am-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px">
+  <div class="am-kpi" style="background:#fff;border:1.5px solid #14b8a6;border-radius:12px;padding:12px 14px"><span style="font-size:11px;font-weight:700;color:#475569;display:block">Total Registered Chullahs</span><strong id="chKpiTotal" style="font-size:20px;color:#0f766e">0</strong></div>
+  <div class="am-kpi" style="background:#fff;border:1.5px solid #3b82f6;border-radius:12px;padding:12px 14px"><span style="font-size:11px;font-weight:700;color:#475569;display:block">Total Population (HOF + Members)</span><strong id="chKpiPopulation" style="font-size:20px;color:#1d4ed8">0</strong></div>
+  <div class="am-kpi" style="background:#fff;border:1.5px solid #f59e0b;border-radius:12px;padding:12px 14px"><span style="font-size:11px;font-weight:700;color:#475569;display:block">Total Declared Strength</span><strong id="chKpiStrength" style="font-size:20px;color:#b45309">0</strong></div>
+ </div>
+
+ <div class="record-toolbar">
+  <div class="filter-grid">
+   <label>Search Chullahs<input id="chSearchInput" type="search" placeholder="Chullah No, HOF, Aadhar, Mobile, Ration Card, Address, or Member..."></label>
+   <label>Family Strength Filter
+    <select id="chStrengthFilter">
+     <option value="">All Strengths</option>
+     <option value="1-3">1 – 3 Members</option>
+     <option value="4-6">4 – 6 Members</option>
+     <option value="7+">7+ Members</option>
+    </select>
+   </label>
+   <label>Address / Village Filter<input id="chAddressFilter" type="search" placeholder="Filter by Village / Tehsil..."></label>
+   <div style="display:flex;align-items:flex-end;gap:8px">
+    <button type="button" id="chClearFiltersBtn" class="back" style="background:#f1f5f9;color:#334155">Clear Filters</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="lc-table-wrap">
+  <table class="records-table">
+   <thead>
+    <tr>
+     <th style="width:36px;text-align:center"><input type="checkbox" id="chSelectAllChk" title="Select All"></th>
+     <th>S.No</th>
+     <th>Chullah No</th>
+     <th>Head of Family</th>
+     <th>Parentage / Spouse</th>
+     <th>Full Address</th>
+     <th>DOB</th>
+     <th>Aadhar No</th>
+     <th>Mobile No</th>
+     <th>Ration Card No</th>
+     <th>Strength</th>
+     <th>Family Members</th>
+     <th>Actions</th>
+    </tr>
+   </thead>
+   <tbody id="chListRows"></tbody>
+  </table>
+ </div>
+ <div class="records-summary" id="chListSummary"></div>
+</section>
+
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -5222,7 +5439,7 @@ function refreshSubmoduleCounts(){
   set('cntBirthApp',`Approved: ${birth.filter(r=>r.status==='Approved').length}`);
 }
 
-function show(which){['homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+function show(which){['chullahHubScreen','chullahEntryScreen','chullahListScreen','homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -6226,7 +6443,8 @@ const DBMS_CLOUD_CONFIG = {
     'dbms_am_incexp_v1',
     'dbms_am_dues_v1',
     'dbms_am_monthly_v1',
-    'dbms_masjid_accounts_v1'
+    'dbms_masjid_accounts_v1',
+    'dbms20_chullah_registry_v1'
   ];
 
   async function pullJsonbModules() {
@@ -17031,4 +17249,492 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   });
 })();
 </script>
+
+<div id="chullahMembersModal" class="modal hidden" role="dialog" aria-modal="true" style="position:fixed;inset:0;background:rgba(6,21,47,0.72);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px">
+ <div style="width:100%;max-width:780px;background:#fff;border-radius:16px;border:2px solid #14b8a6;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35)">
+  <div style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
+   <div><h3 id="chModalTitle" style="margin:0;font-size:16px">Family Member Details</h3><small id="chModalSub" style="color:#ccfbf1"></small></div>
+   <button type="button" id="chModalCloseBtn" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 10px;font-weight:800;cursor:pointer">✕</button>
+  </div>
+  <div id="chModalBody" style="padding:16px;max-height:70vh;overflow:auto"></div>
+ </div>
+</div>
+
+<script>
+(function(){
+  const STORE_KEY = 'dbms20_chullah_registry_v1';
+  const $id = id => document.getElementById(id);
+  let editingId = null;
+  const selectedIds = new Set();
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function loadRows(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; }
+  }
+  function saveRows(rows){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch(e){}
+    if(typeof window.dbmsQueueCloudSync === 'function') window.dbmsQueueCloudSync();
+  }
+  function dmy(d){
+    if(!d) return '—';
+    const p = String(d).split('-');
+    return p.length === 3 ? `${p[2]}-${p[1]}-${p[0]}` : d;
+  }
+  function nextChullahNo(rows){
+    const yr = new Date().getFullYear();
+    const prefix = `CSC-HAF-CH-${yr}-`;
+    let maxN = 0;
+    rows.forEach(r => {
+      const code = r.chullahNo || r.fileNo || '';
+      if(code && String(code).startsWith(prefix)){
+        const n = parseInt(String(code).slice(prefix.length), 10);
+        if(!isNaN(n) && n > maxN) maxN = n;
+      }
+    });
+    return prefix + String(maxN + 1).padStart(3, '0');
+  }
+
+  // Populate Family Strength 1..20
+  const strSel = $id('chFamilyStrength');
+  if(strSel && !strSel.options.length){
+    for(let i = 1; i <= 20; i++){
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = i + (i === 1 ? ' Member' : ' Members');
+      strSel.appendChild(opt);
+    }
+  }
+
+  function updateMemberIndices(){
+    const rows = $id('chMembersContainer').querySelectorAll('.ch-member-row');
+    rows.forEach((row, idx) => {
+      const idxEl = row.querySelector('.ch-member-idx');
+      if(idxEl) idxEl.textContent = String(idx + 1);
+    });
+    if($id('chAdvMemberCount')) $id('chAdvMemberCount').textContent = String(rows.length);
+  }
+
+  function addMemberRow(m){
+    const data = m || {};
+    const div = document.createElement('div');
+    div.className = 'ch-member-row';
+    const relOptions = [
+      'Spouse','Son','Daughter','Father','Mother','Brother','Sister',
+      'Grandfather','Grandmother','Grandson','Granddaughter',
+      'Great-Grandson','Great-Granddaughter','Daughter-in-Law','Son-in-Law','Nephew','Niece','Other'
+    ];
+    const optsHtml = relOptions.map(r => `<option value="${r}" ${data.relation === r ? 'selected' : ''}>${r}</option>`).join('');
+    div.innerHTML = `
+      <div class="ch-member-idx">1</div>
+      <label style="margin:0;padding:6px 8px">Name of Family Member<input type="text" class="ch-m-name" required value="${esc(data.name || '')}" placeholder="Full name"></label>
+      <label style="margin:0;padding:6px 8px">Relation with HOF<select class="ch-m-rel" required><option value="">Select</option>${optsHtml}</select></label>
+      <label style="margin:0;padding:6px 8px">Aadhar Number<input type="text" class="ch-m-aadhar" maxlength="12" inputmode="numeric" value="${esc(data.aadhar || '')}" placeholder="12-digit Aadhar"></label>
+      <label style="margin:0;padding:6px 8px">Date of Birth<input type="date" class="ch-m-dob" value="${esc(data.dob || '')}"></label>
+      <label style="margin:0;padding:6px 8px">Mobile No (if any)<input type="text" class="ch-m-mobile" maxlength="10" inputmode="numeric" value="${esc(data.mobile || '')}" placeholder="Optional"></label>
+      <button type="button" class="ch-member-del" title="Remove Member">✕</button>
+    `;
+    div.querySelector('.ch-m-aadhar').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,12); });
+    div.querySelector('.ch-m-mobile').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,10); });
+    div.querySelector('.ch-member-del').addEventListener('click', () => { div.remove(); updateMemberIndices(); });
+    $id('chMembersContainer').appendChild(div);
+    updateMemberIndices();
+  }
+
+  function collectMembers(){
+    const out = [];
+    $id('chMembersContainer').querySelectorAll('.ch-member-row').forEach(row => {
+      const name = row.querySelector('.ch-m-name').value.trim();
+      const relation = row.querySelector('.ch-m-rel').value.trim();
+      const aadhar = row.querySelector('.ch-m-aadhar').value.trim();
+      const dob = row.querySelector('.ch-m-dob').value;
+      const mobile = row.querySelector('.ch-m-mobile').value.trim();
+      if(name || relation || aadhar || dob || mobile){
+        out.push({ name, relation, aadhar, dob, mobile });
+      }
+    });
+    return out;
+  }
+
+  function resetForm(){
+    editingId = null;
+    $id('chullahEntryForm').reset();
+    $id('chMembersContainer').innerHTML = '';
+    $id('chEntryTitle').textContent = 'Add New Chullah';
+    $id('chSubmitBtn').textContent = 'Save Chullah Record';
+    $id('chCancelEditBtn').classList.add('hidden');
+    const cn = nextChullahNo(loadRows());
+    $id('chFileNoPill').textContent = cn;
+    $id('chAdvFileNo').textContent = cn;
+    if($id('chChullahNoDisplay')) $id('chChullahNoDisplay').value = cn;
+    $id('chAdvHof').textContent = 'Pending';
+    if($id('chAdvMobile')) $id('chAdvMobile').textContent = '—';
+    $id('chAdvStrength').textContent = $id('chFamilyStrength').value || '1';
+    $id('chEntryMsg').style.display = 'none';
+    updateMemberIndices();
+  }
+
+  function refreshHub(){
+    const rows = loadRows();
+    const totPop = rows.reduce((s,r)=>s+1+(Array.isArray(r.members)?r.members.length:0),0); if($id('chHubTotalPill')) $id('chHubTotalPill').textContent = rows.length + ' CHULLAHS · POP: ' + totPop;
+    if($id('chHubCountBadge')) $id('chHubCountBadge').textContent = rows.length + ' Records';
+  }
+
+  function getFilteredRows(){
+    const all = loadRows();
+    const q = ($id('chSearchInput').value || '').trim().toLowerCase();
+    const sf = ($id('chStrengthFilter') ? $id('chStrengthFilter').value : '');
+    const af = ($id('chAddressFilter') ? $id('chAddressFilter').value : '').trim().toLowerCase();
+    return all.filter(r => {
+      const code = r.chullahNo || r.fileNo || '';
+      const str = Number(r.familyStrength || 1);
+      if(sf === '1-3' && !(str >= 1 && str <= 3)) return false;
+      if(sf === '4-6' && !(str >= 4 && str <= 6)) return false;
+      if(sf === '7+' && !(str >= 7)) return false;
+      if(af && !String(r.address || '').toLowerCase().includes(af)) return false;
+      if(q){
+        const memStr = (r.members || []).map(m => `${m.name} ${m.relation} ${m.aadhar} ${m.mobile}`).join(' ').toLowerCase();
+        if(!`${code} ${r.hofName} ${r.parentage} ${r.address} ${r.aadhar} ${r.mobile} ${r.rationCard} ${memStr}`.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function syncSelectionUI(visibleIds){
+    const visSet = new Set(visibleIds.map(String));
+    Array.from(selectedIds).forEach(id => { if(!visSet.has(String(id))) selectedIds.delete(id); });
+    const count = selectedIds.size;
+    if($id('chSelectedCount')) $id('chSelectedCount').textContent = String(count);
+    if($id('chDeleteSelectedBtn')) $id('chDeleteSelectedBtn').classList.toggle('hidden', count === 0);
+    if($id('chSelectAllChk')) $id('chSelectAllChk').checked = visibleIds.length > 0 && visibleIds.every(id => selectedIds.has(String(id)));
+  }
+
+  function renderList(){
+    const all = loadRows();
+    const rows = getFilteredRows();
+    $id('chListCountPill').textContent = rows.length + ' CHULLAHS';
+    $id('chListSummary').textContent = `Showing ${rows.length} of ${all.length} registered Chullah(s)`;
+    if($id('chKpiTotal')) $id('chKpiTotal').textContent = String(all.length);
+    if($id('chKpiPopulation')) $id('chKpiPopulation').textContent = String(all.reduce((s, r) => s + 1 + (Array.isArray(r.members) ? r.members.length : 0), 0));
+    if($id('chKpiStrength')) $id('chKpiStrength').textContent = String(all.reduce((s, r) => s + Number(r.familyStrength || 1), 0));
+
+    const tbody = $id('chListRows');
+    if(!rows.length){
+      tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;padding:24px;color:#64748b">No registered Chullah records found.</td></tr>';
+      syncSelectionUI([]);
+      return;
+    }
+    tbody.innerHTML = rows.map((r, i) => {
+      const mCount = (r.members || []).length;
+      const code = r.chullahNo || r.fileNo || '';
+      const chk = selectedIds.has(String(r.id)) ? 'checked' : '';
+      return `<tr>
+        <td style="text-align:center"><input type="checkbox" class="ch-row-chk" data-ch-chk="${esc(r.id)}" ${chk}></td>
+        <td style="text-align:center;font-weight:700">${i + 1}</td>
+        <td style="white-space:nowrap;font-weight:800;color:#0f3d7a">${esc(code)}</td>
+        <td style="font-weight:800">${esc(r.hofName)}</td>
+        <td>${esc(r.parentage)}</td>
+        <td>${esc(r.address)}</td>
+        <td style="white-space:nowrap">${esc(dmy(r.dob))}</td>
+        <td style="white-space:nowrap;font-weight:600">${esc(r.aadhar)}</td>
+        <td style="white-space:nowrap;font-weight:600">${esc(r.mobile)}</td>
+        <td style="white-space:nowrap">${esc(r.rationCard || '—')}</td>
+        <td style="text-align:center;font-weight:800"><span style="background:#ccfbf1;color:#0f766e;padding:3px 9px;border-radius:12px;border:1px solid #14b8a6">${esc(r.familyStrength || 1)}</span></td>
+        <td style="white-space:nowrap"><button type="button" class="mini-action receipt" data-ch-view="${esc(r.id)}">👁️ ${mCount} Member(s)</button></td>
+        <td class="actions"><div class="row-actions">
+          <button type="button" class="mini-action receipt" data-ch-print="${esc(r.id)}">Print Card</button>
+          <button type="button" class="mini-action edit" data-ch-edit="${esc(r.id)}">Edit</button>
+          <button type="button" class="mini-action delete" data-ch-del="${esc(r.id)}">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    syncSelectionUI(rows.map(r => r.id));
+  }
+
+  window.chRefreshAll = () => { refreshHub(); renderList(); };
+
+  // Input sanitization & live chips
+  $id('chAadhar').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,12); });
+  $id('chMobile').addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,10);
+    if($id('chAdvMobile')) $id('chAdvMobile').textContent = e.target.value || '—';
+  });
+  $id('chHofName').addEventListener('input', e => { $id('chAdvHof').textContent = e.target.value.trim() || 'Pending'; });
+  $id('chFamilyStrength').addEventListener('change', e => { $id('chAdvStrength').textContent = e.target.value; });
+  $id('chAddMemberBtn').addEventListener('click', () => addMemberRow());
+  $id('chSyncStrengthBtn').addEventListener('click', () => {
+    const target = Math.max(0, Number($id('chFamilyStrength').value || 1) - 1);
+    const cur = $id('chMembersContainer').querySelectorAll('.ch-member-row').length;
+    for(let i = cur; i < target; i++) addMemberRow();
+  });
+  $id('chResetBtn').addEventListener('click', resetForm);
+  $id('chCancelEditBtn').addEventListener('click', () => { resetForm(); show('chullahListScreen'); });
+
+  // Form Submit (Prepends new record at TOP!)
+  $id('chullahEntryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const aadhar = $id('chAadhar').value.trim();
+    const mobile = $id('chMobile').value.trim();
+    if(!/^\d{12}$/.test(aadhar)){ alert('Please enter a valid 12-digit Aadhar Number.'); $id('chAadhar').focus(); return; }
+    if(!/^\d{10}$/.test(mobile)){ alert('Please enter a valid 10-digit Mobile Number.'); $id('chMobile').focus(); return; }
+
+    const rows = loadRows();
+    const members = collectMembers();
+    if(editingId){
+      const idx = rows.findIndex(x => String(x.id) === String(editingId));
+      if(idx >= 0){
+        const cn = rows[idx].chullahNo || rows[idx].fileNo || nextChullahNo(rows);
+        rows[idx] = {
+          ...rows[idx],
+          chullahNo: cn,
+          fileNo: cn,
+          hofName: $id('chHofName').value.trim(),
+          parentage: $id('chParentage').value.trim(),
+          address: $id('chAddress').value.trim(),
+          dob: $id('chDob').value,
+          aadhar, mobile,
+          rationCard: $id('chRationCard').value.trim(),
+          familyStrength: Number($id('chFamilyStrength').value || 1),
+          members,
+          updatedAt: new Date().toISOString()
+        };
+      }
+      saveRows(rows);
+      refreshHub();
+      renderList();
+      resetForm();
+      $id('chEntryMsg').textContent = '✓ Chullah record updated successfully!';
+      $id('chEntryMsg').style.display = 'block';
+    } else {
+      const cn = nextChullahNo(rows);
+      const rec = {
+        id: 'ch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        chullahNo: cn,
+        fileNo: cn,
+        hofName: $id('chHofName').value.trim(),
+        parentage: $id('chParentage').value.trim(),
+        address: $id('chAddress').value.trim(),
+        dob: $id('chDob').value,
+        aadhar, mobile,
+        rationCard: $id('chRationCard').value.trim(),
+        familyStrength: Number($id('chFamilyStrength').value || 1),
+        members,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      rows.unshift(rec);
+      saveRows(rows);
+      refreshHub();
+      renderList();
+      resetForm();
+      $id('chEntryMsg').textContent = '✓ Saved Chullah Record (' + cn + ') at Top!';
+      $id('chEntryMsg').style.display = 'block';
+    }
+  });
+
+  // Checkboxes & Bulk Delete Selected
+  $id('chListRows').addEventListener('change', e => {
+    const chk = e.target.closest('.ch-row-chk');
+    if(!chk) return;
+    const id = String(chk.dataset.chChk);
+    if(chk.checked) selectedIds.add(id);
+    else selectedIds.delete(id);
+    syncSelectionUI(getFilteredRows().map(r => r.id));
+  });
+  $id('chSelectAllChk').addEventListener('change', e => {
+    const vis = getFilteredRows().map(r => String(r.id));
+    if(e.target.checked) vis.forEach(id => selectedIds.add(id));
+    else vis.forEach(id => selectedIds.delete(id));
+    renderList();
+  });
+  $id('chDeleteSelectedBtn').addEventListener('click', () => {
+    if(!selectedIds.size) return;
+    if(!confirm(`Delete ${selectedIds.size} selected Chullah record(s)? This cannot be undone.`)) return;
+    const remaining = loadRows().filter(r => !selectedIds.has(String(r.id)));
+    selectedIds.clear();
+    saveRows(remaining);
+    refreshHub();
+    renderList();
+  });
+
+  // Table Row Actions (View Members, Print Card, Edit, Delete)
+  $id('chListRows').addEventListener('click', e => {
+    const viewBtn = e.target.closest('[data-ch-view]');
+    const printBtn = e.target.closest('[data-ch-print]');
+    const editBtn = e.target.closest('[data-ch-edit]');
+    const delBtn = e.target.closest('[data-ch-del]');
+    const rows = loadRows();
+
+    if(viewBtn){
+      const r = rows.find(x => String(x.id) === String(viewBtn.dataset.chView));
+      if(!r) return;
+      const code = r.chullahNo || r.fileNo || '';
+      $id('chModalTitle').textContent = `Family Members — ${r.hofName} (${code})`;
+      $id('chModalSub').textContent = `Total Family Strength: ${r.familyStrength} · Ration Card: ${r.rationCard || 'N/A'}`;
+      const mems = r.members || [];
+      $id('chModalBody').innerHTML = mems.length
+        ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="background:#0f766e;color:#fff"><th style="padding:8px;border:1px solid #cbd5e1">S.No</th><th style="padding:8px;border:1px solid #cbd5e1">Name</th><th style="padding:8px;border:1px solid #cbd5e1">Relation</th><th style="padding:8px;border:1px solid #cbd5e1">Aadhar No</th><th style="padding:8px;border:1px solid #cbd5e1">DOB</th><th style="padding:8px;border:1px solid #cbd5e1">Mobile</th></tr></thead><tbody>${mems.map((m,idx)=>`<tr style="background:${idx%2===0?'#f0fdfa':'#fff'}"><td style="padding:7px;border:1px solid #cbd5e1;text-align:center">${idx+1}</td><td style="padding:7px;border:1px solid #cbd5e1;font-weight:700">${esc(m.name)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.relation)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.aadhar||'—')}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(dmy(m.dob))}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.mobile||'—')}</td></tr>`).join('')}</tbody></table>`
+        : '<p style="color:#64748b;text-align:center;padding:18px">No individual family members added for this Chullah.</p>';
+      $id('chullahMembersModal').classList.remove('hidden');
+      return;
+    }
+
+    if(printBtn){
+      const r = rows.find(x => String(x.id) === String(printBtn.dataset.chPrint));
+      if(!r) return;
+      const code = r.chullahNo || r.fileNo || '';
+      const w = window.open('', '_blank');
+      if(!w) return;
+      const memRows = (r.members || []).map((m,idx)=>`<tr><td>${idx+1}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.relation)}</td><td>${esc(m.aadhar||'—')}</td><td>${esc(dmy(m.dob))}</td><td>${esc(m.mobile||'—')}</td></tr>`).join('');
+      w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Chullah Card - ${esc(r.hofName)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#0f172a;background:#f8fafc}.card{max-width:780px;margin:auto;background:#fff;border:2px solid #0f766e;border-radius:14px;overflow:hidden}.hdr{background:linear-gradient(120deg,#0f766e,#0d9488);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left}th{background:#0f766e;color:#fff}</style></head><body><div class="card"><div class="hdr"><div><h2 style="margin:0;font-size:18px">CSC HAFRADA · CHULLAH REGISTRY</h2><small>Kupwara · Family Chullah Record</small></div><strong>${esc(code)}</strong></div><div style="padding:18px 22px"><table><tr><th>Head of Family</th><td><b>${esc(r.hofName)}</b></td><th>Parentage / Spouse</th><td>${esc(r.parentage)}</td></tr><tr><th>Address</th><td>${esc(r.address)}</td><th>Date of Birth</th><td>${esc(dmy(r.dob))}</td></tr><tr><th>Aadhar No</th><td>${esc(r.aadhar)}</td><th>Mobile No</th><td>${esc(r.mobile)}</td></tr><tr><th>Ration Card No</th><td>${esc(r.rationCard||'—')}</td><th>Family Strength</th><td><b>${esc(r.familyStrength)}</b></td></tr></table><h3 style="margin:16px 0 6px;font-size:14px;color:#0f766e">Family Member Details</h3><table><thead><tr><th>S.No</th><th>Name</th><th>Relation</th><th>Aadhar No</th><th>DOB</th><th>Mobile</th></tr></thead><tbody>${memRows || '<tr><td colspan="6" style="text-align:center">No family members listed.</td></tr>'}</tbody></table></div></div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+      w.document.close();
+      return;
+    }
+
+    if(editBtn){
+      const r = rows.find(x => String(x.id) === String(editBtn.dataset.chEdit));
+      if(!r) return;
+      const code = r.chullahNo || r.fileNo || '';
+      editingId = r.id;
+      $id('chEntryTitle').textContent = 'Edit Chullah Record';
+      $id('chSubmitBtn').textContent = 'Update Chullah Record';
+      $id('chCancelEditBtn').classList.remove('hidden');
+      $id('chFileNoPill').textContent = code;
+      $id('chAdvFileNo').textContent = code;
+      if($id('chChullahNoDisplay')) $id('chChullahNoDisplay').value = code;
+      $id('chHofName').value = r.hofName || '';
+      $id('chAdvHof').textContent = r.hofName || 'Pending';
+      $id('chParentage').value = r.parentage || '';
+      $id('chAddress').value = r.address || '';
+      $id('chDob').value = r.dob || '';
+      $id('chAadhar').value = r.aadhar || '';
+      $id('chMobile').value = r.mobile || '';
+      if($id('chAdvMobile')) $id('chAdvMobile').textContent = r.mobile || '—';
+      $id('chRationCard').value = r.rationCard || '';
+      $id('chFamilyStrength').value = String(r.familyStrength || 1);
+      $id('chAdvStrength').textContent = String(r.familyStrength || 1);
+      $id('chMembersContainer').innerHTML = '';
+      (r.members || []).forEach(m => addMemberRow(m));
+      $id('chEntryMsg').style.display = 'none';
+      show('chullahEntryScreen');
+      return;
+    }
+
+    if(delBtn){
+      const id = delBtn.dataset.chDel;
+      if(!confirm('Delete this Chullah record?')) return;
+      selectedIds.delete(String(id));
+      saveRows(rows.filter(x => String(x.id) !== String(id)));
+      refreshHub();
+      renderList();
+    }
+  });
+
+  // Navigation & Search & Filters
+  if($id('chullahModule')) $id('chullahModule').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
+  $id('chHubBackBtn').addEventListener('click', () => show('dashboard'));
+  $id('chOpenEntryBtn').addEventListener('click', () => { resetForm(); show('chullahEntryScreen'); });
+  $id('chOpenListBtn').addEventListener('click', () => { renderList(); show('chullahListScreen'); });
+  $id('chEntryBackBtn').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
+  $id('chEntryViewListBtn').addEventListener('click', () => { renderList(); show('chullahListScreen'); });
+  $id('chListBackBtn').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
+  $id('chListAddBtn').addEventListener('click', () => { resetForm(); show('chullahEntryScreen'); });
+  $id('chSearchInput').addEventListener('input', renderList);
+  $id('chStrengthFilter').addEventListener('change', renderList);
+  $id('chAddressFilter').addEventListener('input', renderList);
+  $id('chClearFiltersBtn').addEventListener('click', () => {
+    $id('chSearchInput').value = '';
+    $id('chStrengthFilter').value = '';
+    $id('chAddressFilter').value = '';
+    renderList();
+  });
+  $id('chModalCloseBtn').addEventListener('click', () => $id('chullahMembersModal').classList.add('hidden'));
+  $id('chullahMembersModal').addEventListener('click', e => { if(e.target === $id('chullahMembersModal')) $id('chullahMembersModal').classList.add('hidden'); });
+
+  // Import Excel / CSV (case-insensitive headers)
+  $id('chImportExcelBtn').addEventListener('click', () => $id('chImportFileInput').click());
+  $id('chImportFileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        if(typeof XLSX === 'undefined'){ alert('Excel library not loaded.'); return; }
+        const wb = XLSX.read(ev.target.result, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const raw = XLSX.utils.sheet_to_json(ws, { defval: '' });
+        if(!raw.length){ alert('No rows found in uploaded file.'); return; }
+        const rows = loadRows();
+        const seenAadhar = new Set(rows.map(r => String(r.aadhar || '').trim()));
+        let added = 0, skipped = 0;
+        raw.forEach((item, idx) => {
+          const norm = {};
+          Object.keys(item).forEach(k => { norm[k.trim().toLowerCase()] = item[k]; });
+          const hof = String(norm['head of family'] || norm['name of head of the family'] || norm['hof'] || norm['name'] || '').trim();
+          const aadhar = String(norm['aadhar number'] || norm['aadhar no'] || norm['aadhar'] || '').replace(/\D/g,'').slice(0,12);
+          if(!hof){ skipped++; return; }
+          if(aadhar && seenAadhar.has(aadhar)){ skipped++; return; }
+          if(aadhar) seenAadhar.add(aadhar);
+          const cn = String(norm['chullah no'] || norm['file no'] || '').trim() || nextChullahNo(rows);
+          const rec = {
+            id: 'ch_imp_' + Date.now() + '_' + idx,
+            chullahNo: cn,
+            fileNo: cn,
+            hofName: hof,
+            parentage: String(norm['parentage / spouse'] || norm['parentage'] || norm['spouse'] || '').trim(),
+            address: String(norm['full address'] || norm['address'] || '').trim(),
+            dob: String(norm['dob'] || norm['date of birth'] || '').trim(),
+            aadhar,
+            mobile: String(norm['mobile number'] || norm['mobile no'] || norm['mobile'] || '').replace(/\D/g,'').slice(0,10),
+            rationCard: String(norm['ration card no'] || norm['ration card'] || '').trim(),
+            familyStrength: Number(norm['family strength'] || norm['strength'] || 1) || 1,
+            members: [],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          };
+          rows.unshift(rec);
+          added++;
+        });
+        saveRows(rows);
+        refreshHub();
+        renderList();
+        alert(`Import complete: ${added} Chullah(s) added, ${skipped} skipped.`);
+      } catch(err){
+        alert('Could not import file: ' + (err.message || err));
+      }
+    };
+    reader.readAsArrayBuffer(file);
+    e.target.value = '';
+  });
+
+  // Export Excel (.xlsx)
+  $id('chExportExcelBtn').addEventListener('click', async () => {
+    const rows = getFilteredRows();
+    if(!rows.length){ alert('No Chullah records to export.'); return; }
+    const headers = ['S.No','Chullah No','Head of Family','Parentage / Spouse','Full Address','DOB','Aadhar Number','Mobile Number','Ration Card No','Family Strength','Family Members'];
+    const dataRows = rows.map((r,i) => [
+      i+1, r.chullahNo || r.fileNo || '', r.hofName, r.parentage, r.address, dmy(r.dob), r.aadhar, r.mobile, r.rationCard || '', r.familyStrength || 1,
+      (r.members||[]).map(m => `${m.name} (${m.relation}, Aadhar:${m.aadhar||'NA'}, DOB:${dmy(m.dob)}, Mob:${m.mobile||'NA'})`).join('; ')
+    ]);
+    if(typeof window.dbmsProExcel === 'function'){
+      await window.dbmsProExcel({ title:'Chullah Registry — Registered Chullahs', subtitle:'CSC Hafrada · Kupwara', sheetName:'Chullah Registry', fileName:'Chullah_Registry.xlsx', headers, rows: dataRows });
+    }
+  });
+
+  // Export Official PDF / Print
+  $id('chExportPdfBtn').addEventListener('click', () => {
+    const rows = getFilteredRows();
+    if(!rows.length){ alert('No Chullah records to print.'); return; }
+    const w = window.open('', '_blank');
+    if(!w) return;
+    const bodyRows = rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.chullahNo||r.fileNo||'')}</b></td><td><b>${esc(r.hofName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(dmy(r.dob))}</td><td>${esc(r.aadhar)}</td><td>${esc(r.mobile)}</td><td>${esc(r.rationCard||'—')}</td><td style="text-align:center">${esc(r.familyStrength)}</td><td style="text-align:center">${(r.members||[]).length}</td></tr>`).join('');
+    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Registered Chullahs</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a}h2{margin:0 0 8px;color:#0f766e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px;text-align:left}th{background:#0f766e;color:#fff}tbody tr:nth-child(even){background:#f0fdfa}</style></head><body><h2>CSC HAFRADA · REGISTERED CHULLAHS (${rows.length})</h2><table><thead><tr><th>S.No</th><th>Chullah No</th><th>Head of Family</th><th>Parentage / Spouse</th><th>Address</th><th>DOB</th><th>Aadhar</th><th>Mobile</th><th>Ration Card</th><th>Strength</th><th>Members</th></tr></thead><tbody>${bodyRows}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    w.document.close();
+  });
+
+  refreshHub();
+})();
+</script>
+
 </body></html>
