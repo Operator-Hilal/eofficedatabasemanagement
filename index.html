@@ -14149,34 +14149,6 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       if(typeof show==='function') show('birthEntryScreen');
     }
     const delBtn = e.target.closest('[data-birth-del]');
-    if(approveBtn){
-      const id = approveBtn.dataset.chApprove;
-      const r = rows.find(x => String(x.id) === String(id));
-      if(r){
-        r.status = 'Approved';
-        r.approvedAt = new Date().toISOString();
-        r.updatedAt = new Date().toISOString();
-        saveRows(rows);
-        refreshHub();
-        renderList();
-      }
-      return;
-    }
-
-    if(revertBtn){
-      const id = revertBtn.dataset.chRevert;
-      if(!confirm('Revert this Chullah back to Pending Chullahs?')) return;
-      const r = rows.find(x => String(x.id) === String(id));
-      if(r){
-        r.status = 'Pending';
-        r.updatedAt = new Date().toISOString();
-        saveRows(rows);
-        refreshHub();
-        renderList();
-      }
-      return;
-    }
-
     if(delBtn){
       if(!confirm('Delete this Birth Certificate record?')) return;
       const arr = load().filter(x=>String(x.id)!==String(delBtn.dataset.birthDel));
@@ -18035,6 +18007,34 @@ tbody tr:nth-child(even) td{background:#f0fdfa}
  <div class="foot">Computer-generated official Chullah Registry Family Card · CSC Hafrada, Kupwara</div>
 </div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
       w.document.close();
+      return;
+    }
+
+    if(approveBtn){
+      const id = approveBtn.dataset.chApprove;
+      const r = rows.find(x => String(x.id) === String(id));
+      if(r){
+        r.status = 'Approved';
+        r.approvedAt = new Date().toISOString();
+        r.updatedAt = new Date().toISOString();
+        saveRows(rows);
+        refreshHub();
+        renderList();
+      }
+      return;
+    }
+
+    if(revertBtn){
+      const id = revertBtn.dataset.chRevert;
+      if(!confirm('Revert this Chullah back to Pending Chullahs?')) return;
+      const r = rows.find(x => String(x.id) === String(id));
+      if(r){
+        r.status = 'Pending';
+        r.updatedAt = new Date().toISOString();
+        saveRows(rows);
+        refreshHub();
+        renderList();
+      }
       return;
     }
 
