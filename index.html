@@ -5037,6 +5037,7 @@ html body #chullahMembersModal table td{
    <input type="file" id="chImportFileInput" accept=".xlsx,.xls,.csv" style="display:none">
    <button type="button" class="back" id="chExportExcelBtn" style="background:#059669;color:#fff;border:none">📊 Export Excel (.xlsx)</button>
    <button type="button" class="back" id="chExportPdfBtn" style="background:#1d4ed8;color:#fff;border:none">📄 Print / Official PDF</button>
+   <button type="button" class="back hidden" id="chApproveSelectedBtn" style="background:#059669;color:#fff;border:none">✅ Approve Selected (<span id="chApproveSelectedCount">0</span>)</button>
    <button type="button" class="back hidden" id="chDeleteSelectedBtn" style="background:#dc2626;color:#fff;border:none">🗑️ Delete Selected (<span id="chSelectedCount">0</span>)</button>
   </div>
  </div>
@@ -17749,7 +17750,9 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     Array.from(selectedIds).forEach(id => { if(!visSet.has(String(id))) selectedIds.delete(id); });
     const count = selectedIds.size;
     if($id('chSelectedCount')) $id('chSelectedCount').textContent = String(count);
+    if($id('chApproveSelectedCount')) $id('chApproveSelectedCount').textContent = String(count);
     if($id('chDeleteSelectedBtn')) $id('chDeleteSelectedBtn').classList.toggle('hidden', count === 0);
+    if($id('chApproveSelectedBtn')) $id('chApproveSelectedBtn').classList.toggle('hidden', count === 0 || activeChView !== 'Pending');
     if($id('chSelectAllChk')) $id('chSelectAllChk').checked = visibleIds.length > 0 && visibleIds.every(id => selectedIds.has(String(id)));
   }
 
@@ -17909,6 +17912,23 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const vis = getFilteredRows().map(r => String(r.id));
     if(e.target.checked) vis.forEach(id => selectedIds.add(id));
     else vis.forEach(id => selectedIds.delete(id));
+    renderList();
+  });
+  if($id('chApproveSelectedBtn')) $id('chApproveSelectedBtn').addEventListener('click', () => {
+    if(!selectedIds.size) return;
+    const rows = loadRows();
+    const targets = rows.filter(r => selectedIds.has(String(r.id)) && r.status !== 'Approved');
+    if(!targets.length) return;
+    if(!confirm(`Approve ${targets.length} selected Pending Chullah(s) and move them to Approved Chullahs?`)) return;
+    const now = new Date().toISOString();
+    targets.forEach(r => {
+      r.status = 'Approved';
+      r.approvedAt = now;
+      r.updatedAt = now;
+    });
+    selectedIds.clear();
+    saveRows(rows);
+    refreshHub();
     renderList();
   });
   $id('chDeleteSelectedBtn').addEventListener('click', () => {
