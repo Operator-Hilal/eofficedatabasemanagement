@@ -1385,8 +1385,14 @@ html body #chullahEntryScreen form button[type='submit']{
   display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
   padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid #ccfbf1;
 }
+html body #chullahListScreen table th,
+html body #chullahListScreen table td,
+html body #chullahMembersModal table th,
+html body #chullahMembersModal table td{
+  text-align:center!important;vertical-align:middle!important;
+}
 .ch-member-row{
-  display:grid;grid-template-columns:34px 1.3fr 1fr 1.1fr 0.95fr 1fr 38px;gap:8px;align-items:end;
+  display:grid;grid-template-columns:34px 1.2fr 0.85fr 0.95fr 1.05fr 0.9fr 0.95fr 38px;gap:8px;align-items:end;
   background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:10px;padding:10px;margin-bottom:8px;
 }
 @media(max-width:960px){.ch-member-row{grid-template-columns:1fr 1fr}}
@@ -1397,6 +1403,13 @@ html body #chullahEntryScreen form button[type='submit']{
 .ch-member-del{
   height:36px;border-radius:8px;background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;
   font-weight:800;cursor:pointer;font-size:14px;
+}
+
+
+/* === Hide S.No Column in Electricity Paid Bills Table === */
+#paidBillsScreen table thead tr th:nth-child(2),
+#paidBillsScreen table tbody tr td:nth-child(2){
+  display:none!important;
 }
 
 </style></head><body>
@@ -1600,7 +1613,7 @@ html body #chullahEntryScreen form button[type='submit']{
   </div>
   <h3 class="lsp-section-title"><span>⚡ 1. Bill &amp; Consumer Information</span><span class="eyebrow">Auto Numbering</span></h3>
   <div class="filter-grid">
-   <label>S.No. (Auto Generated)<input id="ebSerial" type="text" readonly placeholder="Auto generated"></label>
+   <label style="display:none!important">S.No. (Auto Generated)<input id="ebSerial" type="text" readonly placeholder="Auto generated"></label>
    <label>Bill Number (Auto Generated)<input id="ebBillNumber" type="text" readonly placeholder="CSC-HAF-EB-NOV/2026/001"></label>
    <label>Date of Receipt<input id="ebReceiptDate" type="date" required></label>
    <label>Consumer Name<input id="ebConsumerName" type="text" required placeholder="Enter consumer full name"></label>
@@ -4817,7 +4830,7 @@ html body #chullahEntryScreen form button[type='submit']{
    <div class="lsp-adv-chips">
     <span class="lsp-adv-chip">Chullah No: <strong id="chAdvFileNo">AUTO</strong></span>
     <span class="lsp-adv-chip">Head of Family: <strong id="chAdvHof">Pending</strong></span>
-    <span class="lsp-adv-chip">Mobile: <strong id="chAdvMobile">—</strong></span>
+    <span class="lsp-adv-chip">Aadhar Linked Mobile: <strong id="chAdvMobile">—</strong></span>
     <span class="lsp-adv-chip">Family Strength: <strong id="chAdvStrength">1</strong></span>
     <span class="lsp-adv-chip">Members Added: <strong id="chAdvMemberCount">0</strong></span>
    </div>
@@ -4833,8 +4846,9 @@ html body #chullahEntryScreen form button[type='submit']{
    <label>2. Parentage / Spouse Name<input id="chParentage" required placeholder="Enter Father / Spouse name"></label>
    <label>3. Full Address<input id="chAddress" required placeholder="Village, Mohalla, Tehsil, District"></label>
    <label>4. Date of Birth<input id="chDob" type="date" required></label>
+   <label>Gender<select id="chGender" required><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></label>
    <label>5. Aadhar Number (12 Digits)<input id="chAadhar" required maxlength="12" inputmode="numeric" placeholder="12-digit Aadhar number"></label>
-   <label>6. Mobile Number (10 Digits)<input id="chMobile" required maxlength="10" inputmode="numeric" placeholder="10-digit Mobile number"></label>
+   <label>6. Aadhar Linked Mobile Number (10 Digits)<input id="chMobile" required maxlength="10" inputmode="numeric" placeholder="10-digit Mobile number"></label>
    <label>7. Ration Card No<input id="chRationCard" placeholder="Enter Ration Card number"></label>
    <label>8. Total Family Strength (1 to 20)
     <select id="chFamilyStrength" required></select>
@@ -4916,8 +4930,9 @@ html body #chullahEntryScreen form button[type='submit']{
      <th>Parentage / Spouse</th>
      <th>Full Address</th>
      <th>DOB</th>
+     <th>Gender</th>
      <th>Aadhar No</th>
-     <th>Mobile No</th>
+     <th>Aadhar Linked Mobile Number</th>
      <th>Ration Card No</th>
      <th>Strength</th>
      <th>Family Members</th>
@@ -5624,7 +5639,7 @@ function renderElectricityRecords(status){
   const vals=[r.sno,r.receiptDate,r.billNumber,r.consumerName,r.parentage,r.consumerId,r.installationId,Number(r.amount).toFixed(2),Number(r.charges).toFixed(2),Number(r.total).toFixed(2),r.paymentDate||'—',r.status];
   vals.forEach((v,i)=>{const td=document.createElement('td');if(i===2){td.innerHTML='<span class="lc-data-code bill-code">'+lcEsc(v)+'</span>'}else if(i===7||i===8){td.textContent='₹'+Number(v).toFixed(2)}else if(i===9){td.innerHTML='<strong class="bill-total-cell">₹'+Number(v).toFixed(2)+'</strong>'}else if(i===11){td.innerHTML='<span class="bill-status-chip '+(status==='paid'?'paid':'pending')+'">'+lcEsc(v)+'</span>'}else{td.textContent=v}tr.appendChild(td)});
   const actions=document.createElement('td');
-  actions.innerHTML='<div class="row-actions">'+(status==='pending'?'<button type="button" class="mini-action receipt" data-eb-action="pay" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Pay</button>':'')+'<button type="button" class="mini-action edit" data-eb-action="edit" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Edit</button><button type="button" class="mini-action delete" data-eb-action="delete" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Delete</button><button type="button" class="mini-action receipt" data-eb-action="receipt" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Receipt / Print</button></div>';
+  actions.innerHTML='<div class="row-actions">'+(status==='pending'?'<button type="button" class="mini-action receipt" data-eb-action="pay" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Pay</button>':'')+'<button type="button" class="mini-action edit" data-eb-action="edit" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Edit</button><button type="button" class="mini-action delete" data-eb-action="delete" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Delete</button><button type="button" class="mini-action receipt" data-eb-action="receipt" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">Receipt / Print</button>'+(status==='paid'?'<button type="button" class="mini-action edit" style="background:#ccfbf1;color:#0f766e;border-color:#14b8a6" data-eb-action="repeat" data-eb-bill="'+encodeURIComponent(r.billNumber)+'">🔁 Repeat / New Month</button>':'')+'</div>';
   tr.appendChild(actions);
   body.appendChild(tr);
  });
@@ -5642,7 +5657,7 @@ function populateElectricityMonths(status){
 function refreshElectricityList(status){populateElectricityMonths(status);renderElectricityRecords(status)}
 function ebExportData(status){
  const rows=ebRowsFor(status);
- return rows.map(r=>({'S.No.':r.sno,'Date of Receipt':r.receiptDate,'Bill Number':r.billNumber,'Consumer Name':r.consumerName,'Parentage':r.parentage,'Consumer ID':r.consumerId,'Installation ID':r.installationId,'Amount (₹)':r.amount,'Charges (₹)':r.charges,'Total (₹)':r.total,'Payment Date':r.paymentDate||'','Bill Status':r.status}));
+ return rows.map(r=>status==='paid'?({'Date of Receipt':r.receiptDate,'Bill Number':r.billNumber,'Consumer Name':r.consumerName,'Parentage':r.parentage,'Consumer ID':r.consumerId,'Installation ID':r.installationId,'Amount (₹)':r.amount,'Charges (₹)':r.charges,'Total (₹)':r.total,'Payment Date':r.paymentDate||'','Bill Status':r.status}):({'S.No.':r.sno,'Date of Receipt':r.receiptDate,'Bill Number':r.billNumber,'Consumer Name':r.consumerName,'Parentage':r.parentage,'Consumer ID':r.consumerId,'Installation ID':r.installationId,'Amount (₹)':r.amount,'Charges (₹)':r.charges,'Total (₹)':r.total,'Payment Date':r.paymentDate||'','Bill Status':r.status}));
 }
 function exportElectricityExcel(status){
  const data=ebExportData(status), label=status==='paid'?'Paid':'Pending';
@@ -5705,50 +5720,132 @@ function ebPaymentId(r){
 function ebPrintReceipt(r){
  if(!r)return;
  const receiptNo=ebReceiptNumber(r), paymentId=ebPaymentId(r);
- const popup=window.open('','_blank','width=800,height=900');
+ const popup=window.open('','_blank','width=850,height=960');
  if(!popup){alert('Please allow pop-ups to print the receipt.');return}
  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmtDate=v=>{if(!v)return '—';const parts=String(v).slice(0,10).split('-');return parts.length===3?`${parts[2]}-${parts[1]}-${parts[0]}`:String(v)};
- const total=Number(r.amount||0)+Number(r.charges||0);
- popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${safe(receiptNo)}</title><style>
- @page{size:Letter portrait;margin:.42in}
+ const amt=Number(r.amount||0), chg=Number(r.charges||0), total=amt+chg;
+ const isPaid=String(r.status||'').toLowerCase()==='paid';
+ const stampTxt=isPaid?'PAID · VERIFIED':'PENDING PAYMENT';
+ popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Electricity Receipt - ${safe(receiptNo)}</title><style>
+ @page{size:A4 portrait;margin:12mm}
  *{box-sizing:border-box}
- body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#000;margin:0;padding:0;font-size:12px;line-height:1.48;background:#fff}
- .receipt{width:7.55in;max-width:100%;margin:0 auto;border:2px solid #000;background:#fff;overflow:hidden}
- .top-accent{height:2px;background:#000}
- .brand{display:flex;align-items:center;gap:14px;padding:20px 23px 16px;border-bottom:2px solid #000}
- .brand-mark{width:48px;height:48px;display:grid;place-items:center;border:2px solid #000;border-radius:50%;background:#fff;color:#000;font-size:18px;font-weight:900;letter-spacing:-1px}
- .brand-copy{flex:1}.brand h1{margin:0;color:#000;font-size:24px;letter-spacing:1.4px;font-weight:900}
- .brand p{margin:4px 0 0;color:#000;font-size:10px;letter-spacing:1.5px;font-weight:800}
- .csc-logo{width:58px;height:58px;flex:0 0 58px;border:2px solid #000;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#000;background:#fff;line-height:1}.csc-logo b{font-size:17px;font-weight:900;letter-spacing:-.5px}.csc-logo small{font-size:7px;font-weight:900;letter-spacing:1px;margin-top:4px}.receipt-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:#000;background:#fff;border:1.5px solid #000;padding:7px 9px;text-align:center}
- .receipt-body{padding:18px 23px 20px}
- .title{text-align:center;color:#000;font-size:18px;font-weight:900;letter-spacing:.18em;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid #000}
- .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 17px}
- .meta-item{padding:9px 11px;background:#fff;border:1px solid #000;min-width:0}
- .meta-item span{display:block;color:#000;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
- .meta-item strong{font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:12.5px;color:#000;font-weight:800;overflow-wrap:anywhere}
- .section-label{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#000;margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid #000}
- .details{width:100%;border-collapse:collapse;border:1.5px solid #000}
- .details td{padding:9px 11px;border-bottom:1px solid #000;font-size:11.5px;color:#000}
- .details tr:last-child td{border-bottom:0}
- .details td:first-child{width:38%;font-weight:800;background:#fff;border-right:1px solid #000}
- .details td:last-child{font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-weight:800;overflow-wrap:anywhere}
- .total-box{margin-top:16px;padding:13px 15px;background:#fff;border:2px solid #000;display:flex;align-items:center;justify-content:space-between;gap:12px}
- .total-box span{font-size:12px;color:#000;font-weight:900;letter-spacing:.12em}
- .total-box strong{font-size:24px;color:#000;white-space:nowrap;font-weight:900}
- .paid-by{text-align:center;margin:18px 0 0;padding:10px;border-top:1px dashed #000;color:#000;font-size:11px;font-weight:800}
- .sign-row{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:25px 12px 4px;min-height:1.55in}
- .verifier-block{width:2.05in;text-align:center;color:#000;font-family:'Segoe UI',Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;line-height:1.5;padding-bottom:2px}
- .verifier-block strong{display:block;font-size:12px;font-weight:900;letter-spacing:.03em}
- .seal-block{width:2.05in;text-align:center;color:#000;flex:0 0 2.05in}
- .seal-space{height:1.05in;border:0;background:#fff;margin-bottom:8px}
- .seal-caption{font-size:11px;font-weight:900;line-height:1.45}
- .seal-caption span{display:block;font-size:11px;font-weight:800}
- .foot{text-align:center;background:#fff;border-top:1px solid #000;padding:10px 12px;color:#000;font-size:9.5px;line-height:1.5}
- .foot b{color:#000}
- @media print{html,body{width:100%;margin:0;padding:0;background:#fff}.receipt{width:100%;max-width:none;margin:0;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
- </style></head><body><div class="receipt"><div class="top-accent"></div><div class="brand"><div class="brand-mark">⚡</div><div class="brand-copy"><h1>CSC HAFRADA</h1><p>ELECTRICITY BILL PAYMENT SERVICES</p></div><div class="csc-logo" aria-label="CSC Hafrada logo"><b>CSC</b><small>HAFRADA</small></div><div class="receipt-tag">OFFICIAL RECEIPT</div></div><div class="receipt-body"><div class="title">PAYMENT RECEIPT</div><div class="meta"><div class="meta-item"><span>Bill Number</span><strong>${safe(r.billNumber)}</strong></div><div class="meta-item"><span>Receipt Number</span><strong>${safe(receiptNo)}</strong></div><div class="meta-item"><span>Date of Receipt</span><strong>${safe(fmtDate(r.receiptDate))}</strong></div>${r.status==='Paid'?`<div class="meta-item"><span>Payment ID</span><strong>${safe(paymentId)}</strong></div>`:''}</div><div class="section-label">Consumer &amp; Bill Details</div><table class="details"><tr><td>Consumer Name</td><td>${safe(r.consumerName)}</td></tr><tr><td>Parentage</td><td>${safe(r.parentage)}</td></tr><tr><td>Consumer ID</td><td>${safe(r.consumerId)}</td></tr><tr><td>Installation ID</td><td>${safe(r.installationId)}</td></tr><tr><td>Bill Amount</td><td>₹${Number(r.amount||0).toFixed(2)}</td></tr><tr><td>Charges</td><td>₹${Number(r.charges||0).toFixed(2)}</td></tr>${r.status==='Paid'?`<tr><td>Bill Status</td><td>${safe(r.status)}</td></tr><tr><td>Payment Date</td><td>${safe(r.paymentDate?fmtDate(r.paymentDate):'—')}</td></tr>`:''}</table><div class="total-box"><span>TOTAL PAYMENT</span><strong>₹${total.toFixed(2)}</strong></div><div class="paid-by">Paid by Operator Hilal (Data Manager)</div><div class="sign-row"><div class="verifier-block"><strong>Verifier</strong>CSC E-Governance</div><div class="seal-block"><div class="seal-space"></div><div class="seal-caption">Seal &amp; Signature of<span>CSC Village Level Entrepreneur</span></div></div></div></div><div class="foot"><b>Thank you for using CSC Hafrada services.</b><br>This is a computer-generated receipt.</div></div></body></html>`);
- popup.document.close();popup.onload=()=>popup.print();
+ body{margin:0;padding:18px;font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:#f1f5f9;color:#111827;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet{max-width:740px;margin:0 auto;background:#ffffff;border:2px solid #1f2937;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+ .hdr{background:#f8fafc;color:#111827;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:3px solid #1f2937}
+ .brand{display:flex;align-items:center;gap:14px}
+ .crest{width:50px;height:50px;border-radius:10px;background:#ffffff;border:2px solid #1f2937;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#1f2937}
+ .hdr h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:900;color:#111827}
+ .hdr p{margin:3px 0 0;font-size:11px;color:#374151;font-weight:700;letter-spacing:.3px}
+ .doc-tag{text-align:right}
+ .doc-tag span{display:inline-block;background:#f3f4f6;color:#111827;border:1.5px solid #1f2937;padding:4px 12px;border-radius:4px;font-size:10.5px;font-weight:900;letter-spacing:.7px}
+ .doc-tag small{display:block;color:#374151;font-size:10.5px;margin-top:5px;font-weight:700}
+ .meta-strip{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff;border-bottom:1.5px solid #374151}
+ .meta-cell{padding:9px 14px;border-right:1px solid #9ca3af;text-align:center}
+ .meta-cell:last-child{border-right:none}
+ .meta-cell span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#4b5563;font-weight:800}
+ .meta-cell strong{display:block;font-size:12.5px;color:#111827;margin-top:2px;font-weight:800}
+ .body{padding:18px 24px 20px}
+ .sec-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;padding-bottom:5px;border-bottom:1.5px solid #374151}
+ .sec-title h2{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#111827;font-weight:900}
+ .stamp{padding:3px 11px;border-radius:4px;border:2px ${isPaid?'solid':'dashed'} #111827;background:#f9fafb;color:#111827;font-size:10.5px;font-weight:900;letter-spacing:.7px}
+ table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:12px}
+ th,td{border:1px solid #6b7280;padding:8px 11px;vertical-align:middle}
+ .info-tbl th{background:#f3f4f6;color:#1f2937;font-weight:800;text-align:left;width:23%}
+ .info-tbl td{background:#ffffff;color:#111827;font-weight:700;width:27%}
+ .pay-tbl thead th{background:#f3f4f6;color:#111827;font-size:11px;text-transform:uppercase;letter-spacing:.4px;text-align:left;border-bottom:2px solid #1f2937}
+ .pay-tbl thead th:last-child,.pay-tbl tbody td:last-child{text-align:right;width:155px}
+ .pay-tbl tbody td{font-weight:600;color:#111827;background:#fff}
+ .pay-tbl tfoot td{background:#f9fafb;color:#111827;font-weight:900;font-size:14px;border-top:2px solid #1f2937}
+ .total-box{border:2px solid #1f2937;background:#f9fafb;border-radius:6px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+ .total-box span{font-size:11.5px;font-weight:800;letter-spacing:.5px;color:#374151}
+ .total-box strong{font-size:20px;font-weight:900;color:#111827}
+ .proc-note{font-size:11px;color:#1f2937;background:#ffffff;border:1px dashed #6b7280;border-radius:5px;padding:7px 12px}
+ .sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:12px;border-top:1px dashed #6b7280;font-size:11px;color:#374151}
+ .sig-box{text-align:center;min-width:190px}
+ .sig-space{height:40px}
+ .sig-line{border-top:1.5px solid #111827;padding-top:4px;font-weight:800;color:#111827}
+ .sig-box small{display:block;font-size:9.5px;color:#4b5563;margin-top:2px}
+ .foot{background:#f9fafb;border-top:1.5px solid #374151;padding:10px 18px;text-align:center;font-size:10.5px;color:#374151;line-height:1.45}
+ .print-bar{max-width:740px;margin:0 auto 10px;text-align:right}
+ .print-btn{background:#1f2937;color:#fff;border:none;padding:8px 16px;border-radius:6px;font-weight:800;cursor:pointer;font-size:12px}
+ @media print{body{background:#fff;padding:0}.sheet{box-shadow:none;border-radius:0}.print-bar{display:none}}
+ </style></head><body>
+ <div class="print-bar" style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="print-btn" style="background:#ffffff;color:#1f2937;border:1.5px solid #1f2937" onclick="window.print()">🖨️ Print Receipt (Ink-Saver)</button><button class="print-btn" onclick="window.print()">📄 Export PDF (Save as PDF)</button></div>
+ <div class="sheet">
+  <div class="hdr">
+   <div class="brand">
+    <div class="crest">⚡</div>
+    <div>
+     <h1>CSC HAFRADA · KUPWARA</h1>
+     <p>OFFICIAL ELECTRICITY BILL PAYMENT RECEIPT · KPDCL / UTILITY SERVICES</p>
+    </div>
+   </div>
+   <div class="doc-tag">
+    <span>OFFICIAL RECEIPT</span>
+    <small>Date: ${safe(fmtDate(r.receiptDate))}</small>
+   </div>
+  </div>
+  <div class="meta-strip">
+   <div class="meta-cell"><span>Receipt No.</span><strong>${safe(receiptNo)}</strong></div>
+   <div class="meta-cell"><span>Bill No.</span><strong>${safe(r.billNumber||'—')}</strong></div>
+   <div class="meta-cell"><span>Payment ID</span><strong>${safe(paymentId||'—')}</strong></div>
+  </div>
+  <div class="body">
+   <div class="sec-title">
+    <h2>Consumer &amp; Connection Details</h2>
+    <span class="stamp">${stampTxt}</span>
+   </div>
+   <table class="info-tbl">
+    <tr><th>Consumer Name</th><td>${safe(r.consumerName||'—')}</td><th>Parentage / Spouse</th><td>${safe(r.parentage||'—')}</td></tr>
+    <tr><th>Consumer ID</th><td>${safe(r.consumerId||'—')}</td><th>Installation ID</th><td>${safe(r.installationId||'—')}</td></tr>
+    <tr><th>Bill Date</th><td>${safe(fmtDate(r.receiptDate))}</td><th>Payment Date</th><td>${safe(isPaid?fmtDate(r.paymentDate||r.receiptDate):'Pending')}</td></tr>
+   </table>
+   <div class="sec-title"><h2>Payment Breakdown</h2></div>
+   <table class="pay-tbl">
+    <thead><tr><th style="width:52px;text-align:center">S.No</th><th>Description / Particulars</th><th>Amount (₹)</th></tr></thead>
+    <tbody>
+     <tr><td style="text-align:center">1</td><td>Electricity Energy / Utility Bill Amount (Consumer ID: ${safe(r.consumerId||'—')})</td><td>₹ ${amt.toFixed(2)}</td></tr>
+     <tr><td style="text-align:center">2</td><td>CSC Portal &amp; Service Facilitation Charges</td><td>₹ ${chg.toFixed(2)}</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right">GRAND TOTAL ${isPaid?'PAID':'PAYABLE'}</td><td style="text-align:right">₹ ${total.toFixed(2)}</td></tr></tfoot>
+   </table>
+   <div class="total-box">
+    <span>TOTAL AMOUNT ${isPaid?'RECEIVED':'PAYABLE'} (INR)</span>
+    <strong>₹ ${total.toFixed(2)}</strong>
+   </div>
+   <div class="proc-note">
+    <b>Processed By:</b> Operator Hilal (Mr. Hilal Ahmad Malik · Data Manager, CSC Hafrada, Kupwara)
+   </div>
+   <div class="sign-row">
+    <div class="sig-box"><div class="sig-space"></div><div class="sig-line">Verifier</div><small>CSC E-Governance Services India Ltd.</small></div>
+    <div class="sig-box"><div class="sig-space"></div><div class="sig-line">Authorized Seal &amp; Signature</div><small>CSC Village Level Entrepreneur</small></div>
+   </div>
+  </div>
+  <div class="foot">
+   <b>Thank you for using CSC Hafrada Electricity Bill Payment Services.</b><br>
+   Computer-generated official payment receipt · Keep this copy for your future reference.
+  </div>
+ </div>
+ </body></html>`);
+ popup.document.close();popup.onload=()=>setTimeout(()=>popup.print(),250);
+}
+
+function ebRepeatRecord(billNumber){
+ const r=ebFindRecord(billNumber);if(!r)return;
+ ebEditingBillNumber=null;
+ prepareElectricityEntry();
+ $('ebConsumerName').value=r.consumerName||'';
+ $('ebParentage').value=r.parentage||'';
+ $('ebConsumerId').value=r.consumerId||'';
+ $('ebInstallationId').value=r.installationId||'';
+ $('ebAmount').value='';
+ $('ebCharges').value='';
+ $('ebTotal').value='';
+ syncEbAdv();
+ $('ebFormMessage').textContent='Details copied from '+r.billNumber+' for New Month! Enter new Bill Amount & Charges, then click Save Entry.';
+ show('electricityEntryScreen');
+ setTimeout(()=>{if($('ebAmount'))$('ebAmount').focus();},80);
 }
 function ebEditRecord(billNumber){
  const r=ebFindRecord(billNumber);if(!r)return;
@@ -5765,6 +5862,7 @@ document.addEventListener('click',e=>{
  const bill=decodeURIComponent(btn.dataset.ebBill||''), action=btn.dataset.ebAction;
  if(action==='pay'){ebOpenPayDetails(bill);return}
  if(action==='edit'){ebEditRecord(bill);return}
+ if(action==='repeat'){ebRepeatRecord(bill);return}
  if(action==='receipt'){ebPrintReceipt(ebFindRecord(bill));return}
  if(action==='delete'){
   if(!confirm('Delete bill '+bill+'? This action cannot be undone.'))return;
@@ -5878,7 +5976,7 @@ function renderWaterRecords(status){
   const vals=[r.sno,r.receiptDate,r.billNumber,r.consumerName,r.parentage,r.consumerId,r.installationId,Number(r.amount).toFixed(2),Number(r.charges).toFixed(2),Number(r.total).toFixed(2),r.paymentDate||'—',r.status];
   vals.forEach((v,i)=>{const td=document.createElement('td');if(i===2){td.innerHTML='<span class="lc-data-code bill-code">'+lcEsc(v)+'</span>'}else if(i===7||i===8){td.textContent='₹'+Number(v).toFixed(2)}else if(i===9){td.innerHTML='<strong class="bill-total-cell">₹'+Number(v).toFixed(2)+'</strong>'}else if(i===11){td.innerHTML='<span class="bill-status-chip '+(status==='paid'?'paid':'pending')+'">'+lcEsc(v)+'</span>'}else{td.textContent=v}tr.appendChild(td)});
   const actions=document.createElement('td');
-  actions.innerHTML='<div class="row-actions">'+(status==='pending'?'<button type="button" class="mini-action receipt" data-wb-action="pay" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Confirm &amp; Pay ✓</button>':'')+'<button type="button" class="mini-action edit" data-wb-action="edit" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Edit</button><button type="button" class="mini-action delete" data-wb-action="delete" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Delete</button><button type="button" class="mini-action receipt" data-wb-action="receipt" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Receipt / Print</button></div>';
+  actions.innerHTML='<div class="row-actions">'+(status==='pending'?'<button type="button" class="mini-action receipt" data-wb-action="pay" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Confirm &amp; Pay ✓</button>':'')+'<button type="button" class="mini-action edit" data-wb-action="edit" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Edit</button><button type="button" class="mini-action delete" data-wb-action="delete" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Delete</button><button type="button" class="mini-action receipt" data-wb-action="receipt" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">Receipt / Print</button>'+(status==='paid'?'<button type="button" class="mini-action edit" style="background:#ccfbf1;color:#0f766e;border-color:#14b8a6" data-wb-action="repeat" data-wb-bill="'+encodeURIComponent(r.billNumber)+'">🔁 Repeat / New Month</button>':'')+'</div>';
   tr.appendChild(actions);
   body.appendChild(tr);
  });
@@ -6010,6 +6108,22 @@ $('wbPayModalForm').addEventListener('submit',e=>{
  }
  $('wbPayModal').classList.add('hidden'); wbPaySelectedBill=null;
 });
+function wbRepeatRecord(billNumber){
+ const r=wbFindRecord(billNumber);if(!r)return;
+ wbEditingBillNumber=null;
+ prepareWaterEntry();
+ $('wbConsumerName').value=r.consumerName||'';
+ $('wbParentage').value=r.parentage||'';
+ $('wbConsumerId').value=r.consumerId||'';
+ $('wbInstallationId').value=r.installationId||'';
+ $('wbAmount').value='';
+ $('wbCharges').value='';
+ $('wbTotal').value='';
+ syncWbAdv();
+ $('wbFormMessage').textContent='Details copied from '+r.billNumber+' for New Month! Enter new Bill Amount & Charges, then click Save Entry.';
+ show('waterEntryScreen');
+ setTimeout(()=>{if($('wbAmount'))$('wbAmount').focus();},80);
+}
 function wbEditRecord(billNumber){
  const r=wbFindRecord(billNumber);if(!r)return;
  wbEditingBillNumber=r.billNumber;
@@ -6025,6 +6139,7 @@ document.addEventListener('click',e=>{
  const bill=decodeURIComponent(btn.dataset.wbBill||''), action=btn.dataset.wbAction;
  if(action==='pay'){wbOpenPayModal(bill);return}
  if(action==='edit'){wbEditRecord(bill);return}
+ if(action==='repeat'){wbRepeatRecord(bill);return}
  if(action==='receipt'){wbPrintReceipt(wbFindRecord(bill));return}
  if(action==='delete'){
   if(!confirm('Delete bill '+bill+'? This action cannot be undone.'))return;
@@ -17270,8 +17385,35 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+  function inferMemberGender(rel){
+    const r = String(rel || '').trim().toLowerCase();
+    if(['spouse','wife','daughter','sister','mother','grandmother','granddaughter','great-granddaughter','daughter-in-law','niece'].includes(r)) return 'Female';
+    if(['son','brother','father','grandfather','grandson','great-grandson','son-in-law','nephew'].includes(r)) return 'Male';
+    return '';
+  }
   function loadRows(){
-    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e){ return []; }
+    try {
+      const arr = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      let changed = false;
+      arr.forEach(r => {
+        if(!r.gender || !String(r.gender).trim()){
+          r.gender = 'Male';
+          changed = true;
+        }
+        if(Array.isArray(r.members)){
+          r.members.forEach(m => {
+            if(!m.gender || !String(m.gender).trim()){
+              const g = inferMemberGender(m.relation);
+              if(g){ m.gender = g; changed = true; }
+            }
+          });
+        }
+      });
+      if(changed){
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch(err){}
+      }
+      return arr;
+    } catch(e){ return []; }
   }
   function saveRows(rows){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch(e){}
@@ -17329,10 +17471,11 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     div.innerHTML = `
       <div class="ch-member-idx">1</div>
       <label style="margin:0;padding:6px 8px">Name of Family Member<input type="text" class="ch-m-name" required value="${esc(data.name || '')}" placeholder="Full name"></label>
+      <label style="margin:0;padding:6px 8px">Gender<select class="ch-m-gender" required><option value="">Select</option><option value="Male" ${data.gender==='Male'?'selected':''}>Male</option><option value="Female" ${data.gender==='Female'?'selected':''}>Female</option><option value="Other" ${data.gender==='Other'?'selected':''}>Other</option></select></label>
       <label style="margin:0;padding:6px 8px">Relation with HOF<select class="ch-m-rel" required><option value="">Select</option>${optsHtml}</select></label>
       <label style="margin:0;padding:6px 8px">Aadhar Number<input type="text" class="ch-m-aadhar" maxlength="12" inputmode="numeric" value="${esc(data.aadhar || '')}" placeholder="12-digit Aadhar"></label>
       <label style="margin:0;padding:6px 8px">Date of Birth<input type="date" class="ch-m-dob" value="${esc(data.dob || '')}"></label>
-      <label style="margin:0;padding:6px 8px">Mobile No (if any)<input type="text" class="ch-m-mobile" maxlength="10" inputmode="numeric" value="${esc(data.mobile || '')}" placeholder="Optional"></label>
+      <label style="margin:0;padding:6px 8px">Aadhar Linked Mobile (if any)<input type="text" class="ch-m-mobile" maxlength="10" inputmode="numeric" value="${esc(data.mobile || '')}" placeholder="Optional"></label>
       <button type="button" class="ch-member-del" title="Remove Member">✕</button>
     `;
     div.querySelector('.ch-m-aadhar').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,12); });
@@ -17346,12 +17489,13 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const out = [];
     $id('chMembersContainer').querySelectorAll('.ch-member-row').forEach(row => {
       const name = row.querySelector('.ch-m-name').value.trim();
+      const gender = row.querySelector('.ch-m-gender') ? row.querySelector('.ch-m-gender').value.trim() : '';
       const relation = row.querySelector('.ch-m-rel').value.trim();
       const aadhar = row.querySelector('.ch-m-aadhar').value.trim();
       const dob = row.querySelector('.ch-m-dob').value;
       const mobile = row.querySelector('.ch-m-mobile').value.trim();
-      if(name || relation || aadhar || dob || mobile){
-        out.push({ name, relation, aadhar, dob, mobile });
+      if(name || gender || relation || aadhar || dob || mobile){
+        out.push({ name, gender, relation, aadhar, dob, mobile });
       }
     });
     return out;
@@ -17421,7 +17565,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
     const tbody = $id('chListRows');
     if(!rows.length){
-      tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;padding:24px;color:#64748b">No registered Chullah records found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="14" style="text-align:center;padding:24px;color:#64748b">No registered Chullah records found.</td></tr>';
       syncSelectionUI([]);
       return;
     }
@@ -17437,6 +17581,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${esc(r.parentage)}</td>
         <td>${esc(r.address)}</td>
         <td style="white-space:nowrap">${esc(dmy(r.dob))}</td>
+        <td style="white-space:nowrap;font-weight:700">${esc(r.gender || '—')}</td>
         <td style="white-space:nowrap;font-weight:600">${esc(r.aadhar)}</td>
         <td style="white-space:nowrap;font-weight:600">${esc(r.mobile)}</td>
         <td style="white-space:nowrap">${esc(r.rationCard || '—')}</td>
@@ -17493,6 +17638,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
           parentage: $id('chParentage').value.trim(),
           address: $id('chAddress').value.trim(),
           dob: $id('chDob').value,
+          gender: $id('chGender').value,
           aadhar, mobile,
           rationCard: $id('chRationCard').value.trim(),
           familyStrength: Number($id('chFamilyStrength').value || 1),
@@ -17516,6 +17662,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         parentage: $id('chParentage').value.trim(),
         address: $id('chAddress').value.trim(),
         dob: $id('chDob').value,
+        gender: $id('chGender').value,
         aadhar, mobile,
         rationCard: $id('chRationCard').value.trim(),
         familyStrength: Number($id('chFamilyStrength').value || 1),
@@ -17574,7 +17721,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       $id('chModalSub').textContent = `Total Family Strength: ${r.familyStrength} · Ration Card: ${r.rationCard || 'N/A'}`;
       const mems = r.members || [];
       $id('chModalBody').innerHTML = mems.length
-        ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="background:#0f766e;color:#fff"><th style="padding:8px;border:1px solid #cbd5e1">S.No</th><th style="padding:8px;border:1px solid #cbd5e1">Name</th><th style="padding:8px;border:1px solid #cbd5e1">Relation</th><th style="padding:8px;border:1px solid #cbd5e1">Aadhar No</th><th style="padding:8px;border:1px solid #cbd5e1">DOB</th><th style="padding:8px;border:1px solid #cbd5e1">Mobile</th></tr></thead><tbody>${mems.map((m,idx)=>`<tr style="background:${idx%2===0?'#f0fdfa':'#fff'}"><td style="padding:7px;border:1px solid #cbd5e1;text-align:center">${idx+1}</td><td style="padding:7px;border:1px solid #cbd5e1;font-weight:700">${esc(m.name)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.relation)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.aadhar||'—')}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(dmy(m.dob))}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.mobile||'—')}</td></tr>`).join('')}</tbody></table>`
+        ? `<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="background:#0f766e;color:#fff"><th style="padding:8px;border:1px solid #cbd5e1">S.No</th><th style="padding:8px;border:1px solid #cbd5e1">Name</th><th style="padding:8px;border:1px solid #cbd5e1">Gender</th><th style="padding:8px;border:1px solid #cbd5e1">Relation</th><th style="padding:8px;border:1px solid #cbd5e1">Aadhar No</th><th style="padding:8px;border:1px solid #cbd5e1">DOB</th><th style="padding:8px;border:1px solid #cbd5e1">Aadhar Linked Mobile Number</th></tr></thead><tbody>${mems.map((m,idx)=>`<tr style="background:${idx%2===0?'#f0fdfa':'#fff'}"><td style="padding:7px;border:1px solid #cbd5e1;text-align:center">${idx+1}</td><td style="padding:7px;border:1px solid #cbd5e1;font-weight:700">${esc(m.name)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.gender||'—')}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.relation)}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.aadhar||'—')}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(dmy(m.dob))}</td><td style="padding:7px;border:1px solid #cbd5e1">${esc(m.mobile||'—')}</td></tr>`).join('')}</tbody></table>`
         : '<p style="color:#64748b;text-align:center;padding:18px">No individual family members added for this Chullah.</p>';
       $id('chullahMembersModal').classList.remove('hidden');
       return;
@@ -17586,8 +17733,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       const code = r.chullahNo || r.fileNo || '';
       const w = window.open('', '_blank');
       if(!w) return;
-      const memRows = (r.members || []).map((m,idx)=>`<tr><td>${idx+1}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.relation)}</td><td>${esc(m.aadhar||'—')}</td><td>${esc(dmy(m.dob))}</td><td>${esc(m.mobile||'—')}</td></tr>`).join('');
-      w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Chullah Card - ${esc(r.hofName)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#0f172a;background:#f8fafc}.card{max-width:780px;margin:auto;background:#fff;border:2px solid #0f766e;border-radius:14px;overflow:hidden}.hdr{background:linear-gradient(120deg,#0f766e,#0d9488);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:left}th{background:#0f766e;color:#fff}</style></head><body><div class="card"><div class="hdr"><div><h2 style="margin:0;font-size:18px">CSC HAFRADA · CHULLAH REGISTRY</h2><small>Kupwara · Family Chullah Record</small></div><strong>${esc(code)}</strong></div><div style="padding:18px 22px"><table><tr><th>Head of Family</th><td><b>${esc(r.hofName)}</b></td><th>Parentage / Spouse</th><td>${esc(r.parentage)}</td></tr><tr><th>Address</th><td>${esc(r.address)}</td><th>Date of Birth</th><td>${esc(dmy(r.dob))}</td></tr><tr><th>Aadhar No</th><td>${esc(r.aadhar)}</td><th>Mobile No</th><td>${esc(r.mobile)}</td></tr><tr><th>Ration Card No</th><td>${esc(r.rationCard||'—')}</td><th>Family Strength</th><td><b>${esc(r.familyStrength)}</b></td></tr></table><h3 style="margin:16px 0 6px;font-size:14px;color:#0f766e">Family Member Details</h3><table><thead><tr><th>S.No</th><th>Name</th><th>Relation</th><th>Aadhar No</th><th>DOB</th><th>Mobile</th></tr></thead><tbody>${memRows || '<tr><td colspan="6" style="text-align:center">No family members listed.</td></tr>'}</tbody></table></div></div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+      const memRows = (r.members || []).map((m,idx)=>`<tr><td>${idx+1}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.gender||'—')}</td><td>${esc(m.relation)}</td><td>${esc(m.aadhar||'—')}</td><td>${esc(dmy(m.dob))}</td><td>${esc(m.mobile||'—')}</td></tr>`).join('');
+      w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Chullah Card - ${esc(r.hofName)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;padding:24px;color:#0f172a;background:#f8fafc}.card{max-width:780px;margin:auto;background:#fff;border:2px solid #0f766e;border-radius:14px;overflow:hidden}.hdr{background:linear-gradient(120deg,#0f766e,#0d9488);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:center;vertical-align:middle}th{background:#0f766e;color:#fff}</style></head><body><div class="card"><div class="hdr"><div><h2 style="margin:0;font-size:18px">CSC HAFRADA · CHULLAH REGISTRY</h2><small>Kupwara · Family Chullah Record</small></div><strong>${esc(code)}</strong></div><div style="padding:18px 22px"><table><tr><th>Head of Family</th><td><b>${esc(r.hofName)}</b></td><th>Parentage / Spouse</th><td>${esc(r.parentage)}</td></tr><tr><th>Address</th><td>${esc(r.address)}</td><th>DOB / Gender</th><td>${esc(dmy(r.dob))} · ${esc(r.gender||'—')}</td></tr><tr><th>Aadhar No</th><td>${esc(r.aadhar)}</td><th>Aadhar Linked Mobile Number</th><td>${esc(r.mobile)}</td></tr><tr><th>Ration Card No</th><td>${esc(r.rationCard||'—')}</td><th>Family Strength</th><td><b>${esc(r.familyStrength)}</b></td></tr></table><h3 style="margin:16px 0 6px;font-size:14px;color:#0f766e">Family Member Details</h3><table><thead><tr><th>S.No</th><th>Name</th><th>Gender</th><th>Relation</th><th>Aadhar No</th><th>DOB</th><th>Aadhar Linked Mobile Number</th></tr></thead><tbody>${memRows || '<tr><td colspan="7" style="text-align:center">No family members listed.</td></tr>'}</tbody></table></div></div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
       w.document.close();
       return;
     }
@@ -17608,6 +17755,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       $id('chParentage').value = r.parentage || '';
       $id('chAddress').value = r.address || '';
       $id('chDob').value = r.dob || '';
+      if($id('chGender')) $id('chGender').value = r.gender || '';
       $id('chAadhar').value = r.aadhar || '';
       $id('chMobile').value = r.mobile || '';
       if($id('chAdvMobile')) $id('chAdvMobile').textContent = r.mobile || '—';
@@ -17685,8 +17833,9 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
             parentage: String(norm['parentage / spouse'] || norm['parentage'] || norm['spouse'] || '').trim(),
             address: String(norm['full address'] || norm['address'] || '').trim(),
             dob: String(norm['dob'] || norm['date of birth'] || '').trim(),
+            gender: String(norm['gender'] || norm['sex'] || '').trim(),
             aadhar,
-            mobile: String(norm['mobile number'] || norm['mobile no'] || norm['mobile'] || '').replace(/\D/g,'').slice(0,10),
+            mobile: String(norm['aadhar linked mobile number'] || norm['mobile number'] || norm['mobile no'] || norm['mobile'] || '').replace(/\D/g,'').slice(0,10),
             rationCard: String(norm['ration card no'] || norm['ration card'] || '').trim(),
             familyStrength: Number(norm['family strength'] || norm['strength'] || 1) || 1,
             members: [],
@@ -17712,10 +17861,10 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $id('chExportExcelBtn').addEventListener('click', async () => {
     const rows = getFilteredRows();
     if(!rows.length){ alert('No Chullah records to export.'); return; }
-    const headers = ['S.No','Chullah No','Head of Family','Parentage / Spouse','Full Address','DOB','Aadhar Number','Mobile Number','Ration Card No','Family Strength','Family Members'];
+    const headers = ['S.No','Chullah No','Head of Family','Parentage / Spouse','Full Address','DOB','Gender','Aadhar Number','Aadhar Linked Mobile Number','Ration Card No','Family Strength','Family Members'];
     const dataRows = rows.map((r,i) => [
-      i+1, r.chullahNo || r.fileNo || '', r.hofName, r.parentage, r.address, dmy(r.dob), r.aadhar, r.mobile, r.rationCard || '', r.familyStrength || 1,
-      (r.members||[]).map(m => `${m.name} (${m.relation}, Aadhar:${m.aadhar||'NA'}, DOB:${dmy(m.dob)}, Mob:${m.mobile||'NA'})`).join('; ')
+      i+1, r.chullahNo || r.fileNo || '', r.hofName, r.parentage, r.address, dmy(r.dob), r.gender || '', r.aadhar, r.mobile, r.rationCard || '', r.familyStrength || 1,
+      (r.members||[]).map(m => `${m.name} (${m.gender||'—'}, ${m.relation}, Aadhar:${m.aadhar||'NA'}, DOB:${dmy(m.dob)}, Mob:${m.mobile||'NA'})`).join('; ')
     ]);
     if(typeof window.dbmsProExcel === 'function'){
       await window.dbmsProExcel({ title:'Chullah Registry — Registered Chullahs', subtitle:'CSC Hafrada · Kupwara', sheetName:'Chullah Registry', fileName:'Chullah_Registry.xlsx', headers, rows: dataRows });
@@ -17728,8 +17877,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(!rows.length){ alert('No Chullah records to print.'); return; }
     const w = window.open('', '_blank');
     if(!w) return;
-    const bodyRows = rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.chullahNo||r.fileNo||'')}</b></td><td><b>${esc(r.hofName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(dmy(r.dob))}</td><td>${esc(r.aadhar)}</td><td>${esc(r.mobile)}</td><td>${esc(r.rationCard||'—')}</td><td style="text-align:center">${esc(r.familyStrength)}</td><td style="text-align:center">${(r.members||[]).length}</td></tr>`).join('');
-    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Registered Chullahs</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a}h2{margin:0 0 8px;color:#0f766e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px;text-align:left}th{background:#0f766e;color:#fff}tbody tr:nth-child(even){background:#f0fdfa}</style></head><body><h2>CSC HAFRADA · REGISTERED CHULLAHS (${rows.length})</h2><table><thead><tr><th>S.No</th><th>Chullah No</th><th>Head of Family</th><th>Parentage / Spouse</th><th>Address</th><th>DOB</th><th>Aadhar</th><th>Mobile</th><th>Ration Card</th><th>Strength</th><th>Members</th></tr></thead><tbody>${bodyRows}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    const bodyRows = rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.chullahNo||r.fileNo||'')}</b></td><td><b>${esc(r.hofName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.address)}</td><td>${esc(dmy(r.dob))}</td><td>${esc(r.gender||'—')}</td><td>${esc(r.aadhar)}</td><td>${esc(r.mobile)}</td><td>${esc(r.rationCard||'—')}</td><td style="text-align:center">${esc(r.familyStrength)}</td><td style="text-align:center">${(r.members||[]).length}</td></tr>`).join('');
+    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Registered Chullahs</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Arial,sans-serif;font-size:11px;color:#0f172a}h2{margin:0 0 8px;color:#0f766e}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px;text-align:center;vertical-align:middle}th{background:#0f766e;color:#fff}tbody tr:nth-child(even){background:#f0fdfa}</style></head><body><h2>CSC HAFRADA · REGISTERED CHULLAHS (${rows.length})</h2><table><thead><tr><th>S.No</th><th>Chullah No</th><th>Head of Family</th><th>Parentage / Spouse</th><th>Address</th><th>DOB</th><th>Gender</th><th>Aadhar</th><th>Aadhar Linked Mobile Number</th><th>Ration Card</th><th>Strength</th><th>Members</th></tr></thead><tbody>${bodyRows}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     w.document.close();
   });
 
@@ -17737,4 +17886,311 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 })();
 </script>
 
+
+<script>
+(function(){
+  // === Universal Revert Action System (All Workflow Modules Except Accounts Management & Masjid Accountant) ===
+  var HISTORY_MAP = {};
+  var MAX_HIST = 15;
+  var TRACKED_KEYS = [
+    'dbms20_electricity_entries',
+    'dbms20_water_entries',
+    'dbms20_new_labour_cards',
+    'dbms20_renewal_labour_cards',
+    'dbms_lsp_records_v1',
+    'dbms_lma_records_v1',
+    'dbms_smas_records_v1',
+    'dbms_oap_records_v1',
+    'dbms_pan_new_v1',
+    'dbms_pan_corr_v1',
+    'dbms_rev_dom_v1','dbms_rev_unm_v1','dbms_rev_une_v1','dbms_rev_inc_v1','dbms_rev_cat_v1','dbms_rev_char_v1',
+    'dbms_birth_records_v1'
+  ];
+  var trackedSet = new Set(TRACKED_KEYS);
+
+  // Hook localStorage.setItem to keep a lightweight undo history per key
+  var origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(key, val){
+    if(this === window.localStorage && trackedSet.has(key) && !window.__dbmsReverting){
+      try {
+        var prev = localStorage.getItem(key);
+        if(prev && prev !== val){
+          if(!HISTORY_MAP[key]) HISTORY_MAP[key] = [];
+          HISTORY_MAP[key].push(prev);
+          if(HISTORY_MAP[key].length > MAX_HIST) HISTORY_MAP[key].shift();
+        }
+      } catch(e){}
+    }
+    return origSetItem.apply(this, arguments);
+  };
+
+  function getPrevStage(cur, chain){
+    var idx = chain.indexOf(cur);
+    if(idx > 0) return chain[idx - 1];
+    return chain[0];
+  }
+
+  function showRevertToast(msg){
+    var old = document.getElementById('dbmsRevertToast');
+    if(old) old.remove();
+    var t = document.createElement('div');
+    t.id = 'dbmsRevertToast';
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0f3d7a;color:#fef3c7;border:2px solid #f59e0b;padding:11px 20px;border-radius:12px;font-weight:800;font-size:13px;z-index:9999999;box-shadow:0 12px 30px rgba(0,0,0,0.35)';
+    document.body.appendChild(t);
+    setTimeout(function(){ t.remove(); }, 3200);
+  }
+
+  function safeParse(key){
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; }
+  }
+  function safeSave(key, arr){
+    window.__dbmsReverting = true;
+    try { localStorage.setItem(key, JSON.stringify(arr)); } finally { window.__dbmsReverting = false; }
+    if(typeof window.dbmsQueueCloudSync === 'function') window.dbmsQueueCloudSync();
+  }
+
+  function refreshAllForScreen(secId){
+    try {
+      if(secId === 'paidBillsScreen' || secId === 'pendingBillsScreen'){
+        if(typeof refreshElectricityList === 'function'){ refreshElectricityList('paid'); refreshElectricityList('pending'); }
+      } else if(secId === 'waterPaidBillsScreen' || secId === 'waterPendingBillsScreen'){
+        if(typeof refreshWaterList === 'function'){ refreshWaterList('paid'); refreshWaterList('pending'); }
+      } else if(secId === 'labourApprovedScreen' || secId === 'labourUnderProcessScreen'){
+        if(typeof lcRenderProcess === 'function') lcRenderProcess();
+        if(typeof lcRender === 'function') lcRender('Approved');
+      } else if(secId === 'renewalRenewedScreen' || secId === 'renewalUnderProcessScreen'){
+        if(window.rlRefreshAll) window.rlRefreshAll();
+      } else if(secId === 'smasApprovedScreen' || secId === 'smasUnderProcessScreen'){
+        if(window.smasRefreshHub) window.smasRefreshHub();
+        if(document.getElementById('smasProcSearch')) document.getElementById('smasProcSearch').dispatchEvent(new Event('input'));
+        if(document.getElementById('smasAppSearch')) document.getElementById('smasAppSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'oapApprovedScreen' || secId === 'oapUnderProcessScreen'){
+        if(window.oapRefreshHub) window.oapRefreshHub();
+        if(document.getElementById('oapProcSearch')) document.getElementById('oapProcSearch').dispatchEvent(new Event('input'));
+        if(document.getElementById('oapAppSearch')) document.getElementById('oapAppSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'panNewApprovedScreen' || secId === 'panNewUnderProcessScreen'){
+        if(window.panNewRefreshHub) window.panNewRefreshHub();
+        if(document.getElementById('panNewProcSearch')) document.getElementById('panNewProcSearch').dispatchEvent(new Event('input'));
+        if(document.getElementById('panNewAppSearch')) document.getElementById('panNewAppSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'panCorrApprovedScreen' || secId === 'panCorrUnderProcessScreen'){
+        if(window.panCorrRefreshHub) window.panCorrRefreshHub();
+        if(document.getElementById('panCorrProcSearch')) document.getElementById('panCorrProcSearch').dispatchEvent(new Event('input'));
+        if(document.getElementById('panCorrAppSearch')) document.getElementById('panCorrAppSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'revApprovedScreen' || secId === 'revUnderProcessScreen'){
+        if(document.getElementById('revProcSearch')) document.getElementById('revProcSearch').dispatchEvent(new Event('input'));
+        if(document.getElementById('revAppSearch')) document.getElementById('revAppSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'birthApprovedScreen' || secId === 'birthUnderProcessScreen'){
+        if(window.birthRefreshAll) window.birthRefreshAll();
+      } else if(secId === 'lspApprovedScreen' || secId === 'lspUnderProcessScreen'){
+        if(window.lspRefreshHub) window.lspRefreshHub();
+        if(document.getElementById('lspProcSearch')) document.getElementById('lspProcSearch').dispatchEvent(new Event('input'));
+      } else if(secId === 'lmaApprovedScreen' || secId === 'lmaUnderProcessScreen'){
+        if(window.lmaRefreshHub) window.lmaRefreshHub();
+        if(document.getElementById('lmaProcSearch')) document.getElementById('lmaProcSearch').dispatchEvent(new Event('input'));
+      }
+      if(typeof refreshSubmoduleCounts === 'function') refreshSubmoduleCounts();
+    } catch(e){}
+  }
+
+  function extractRowRecordId(menu, secId){
+    // Find any dataset id/bill inside sibling buttons in this Take Action menu
+    var btns = menu.querySelectorAll('button');
+    for(var i = 0; i < btns.length; i++){
+      var ds = btns[i].dataset;
+      if(ds.ebBill) return { kind: 'bill', val: decodeURIComponent(ds.ebBill) };
+      if(ds.wbBill) return { kind: 'bill', val: decodeURIComponent(ds.wbBill) };
+      if(ds.id) return { kind: 'id', val: ds.id };
+      if(ds.rlRenew) return { kind: 'id', val: ds.rlRenew };
+      if(ds.rlEdit) return { kind: 'id', val: ds.rlEdit };
+      if(ds.rlDelete) return { kind: 'id', val: ds.rlDelete };
+      if(ds.lcEdit) return { kind: 'id', val: ds.lcEdit };
+      if(ds.lcDelete) return { kind: 'id', val: ds.lcDelete };
+      if(ds.smasEdit) return { kind: 'id', val: ds.smasEdit };
+      if(ds.smasDel) return { kind: 'id', val: ds.smasDel };
+      if(ds.oapEdit) return { kind: 'id', val: ds.oapEdit };
+      if(ds.oapDel) return { kind: 'id', val: ds.oapDel };
+      if(ds.pannewEdit) return { kind: 'id', val: ds.pannewEdit };
+      if(ds.pannewDel) return { kind: 'id', val: ds.pannewDel };
+      if(ds.pannewRcp) return { kind: 'id', val: ds.pannewRcp };
+      if(ds.pancorrEdit) return { kind: 'id', val: ds.pancorrEdit };
+      if(ds.pancorrDel) return { kind: 'id', val: ds.pancorrDel };
+      if(ds.pancorrRcp) return { kind: 'id', val: ds.pancorrRcp };
+      if(ds.panNewEdit) return { kind: 'id', val: ds.panNewEdit };
+      if(ds.panCorrEdit) return { kind: 'id', val: ds.panCorrEdit };
+      if(ds.lspEdit) return { kind: 'id', val: ds.lspEdit };
+      if(ds.lspDel) return { kind: 'id', val: ds.lspDel };
+      if(ds.lmaEdit) return { kind: 'id', val: ds.lmaEdit };
+      if(ds.lmaDel) return { kind: 'id', val: ds.lmaDel };
+      if(ds.birthReceipt) return { kind: 'id', val: ds.birthReceipt };
+      if(ds.rlReceipt) return { kind: 'id', val: ds.rlReceipt };
+      if(ds.revEdit) return { kind: 'id', val: ds.revEdit };
+      if(ds.revDel) return { kind: 'id', val: ds.revDel };
+      if(ds.birthEdit) return { kind: 'id', val: ds.birthEdit };
+      if(ds.birthDel) return { kind: 'id', val: ds.birthDel };
+      if(ds.rcp) return { kind: 'id', val: ds.rcp };
+      if(ds.del) return { kind: 'id', val: ds.del };
+    }
+    return null;
+  }
+
+  function handleRevert(secId, ref){
+    if(!ref) return;
+    var ok = false, msg = '';
+
+    if(secId === 'paidBillsScreen' && ref.kind === 'bill'){
+      var arr = safeParse('dbms20_electricity_entries');
+      var r = arr.find(function(x){ return x.billNumber === ref.val; });
+      if(r){ r.status = 'Pending'; r.paymentDate = ''; r.paymentId = ''; safeSave('dbms20_electricity_entries', arr); ok = true; msg = '↩ Bill ' + r.billNumber + ' reverted to Pending Bills!'; }
+    } else if(secId === 'waterPaidBillsScreen' && ref.kind === 'bill'){
+      var arr = safeParse('dbms20_water_entries');
+      var r = arr.find(function(x){ return x.billNumber === ref.val; });
+      if(r){ r.status = 'Pending'; r.paymentDate = ''; r.paymentId = ''; safeSave('dbms20_water_entries', arr); ok = true; msg = '↩ Water Bill ' + r.billNumber + ' reverted to Pending Bills!'; }
+    } else if(secId === 'labourApprovedScreen' || secId === 'labourUnderProcessScreen'){
+      var arr = safeParse('dbms20_new_labour_cards');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        var lcChain = ['Not Submitted','at ALC Panel','Pending at LI','Pending at LO','Verified by LI/LO – ALC Pending'];
+        if(r.status === 'Approved'){ r.status = 'Under Process'; r.processOption = 'Verified by LI/LO – ALC Pending'; r.approvalDate = ''; msg = '↩ Reverted to Under Process (Verified by LI/LO – ALC Pending)!'; }
+        else { var prev = getPrevStage(r.processOption || 'Not Submitted', lcChain); r.processOption = prev; msg = '↩ Reverted to stage: ' + prev; }
+        safeSave('dbms20_new_labour_cards', arr); ok = true;
+      }
+    } else if(secId === 'renewalRenewedScreen' || secId === 'renewalUnderProcessScreen'){
+      var arr = safeParse('dbms20_renewal_labour_cards');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        var rlChain = ['Not Submitted','At ALC Panel','Pending at LI','Pending at LO','Verified by LI/LO – ALC Pending','Pay Fee'];
+        if(r.status === 'Renewed'){ r.status = 'Under Process'; r.processOption = 'Pay Fee'; msg = '↩ Reverted to Under Process (Pay Fee)!'; }
+        else { var prev = getPrevStage(r.processOption || 'Not Submitted', rlChain); r.processOption = prev; msg = '↩ Reverted to stage: ' + prev; }
+        safeSave('dbms20_renewal_labour_cards', arr); ok = true;
+      }
+    } else if(secId === 'smasApprovedScreen' || secId === 'smasUnderProcessScreen'){
+      var arr = safeParse('dbms_smas_records_v1');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        var smasChain = ['Not Submitted','Pending at TSWO Field Verification','Pending at DSWO Online Verification','Pending at DDC Portal','Pending at Director SWD Finance','Pending at Pool Director SWD Finance'];
+        if(['Sanctioned','Disbursed Cases','Payment Failed Cases'].indexOf(r.status) >= 0){ r.status = 'Pending at Pool Director SWD Finance'; msg = '↩ Reverted to Pending at Pool Director SWD Finance!'; }
+        else { var prev = getPrevStage(r.status || 'Not Submitted', smasChain); r.status = prev; msg = '↩ Reverted to stage: ' + prev; }
+        safeSave('dbms_smas_records_v1', arr); ok = true;
+      }
+    } else if(secId === 'oapApprovedScreen' || secId === 'oapUnderProcessScreen'){
+      var arr = safeParse('dbms_oap_records_v1');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        var oapChain = ['Not Submitted','Pending at TSWO Verification','Pending at DSWO Verification','Push to Pool DSWO'];
+        if(r.status === 'Sanctioned'){ r.status = 'Push to Pool DSWO'; msg = '↩ Reverted to Push to Pool DSWO!'; }
+        else { var prev = getPrevStage(r.status || 'Not Submitted', oapChain); r.status = prev; msg = '↩ Reverted to stage: ' + prev; }
+        safeSave('dbms_oap_records_v1', arr); ok = true;
+      }
+    } else if(secId === 'panNewApprovedScreen' || secId === 'panNewUnderProcessScreen'){
+      var arr = safeParse('dbms_pan_new_v1');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        r.status = r.status === 'Approved' ? 'Under Process' : 'Not Submitted';
+        safeSave('dbms_pan_new_v1', arr); ok = true; msg = '↩ PAN New reverted to: ' + r.status;
+      }
+    } else if(secId === 'panCorrApprovedScreen' || secId === 'panCorrUnderProcessScreen'){
+      var arr = safeParse('dbms_pan_corr_v1');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        r.status = r.status === 'Approved' ? 'Under Process' : 'Not Submitted';
+        safeSave('dbms_pan_corr_v1', arr); ok = true; msg = '↩ PAN Correction reverted to: ' + r.status;
+      }
+    } else if(secId === 'revApprovedScreen' || secId === 'revUnderProcessScreen'){
+      var revKeys = ['dbms_rev_dom_v1','dbms_rev_unm_v1','dbms_rev_une_v1','dbms_rev_inc_v1','dbms_rev_cat_v1','dbms_rev_char_v1'];
+      var revChain = ['Not Submitted','Pending at Dealing Assistant','Pending at Patwari','Pending at Naib Tehsildar','Pending at Issuing Authority'];
+      for(var k = 0; k < revKeys.length; k++){
+        var arr = safeParse(revKeys[k]);
+        var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+        if(r){
+          if(r.status === 'Approved'){ r.status = 'Pending at Issuing Authority'; msg = '↩ Revenue Cert reverted to Pending at Issuing Authority!'; }
+          else { var prev = getPrevStage(r.status || 'Not Submitted', revChain); r.status = prev; msg = '↩ Revenue Cert reverted to: ' + prev; }
+          safeSave(revKeys[k], arr); ok = true; break;
+        }
+      }
+    } else if(secId === 'birthApprovedScreen' || secId === 'birthUnderProcessScreen'){
+      var arr = safeParse('dbms_birth_records_v1');
+      var r = arr.find(function(x){ return String(x.id) === String(ref.val); });
+      if(r){
+        var bChain = ['Not Submitted','Dealing Assistant','Verifying Operator','Payment Authority & Pay Fee','Issuing Authority'];
+        if(r.status === 'Approved'){ r.status = 'Issuing Authority'; msg = '↩ Birth Cert reverted to Issuing Authority!'; }
+        else { var prev = getPrevStage(r.status || 'Not Submitted', bChain); r.status = prev; msg = '↩ Birth Cert reverted to: ' + prev; }
+        safeSave('dbms_birth_records_v1', arr); ok = true;
+      }
+    } else if(secId === 'lspApprovedScreen' || secId === 'lspUnderProcessScreen'){
+      if(HISTORY_MAP['dbms_lsp_records_v1'] && HISTORY_MAP['dbms_lsp_records_v1'].length){
+        var prevRaw = HISTORY_MAP['dbms_lsp_records_v1'].pop();
+        window.__dbmsReverting = true;
+        try { localStorage.setItem('dbms_lsp_records_v1', prevRaw); } finally { window.__dbmsReverting = false; }
+        ok = true; msg = '↩ Last Scholarship action undone (restored previous state)!';
+      } else {
+        showRevertToast('ℹ️ No recent change in this session to undo for this Scholarship row.');
+        return;
+      }
+    } else if(secId === 'lmaApprovedScreen' || secId === 'lmaUnderProcessScreen'){
+      if(HISTORY_MAP['dbms_lma_records_v1'] && HISTORY_MAP['dbms_lma_records_v1'].length){
+        var prevRaw = HISTORY_MAP['dbms_lma_records_v1'].pop();
+        window.__dbmsReverting = true;
+        try { localStorage.setItem('dbms_lma_records_v1', prevRaw); } finally { window.__dbmsReverting = false; }
+        ok = true; msg = '↩ Last Marriage Assistance action undone (restored previous state)!';
+      } else {
+        showRevertToast('ℹ️ No recent change in this session to undo for this Marriage row.');
+        return;
+      }
+    }
+
+    if(ok){
+      refreshAllForScreen(secId);
+      showRevertToast(msg);
+    } else {
+      showRevertToast('⚠️ Could not revert this record automatically.');
+    }
+  }
+
+  var ELIGIBLE_SCREENS = new Set([
+    'paidBillsScreen', 'waterPaidBillsScreen',
+    'labourApprovedScreen', 'labourUnderProcessScreen',
+    'renewalRenewedScreen', 'renewalUnderProcessScreen',
+    'lspApprovedScreen', 'lspUnderProcessScreen',
+    'lmaApprovedScreen', 'lmaUnderProcessScreen',
+    'smasApprovedScreen', 'smasUnderProcessScreen',
+    'oapApprovedScreen', 'oapUnderProcessScreen',
+    'panNewApprovedScreen', 'panNewUnderProcessScreen',
+    'panCorrApprovedScreen', 'panCorrUnderProcessScreen',
+    'revApprovedScreen', 'revUnderProcessScreen',
+    'birthApprovedScreen', 'birthUnderProcessScreen'
+  ]);
+
+  function injectRevertButtons(){
+    document.querySelectorAll('.ta-menu').forEach(function(menu){
+      if(menu.querySelector('.dbms-revert-action-btn')) return;
+      var sec = menu.closest('main > section');
+      if(!sec || !ELIGIBLE_SCREENS.has(sec.id)) return;
+      var ref = extractRowRecordId(menu, sec.id);
+      if(!ref) return;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mini-action dbms-revert-action-btn';
+      btn.textContent = '↩ Revert Action';
+      btn.style.cssText = 'background:#fef3c7!important;color:#92400e!important;border:1px solid #f59e0b!important;font-weight:800!important';
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(!confirm('Revert this record back to its previous status / stage?')) return;
+        handleRevert(sec.id, ref);
+      });
+      menu.appendChild(btn);
+    });
+  }
+
+  // Run whenever DOM changes (after Take Action wraps rows)
+  var moTimer = null;
+  var mo = new MutationObserver(function(){
+    if(moTimer) return;
+    moTimer = setTimeout(function(){ moTimer = null; injectRevertButtons(); }, 120);
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(injectRevertButtons, 400);
+})();
+</script>
 </body></html>
