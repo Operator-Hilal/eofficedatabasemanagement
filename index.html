@@ -1704,8 +1704,8 @@ html body #chullahMembersModal table td{
    <div class="mod-footer"><span>3 Sub-Modules</span><span>Open Workspace →</span></div>
   </button>
   <button type="button" class="card" data-module="Chullah Registry" id="chullahModule">
-   <div><div class="card-top"><span class="ico" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="mod-pill live">2 Active</span></div><strong>7. Chullah Registry</strong><small>Add New Chullah, Head of Family &amp; Family Member Details, and Registered Chullahs.</small></div>
-   <div class="mod-footer"><span>2 Sub-Modules</span><span>Open Workspace →</span></div>
+   <div><div class="card-top"><span class="ico" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="mod-pill live">2 Active</span></div><strong>7. Chullah Registry</strong><small>Add New Chullah, Pending Chullahs, and Approved Chullahs with Family Card printing.</small></div>
+   <div class="mod-footer"><span>3 Sub-Modules</span><span>Open Workspace →</span></div>
   </button>
  </div>
  <div class="toast" id="moduleToast" role="status"></div>
@@ -4942,12 +4942,16 @@ html body #chullahMembersModal table td{
  <div class="top-back-bar"><button type="button" class="back" id="chHubBackBtn">← Back to Department Modules</button></div>
  <div class="cards">
   <button type="button" class="card" id="chOpenEntryBtn">
-   <div><div class="card-top"><span class="ico">➕</span><span class="mod-pill live">New Entry</span></div><strong>1. Add New Chullah</strong><small>Register Head of Family, Chullah No, Aadhar, Ration Card, Strength (1–20) &amp; Family Members.</small></div>
+   <div><div class="card-top"><span class="ico">➕</span><span class="mod-pill live">New Entry</span></div><strong>1. Add New Chullah</strong><small>Register Head of Family, Chullah No, Gender, Aadhar, Ration Card &amp; Family Members. Auto-routes to Pending Chullahs.</small></div>
    <div class="mod-footer"><span>Entry Form</span><span>Open →</span></div>
   </button>
-  <button type="button" class="card" id="chOpenListBtn">
-   <div><div class="card-top"><span class="ico">🏠</span><span class="mod-pill live" id="chHubCountBadge">0 Records</span></div><strong>2. Registered Chullahs</strong><small>Advanced search, Select All &amp; Delete Selected, Import/Export Excel &amp; PDF, and Family Member details.</small></div>
-   <div class="mod-footer"><span>All Records</span><span>Open →</span></div>
+  <button type="button" class="card" id="chOpenPendingBtn">
+   <div><div class="card-top"><span class="ico">⏳</span><span class="mod-pill live" id="chHubPendingBadge">0 Pending</span></div><strong>2. Pending Chullahs</strong><small>Review newly registered Chullahs, Edit details, Delete, or Approve Chullah to move to Approved.</small></div>
+   <div class="mod-footer"><span>Needs Approval</span><span>Open →</span></div>
+  </button>
+  <button type="button" class="card" id="chOpenApprovedBtn">
+   <div><div class="card-top"><span class="ico">✅</span><span class="mod-pill live" id="chHubApprovedBadge">0 Approved</span></div><strong>3. Approved Chullahs</strong><small>View approved Chullahs, Print official Family Card, Revert Action back to Pending, Edit &amp; Delete.</small></div>
+   <div class="mod-footer"><span>Print Card Ready</span><span>Open →</span></div>
   </button>
  </div>
 </section>
@@ -4959,7 +4963,10 @@ html body #chullahMembersModal table td{
  </div>
  <div class="top-back-bar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
   <button type="button" class="back" id="chEntryBackBtn">← Back to Chullah Registry</button>
-  <button type="button" class="back" id="chEntryViewListBtn" style="background:#0f766e;color:#fff;border:none">📋 View Registered Chullahs →</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button type="button" class="back" id="chEntryViewListBtn" style="background:#d97706;color:#fff;border:none">⏳ View Pending Chullahs →</button>
+   <button type="button" class="back" id="chEntryViewApprovedBtn" style="background:#059669;color:#fff;border:none">✅ View Approved Chullahs →</button>
+  </div>
  </div>
  <form id="chullahEntryForm" class="am-form-card">
   <div class="lsp-adv-bar">
@@ -4999,10 +5006,12 @@ html body #chullahMembersModal table td{
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
      <button type="button" id="chSyncStrengthBtn" style="background:#eff6ff;color:#1d4ed8;border:1.5px solid #93c5fd;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer">⚡ Match Strength Rows</button>
-     <button type="button" id="chAddMemberBtn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer">+ Add Family Member</button>
     </div>
    </div>
    <div id="chMembersContainer"></div>
+   <div style="display:flex;justify-content:flex-end;margin-top:12px">
+    <button type="button" id="chAddMemberBtn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 3px 10px rgba(15,118,110,.25)">+ Add Family Member</button>
+   </div>
   </div>
 
   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px">
@@ -5016,13 +5025,14 @@ html body #chullahMembersModal table td{
 
 <section id="chullahListScreen" class="hidden">
  <div class="welcome">
-  <div><div class="eyebrow">Chullah Registry · Records</div><h2>Registered Chullahs</h2><p>Search, filter, bulk delete selected, import/export Excel &amp; PDF, and inspect Family Members.</p></div>
+  <div><div class="eyebrow" id="chListEyebrow">Chullah Registry · Pending</div><h2 id="chListHeading">Pending Chullahs</h2><p id="chListDesc">Review, edit, delete, or Approve Chullahs to move them to Approved Chullahs.</p></div>
   <div class="user-pill"><strong id="chListCountPill">0 CHULLAHS</strong><small>Registered Database</small></div>
  </div>
  <div class="top-back-bar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
   <button type="button" class="back" id="chListBackBtn">← Back to Chullah Registry</button>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
    <button type="button" class="back" id="chListAddBtn" style="background:#0f766e;color:#fff;border:none">+ Add New Chullah</button>
+   <button type="button" class="back" id="chListSwitchViewBtn" style="background:#059669;color:#fff;border:none">✅ View Approved Chullahs →</button>
    <button type="button" class="back" id="chImportExcelBtn" style="background:#7c3aed;color:#fff;border:none">📥 Import Excel / CSV</button>
    <input type="file" id="chImportFileInput" accept=".xlsx,.xls,.csv" style="display:none">
    <button type="button" class="back" id="chExportExcelBtn" style="background:#059669;color:#fff;border:none">📊 Export Excel (.xlsx)</button>
@@ -8597,9 +8607,13 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
 
   function refreshHub(){
-    const list = loadLsp();
-    const totalStudents = list.reduce((s,r)=>s + (r.students?r.students.length:0), 0);
-    $('lspHubCountPill').textContent = `${list.length} FILES · ${totalStudents} STUDENTS`;
+    const rows = loadRows();
+    const pend = rows.filter(r => r.status !== 'Approved').length;
+    const appr = rows.filter(r => r.status === 'Approved').length;
+    const totPop = rows.reduce((s,r)=>s+1+(Array.isArray(r.members)?r.members.length:0),0);
+    if($id('chHubTotalPill')) $id('chHubTotalPill').textContent = rows.length + ' CHULLAHS · POP: ' + totPop;
+    if($id('chHubPendingBadge')) $id('chHubPendingBadge').textContent = pend + ' Pending';
+    if($id('chHubApprovedBadge')) $id('chHubApprovedBadge').textContent = appr + ' Approved';
   }
 
   function filterRecordRows(records, sessId, payId, fromId, toId, searchId){
@@ -14134,6 +14148,34 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       if(typeof show==='function') show('birthEntryScreen');
     }
     const delBtn = e.target.closest('[data-birth-del]');
+    if(approveBtn){
+      const id = approveBtn.dataset.chApprove;
+      const r = rows.find(x => String(x.id) === String(id));
+      if(r){
+        r.status = 'Approved';
+        r.approvedAt = new Date().toISOString();
+        r.updatedAt = new Date().toISOString();
+        saveRows(rows);
+        refreshHub();
+        renderList();
+      }
+      return;
+    }
+
+    if(revertBtn){
+      const id = revertBtn.dataset.chRevert;
+      if(!confirm('Revert this Chullah back to Pending Chullahs?')) return;
+      const r = rows.find(x => String(x.id) === String(id));
+      if(r){
+        r.status = 'Pending';
+        r.updatedAt = new Date().toISOString();
+        saveRows(rows);
+        refreshHub();
+        renderList();
+      }
+      return;
+    }
+
     if(delBtn){
       if(!confirm('Delete this Birth Certificate record?')) return;
       const arr = load().filter(x=>String(x.id)!==String(delBtn.dataset.birthDel));
@@ -17519,6 +17561,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   const STORE_KEY = 'dbms20_chullah_registry_v1';
   const $id = id => document.getElementById(id);
   let editingId = null;
+  let activeChView = 'Pending';
   const selectedIds = new Set();
 
   function esc(s){
@@ -17526,8 +17569,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
   function inferMemberGender(rel){
     const r = String(rel || '').trim().toLowerCase();
-    if(['spouse','wife','daughter','sister','mother','grandmother','granddaughter','great-granddaughter','daughter-in-law','niece'].includes(r)) return 'Female';
-    if(['son','brother','father','grandfather','grandson','great-grandson','son-in-law','nephew'].includes(r)) return 'Male';
+    if(['wife','daughter','sister','mother','grandmother','granddaughter','great-granddaughter','daughter-in-law','niece'].includes(r)) return 'Female';
+    if(['husband','son','brother','father','grandfather','grandson','great-grandson','son-in-law','nephew'].includes(r)) return 'Male';
     return '';
   }
   function loadRows(){
@@ -17539,11 +17582,19 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
           r.gender = 'Male';
           changed = true;
         }
+        if(r.status !== 'Approved' && r.status !== 'Pending'){
+          r.status = 'Pending';
+          changed = true;
+        }
         if(Array.isArray(r.members)){
           r.members.forEach(m => {
             if(!m.gender || !String(m.gender).trim()){
               const g = inferMemberGender(m.relation);
               if(g){ m.gender = g; changed = true; }
+            }
+            if(String(m.relation || '').trim().toLowerCase() === 'spouse'){
+              if(m.gender === 'Female'){ m.relation = 'Wife'; changed = true; }
+              else if(m.gender === 'Male'){ m.relation = 'Husband'; changed = true; }
             }
           });
         }
@@ -17601,8 +17652,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const data = m || {};
     const div = document.createElement('div');
     div.className = 'ch-member-row';
-    const FEMALE_RELS = ['Spouse','Daughter','Mother','Sister','Grandmother','Granddaughter','Great-Granddaughter','Daughter-in-Law','Niece'];
-    const MALE_RELS = ['Spouse','Son','Father','Brother','Grandfather','Grandson','Great-Grandson','Son-in-Law','Nephew'];
+    const FEMALE_RELS = ['Wife','Daughter','Mother','Sister','Grandmother','Granddaughter','Great-Granddaughter','Daughter-in-Law','Niece'];
+    const MALE_RELS = ['Husband','Son','Father','Brother','Grandfather','Grandson','Great-Grandson','Son-in-Law','Nephew'];
     const buildRelOpts = (g, selectedRel) => {
       const list = g === 'Female' ? FEMALE_RELS : (g === 'Male' ? MALE_RELS : [...new Set([...MALE_RELS, ...FEMALE_RELS])]);
       return '<option value="">Select</option>' + list.map(r => `<option value="${r}" ${selectedRel === r ? 'selected' : ''}>${r}</option>`).join('');
@@ -17677,6 +17728,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const sf = ($id('chStrengthFilter') ? $id('chStrengthFilter').value : '');
     const af = ($id('chAddressFilter') ? $id('chAddressFilter').value : '').trim().toLowerCase();
     return all.filter(r => {
+      const st = r.status === 'Approved' ? 'Approved' : 'Pending';
+      if(st !== activeChView) return false;
       const code = r.chullahNo || r.fileNo || '';
       const str = Number(r.familyStrength || 1);
       if(sf === '1-3' && !(str >= 1 && str <= 3)) return false;
@@ -17702,12 +17755,24 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   function renderList(){
     const all = loadRows();
+    const viewAll = all.filter(r => (r.status === 'Approved' ? 'Approved' : 'Pending') === activeChView);
     const rows = getFilteredRows();
-    $id('chListCountPill').textContent = rows.length + ' CHULLAHS';
-    $id('chListSummary').textContent = `Showing ${rows.length} of ${all.length} registered Chullah(s)`;
-    if($id('chKpiTotal')) $id('chKpiTotal').textContent = String(all.length);
-    if($id('chKpiPopulation')) $id('chKpiPopulation').textContent = String(all.reduce((s, r) => s + 1 + (Array.isArray(r.members) ? r.members.length : 0), 0));
-    if($id('chKpiStrength')) $id('chKpiStrength').textContent = String(all.reduce((s, r) => s + Number(r.familyStrength || 1), 0));
+    const isApp = activeChView === 'Approved';
+    if($id('chListEyebrow')) $id('chListEyebrow').textContent = 'Chullah Registry · ' + activeChView;
+    if($id('chListHeading')) $id('chListHeading').textContent = isApp ? 'Approved Chullahs' : 'Pending Chullahs';
+    if($id('chListSwitchViewBtn')){
+      const sw = $id('chListSwitchViewBtn');
+      sw.textContent = isApp ? '⏳ View Pending Chullahs →' : '✅ View Approved Chullahs →';
+      sw.style.background = isApp ? '#d97706' : '#059669';
+    }
+    if($id('chListDesc')) $id('chListDesc').textContent = isApp
+      ? 'Approved Chullahs ready for official Family Card printing, Revert Action, Edit, or Delete.'
+      : 'Review newly registered Chullahs, Edit details, Delete, or click Approve Chullah to move to Approved.';
+    $id('chListCountPill').textContent = viewAll.length + (isApp ? ' APPROVED' : ' PENDING');
+    $id('chListSummary').textContent = `Showing ${rows.length} of ${viewAll.length} ${activeChView.toLowerCase()} Chullah(s)`;
+    if($id('chKpiTotal')) $id('chKpiTotal').textContent = String(viewAll.length);
+    if($id('chKpiPopulation')) $id('chKpiPopulation').textContent = String(viewAll.reduce((s, r) => s + 1 + (Array.isArray(r.members) ? r.members.length : 0), 0));
+    if($id('chKpiStrength')) $id('chKpiStrength').textContent = String(viewAll.reduce((s, r) => s + Number(r.familyStrength || 1), 0));
 
     const tbody = $id('chListRows');
     if(!rows.length){
@@ -17733,8 +17798,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td style="white-space:nowrap">${esc(r.rationCard || '—')}</td>
         <td style="text-align:center;font-weight:800"><span style="background:#ccfbf1;color:#0f766e;padding:3px 9px;border-radius:12px;border:1px solid #14b8a6">${esc(r.familyStrength || 1)}</span></td>
         <td style="white-space:nowrap"><button type="button" class="mini-action receipt" data-ch-view="${esc(r.id)}">👁️ ${mCount} Member(s)</button></td>
-        <td class="actions"><div class="row-actions">
-          <button type="button" class="mini-action receipt" data-ch-print="${esc(r.id)}">Print Card</button>
+        <td class="actions"><div class="row-actions">${
+          isApp
+            ? `<button type="button" class="mini-action receipt" data-ch-print="${esc(r.id)}">Print Card</button>
+               <button type="button" class="mini-action" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b" data-ch-revert="${esc(r.id)}">↩ Revert Action</button>`
+            : `<button type="button" class="mini-action receipt" style="background:#059669;color:#fff;border:none" data-ch-approve="${esc(r.id)}">✅ Approve Chullah</button>`
+        }
           <button type="button" class="mini-action edit" data-ch-edit="${esc(r.id)}">Edit</button>
           <button type="button" class="mini-action delete" data-ch-del="${esc(r.id)}">Delete</button>
         </div></td>
@@ -17813,6 +17882,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         rationCard: $id('chRationCard').value.trim(),
         familyStrength: Number($id('chFamilyStrength').value || 1),
         members,
+        status: 'Pending',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
@@ -17821,7 +17891,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       refreshHub();
       renderList();
       resetForm();
-      $id('chEntryMsg').textContent = '✓ Saved Chullah Record (' + cn + ') at Top!';
+      $id('chEntryMsg').textContent = '✓ Saved Chullah (' + cn + ') → Sent to Pending Chullahs (Top)!';
       $id('chEntryMsg').style.display = 'block';
     }
   });
@@ -17855,6 +17925,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $id('chListRows').addEventListener('click', e => {
     const viewBtn = e.target.closest('[data-ch-view]');
     const printBtn = e.target.closest('[data-ch-print]');
+    const approveBtn = e.target.closest('[data-ch-approve]');
+    const revertBtn = e.target.closest('[data-ch-revert]');
     const editBtn = e.target.closest('[data-ch-edit]');
     const delBtn = e.target.closest('[data-ch-del]');
     const rows = loadRows();
@@ -17925,10 +17997,10 @@ tbody tr:nth-child(even) td{background:#f0fdfa}
  <div class="body">
   <div class="sec">Head of the Family Details</div>
   <table>
-   <tr><th>Head of Family</th><td><b>${esc(r.hofName)}</b></td><th>Parentage / Spouse</th><td>${esc(r.parentage)}</td></tr>
-   <tr><th>Full Address</th><td>${esc(r.address)}</td><th>DOB / Gender</th><td>${esc(dmy(r.dob))} · ${esc(r.gender||'—')}</td></tr>
-   <tr><th>Aadhar Number</th><td>${esc(r.aadhar)}</td><th>Aadhar Linked Mobile Number</th><td>${esc(r.mobile)}</td></tr>
-   <tr><th>Ration Card No</th><td>${esc(r.rationCard||'—')}</td><th>Registered On</th><td>${esc(dmy((r.createdAt||'').slice(0,10)))}</td></tr>
+   <tr><th>Head of Family</th><td><b>${esc(r.hofName)}</b></td><th>Parentage / Spouse</th><td><b>${esc(r.parentage)}</b></td></tr>
+   <tr><th>Full Address</th><td><b>${esc(r.address)}</b></td><th>DOB / Gender</th><td style="white-space:nowrap"><b>${esc(dmy(r.dob))}&nbsp;&nbsp;/&nbsp;&nbsp;${esc(r.gender||'—')}</b></td></tr>
+   <tr><th>Aadhar Number</th><td><b>${esc(r.aadhar)}</b></td><th>Aadhar Linked Mobile Number</th><td><b>${esc(r.mobile)}</b></td></tr>
+   <tr><th>Ration Card No</th><td><b>${esc(r.rationCard||'—')}</b></td><th>Registered On</th><td><b>${esc(dmy((r.createdAt||'').slice(0,10)))}</b></td></tr>
   </table>
   <div class="sec">Family Member Details (${(r.members||[]).length} Listed)</div>
   <table>
@@ -17990,9 +18062,12 @@ tbody tr:nth-child(even) td{background:#f0fdfa}
   if($id('chullahModule')) $id('chullahModule').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
   $id('chHubBackBtn').addEventListener('click', () => show('dashboard'));
   $id('chOpenEntryBtn').addEventListener('click', () => { resetForm(); show('chullahEntryScreen'); });
-  $id('chOpenListBtn').addEventListener('click', () => { renderList(); show('chullahListScreen'); });
+  if($id('chOpenPendingBtn')) $id('chOpenPendingBtn').addEventListener('click', () => { activeChView = 'Pending'; selectedIds.clear(); renderList(); show('chullahListScreen'); });
+  if($id('chOpenApprovedBtn')) $id('chOpenApprovedBtn').addEventListener('click', () => { activeChView = 'Approved'; selectedIds.clear(); renderList(); show('chullahListScreen'); });
   $id('chEntryBackBtn').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
-  $id('chEntryViewListBtn').addEventListener('click', () => { renderList(); show('chullahListScreen'); });
+  $id('chEntryViewListBtn').addEventListener('click', () => { activeChView = 'Pending'; selectedIds.clear(); renderList(); show('chullahListScreen'); });
+  if($id('chEntryViewApprovedBtn')) $id('chEntryViewApprovedBtn').addEventListener('click', () => { activeChView = 'Approved'; selectedIds.clear(); renderList(); show('chullahListScreen'); });
+  if($id('chListSwitchViewBtn')) $id('chListSwitchViewBtn').addEventListener('click', () => { activeChView = activeChView === 'Approved' ? 'Pending' : 'Approved'; selectedIds.clear(); renderList(); });
   $id('chListBackBtn').addEventListener('click', () => { refreshHub(); show('chullahHubScreen'); });
   $id('chListAddBtn').addEventListener('click', () => { resetForm(); show('chullahEntryScreen'); });
   $id('chSearchInput').addEventListener('input', renderList);
