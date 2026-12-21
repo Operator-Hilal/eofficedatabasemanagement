@@ -7073,8 +7073,10 @@ const DBMS_CLOUD_CONFIG = {
     'dbms_am_monthly_v1',
     'dbms_masjid_accounts_v1',
     'dbms20_chullah_registry_v1',
-    'dbms20_aeps_transactions_v1'
+    'dbms20_aeps_transactions_v1',
+    'dbms_birth_records_v1'
   ];
+  const FULL_MIRROR_KEYS = ['dbms20_new_labour_cards', 'dbms20_renewal_labour_cards'];
 
   async function pullJsonbModules() {
     if (!sb || !currentUser) return;
@@ -7084,14 +7086,40 @@ const DBMS_CLOUD_CONFIG = {
       .eq('user_id', currentUser.id);
     if (error) {
       console.warn('Cloud pull dbms_module_records:', error.message);
+      lastSyncError = 'dbms_module_records: ' + (error.message || JSON.stringify(error));
+      setStatusBadge('⚠️ Sync Error (Tap for info)', '#b91c1c99');
       return;
     }
     suppressSync = true;
-    (data || []).forEach(row => {
-      if (row.module_key && Array.isArray(row.records)) {
+    const rows = data || [];
+    const mirrorMap = {};
+    rows.forEach(row => {
+      if (!row.module_key || !Array.isArray(row.records)) return;
+      if (row.module_key.endsWith('_full') && FULL_MIRROR_KEYS.includes(row.module_key.slice(0, -5))) {
+        mirrorMap[row.module_key.slice(0, -5)] = row.records;
+      } else {
         rawSetItem(row.module_key, JSON.stringify(row.records));
       }
     });
+    // Merge extra fields (fileNo, onlineFeeStatus, totalAmountReceived, totalFeesReceived, totalProfit, showInPaySummary) onto SQL-pulled rows
+    for (const baseKey of Object.keys(mirrorMap)) {
+      try {
+        const sqlRows = JSON.parse(rawGetItem(baseKey) || '[]');
+        const fullRows = mirrorMap[baseKey] || [];
+        const fullById = new Map(fullRows.map(r => [String(r.id), r]));
+        const sqlIds = new Set(sqlRows.map(r => String(r.id)));
+        const merged = sqlRows.map(r => {
+          const extra = fullById.get(String(r.id));
+          return extra ? Object.assign({}, r, extra) : r;
+        });
+        fullRows.forEach(r => {
+          if (!sqlIds.has(String(r.id))) merged.push(r);
+        });
+        rawSetItem(baseKey, JSON.stringify(merged));
+      } catch (e) {
+        console.warn('Mirror merge skipped for', baseKey, e);
+      }
+    }
     suppressSync = false;
   }
 
@@ -7118,10 +7146,8 @@ const DBMS_CLOUD_CONFIG = {
   async function pullAllFromCloud() {
     if (!sb || !currentUser) return;
     setStatusBadge('🔄 Syncing...', '#1d4ed888');
-    await Promise.all([
-      ...Object.keys(SYNC_KEYS).map(pullTable),
-      pullJsonbModules()
-    ]);
+    await Promise.all(Object.keys(SYNC_KEYS).map(pullTable));
+    await pullJsonbModules();
     setStatusBadge('☁️ Cloud Synced', '#15803d88');
     if (typeof refreshElectricityList === 'function') {
       refreshElectricityList('paid');
@@ -7135,7 +7161,14 @@ const DBMS_CLOUD_CONFIG = {
       lcRenderProcess();
       lcRender('Approved');
     }
+    if (typeof window.rlRefreshAll === 'function') window.rlRefreshAll();
+    if (typeof window.renderRlExpired === 'function') window.renderRlExpired();
+    if (typeof window.renderLcPaymentSummary === 'function') window.renderLcPaymentSummary();
+    if (typeof window.birthRefreshAll === 'function') window.birthRefreshAll();
+    if (typeof window.chRefreshAll === 'function') window.chRefreshAll();
+    if (typeof window.aepsRefreshHub === 'function') window.aepsRefreshHub();
     if (typeof window.amRefreshAll === 'function') window.amRefreshAll();
+    if (typeof window.amMwRenderAll === 'function') window.amMwRenderAll();
     if (typeof window.mjRefreshAll === 'function') window.mjRefreshAll();
     if (typeof window.dbmsMergePreloadedLsp === 'function') window.dbmsMergePreloadedLsp(true);
     if (typeof window.lspRefreshHub === 'function') window.lspRefreshHub();
@@ -7149,6 +7182,7 @@ const DBMS_CLOUD_CONFIG = {
     if (typeof window.dbmsMergePreloadedPanCorr === 'function') window.dbmsMergePreloadedPanCorr(true);
     if (typeof window.panCorrRefreshHub === 'function') window.panCorrRefreshHub();
     if (typeof window.dbmsMergePreloadedRev === 'function') window.dbmsMergePreloadedRev(true);
+    if (typeof window.refreshSubmoduleCounts === 'function') window.refreshSubmoduleCounts();
   }
 
   async function pushKeyDiff(storageKey, newJson) {
@@ -7185,8 +7219,12 @@ const DBMS_CLOUD_CONFIG = {
   localStorage.setItem = function(key, val) {
     rawSetItem(key, val);
     if (sb && currentUser && !suppressSync) {
-      if (SYNC_KEYS[key]) pushKeyDiff(key, val);
-      else if (JSONB_MODULE_KEYS.includes(key)) pushJsonbModule(key, val);
+      if (SYNC_KEYS[key]) {
+        pushKeyDiff(key, val);
+        if (FULL_MIRROR_KEYS.includes(key)) pushJsonbModule(key + '_full', val);
+      } else if (JSONB_MODULE_KEYS.includes(key)) {
+        pushJsonbModule(key, val);
+      }
     }
   };
 
@@ -7373,6 +7411,7 @@ const DBMS_CLOUD_CONFIG = {
       const val = rawGetItem(key);
       if (val && val !== '[]') {
         await pushKeyDiff(key, val);
+        if (FULL_MIRROR_KEYS.includes(key)) await pushJsonbModule(key + '_full', val);
       }
     }
     for (const key of JSONB_MODULE_KEYS) {
@@ -7642,7 +7681,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         let count = 0;
         suppressSync = true;
         for (const [k, v] of Object.entries(dataMap)) {
-          if (k.startsWith('dbms') || k.startsWith('am_')) {
+          if (k.startsWith('dbms') || k.startsWith('am_') || k.startsWith('csc_hafrada_')) {
             rawSetItem(k, typeof v === 'string' ? v : JSON.stringify(v));
             count++;
           }
@@ -7650,10 +7689,15 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         suppressSync = false;
         if (sb && currentUser) {
           for (const k of Object.keys(SYNC_KEYS)) {
-            if (rawGetItem(k)) await pushTable(k, rawGetItem(k));
+            const val = rawGetItem(k);
+            if (val && val !== '[]') {
+              await pushKeyDiff(k, val);
+              if (FULL_MIRROR_KEYS.includes(k)) await pushJsonbModule(k + '_full', val);
+            }
           }
           for (const k of JSONB_MODULE_KEYS) {
-            if (rawGetItem(k)) await pushJsonbModule(k, rawGetItem(k));
+            const val = rawGetItem(k);
+            if (val && val !== '[]') await pushJsonbModule(k, val);
           }
         }
         if ($('gdriveBackupMsg')) $('gdriveBackupMsg').textContent = `✓ Restored ${count} modules! Reloading page...`;
@@ -19648,6 +19692,7 @@ document.addEventListener('click', function(e){
     });
     return prefix + String(maxN + 1).padStart(3, '0');
   }
+  window.aepsRefreshHub = refreshAepsHub;
   function refreshAepsHub(){
     const all = loadAeps();
     const pend = all.filter(r => r.cashStatus !== 'Disbursed').length;
