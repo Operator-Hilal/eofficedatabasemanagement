@@ -4324,7 +4324,7 @@ html body main > section#labourPaymentSummaryScreen{
    <button type="button" class="back" id="panNewProcPrint">Export PDF / Print</button>
   </div>
  </div>
- <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewProcTableBody"></tbody></table></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Received From</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewProcTableBody"></tbody></table></div>
  <div class="bottom"><span>Database Management System 2.0 · New PAN Under Process</span></div>
 </section>
 
@@ -4358,7 +4358,7 @@ html body main > section#labourPaymentSummaryScreen{
    <button type="button" class="back" id="panNewAppPrint">Export PDF / Print</button>
   </div>
  </div>
- <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Allotted PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Allotment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewAppTableBody"></tbody></table></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panNewAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Allotted PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Mobile</th><th>Portal &amp; Category</th><th>Received From</th><th>Allotment Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panNewAppTableBody"></tbody></table></div>
  <div class="bottom"><span>Database Management System 2.0 · Approved New PAN Cards</span></div>
 </section>
 
@@ -4468,7 +4468,7 @@ html body main > section#labourPaymentSummaryScreen{
    <button type="button" class="back" id="panCorrProcPrint">Export PDF / Print</button>
   </div>
  </div>
- <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Existing PAN</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrProcTableBody"></tbody></table></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrProcSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>Existing PAN</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Received From</th><th>Sub. / Resub. Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrProcTableBody"></tbody></table></div>
  <div class="bottom"><span>Database Management System 2.0 · PAN Correction Under Process</span></div>
 </section>
 
@@ -4495,7 +4495,7 @@ html body main > section#labourPaymentSummaryScreen{
    <button type="button" class="back" id="panCorrAppPrint">Export PDF / Print</button>
   </div>
  </div>
- <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>PAN Number</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Updated Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrAppTableBody"></tbody></table></div>
+ <div class="table-wrap"><table class="records-table"><thead><tr><th class="sel-col"><input type="checkbox" id="panCorrAppSelectAll" aria-label="Select all"></th><th>File / S.No.</th><th>Year</th><th>Ack. / Coupon No.</th><th>PAN Number</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar Number</th><th>Correction &amp; Category</th><th>Mobile &amp; Portal</th><th>Received From</th><th>Updated Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="panCorrAppTableBody"></tbody></table></div>
  <div class="bottom"><span>Database Management System 2.0 · Approved PAN Corrections</span></div>
 </section>
 
@@ -12162,7 +12162,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       if(from && (!d || d<from)) return false;
       if(to && (!d || d>to)) return false;
       if(q){
-        const hay = `${r.fileNo} ${r.ackNo} ${r.panNo} ${r.name} ${r.father} ${r.mother||''} ${r.aadhaar} ${r.mobile} ${r.portal} ${r.category} ${r.repName||''} ${r.status}`.toLowerCase();
+        const hay = `${r.fileNo} ${r.ackNo} ${r.panNo} ${r.name} ${r.father} ${r.mother||''} ${r.aadhaar} ${r.mobile} ${r.portal} ${r.category} ${r.source||''} ${r.repName||''} ${r.status}`.toLowerCase();
         if(!hay.includes(q)) return false;
       }
       return true;
@@ -12201,7 +12201,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
     const rows = filterRows(all.filter(r=>procStage==='ALL'?r.status!=='Approved':r.status===procStage), 'panNewProcYearFilter', 'panNewProcPortalFilter', 'panNewProcFrom', 'panNewProcTo', 'panNewProcSearch', 'subDate');
     const tb = $('panNewProcTableBody');
-    if(!rows.length){ tb.innerHTML=`<tr><td colspan="14" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panNewProc'); return; }
+    if(!rows.length){ tb.innerHTML=`<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panNewProc'); return; }
     tb.innerHTML = rows.map((r,i)=>{
       let act = '';
       if(r.status==='Not Submitted') act = `<button type="button" class="mini-action receipt" data-pannew-sub="${esc(r.id)}">Submit →</button>`;
@@ -12221,6 +12221,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${esc(r.aadhaar||'—')}</td>
         <td>${esc(r.mobile||'—')}</td>
         <td><span class="am-badge mode">${esc(r.portal)}</span><div style="font-size:11.5px;color:#475569;margin-top:3px">${esc(r.category)}</div>${repInfo}</td>
+        <td><span class="am-badge mode" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe">${esc(r.source||'—')}</span></td>
         <td>${subTxt}</td>
         <td>${badge(r)}</td>
         <td><div class="row-actions">${act}<button type="button" class="mini-action edit" data-pannew-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-pannew-del="${esc(r.id)}">Delete</button></div></td>
@@ -12240,7 +12241,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     const catBase = appCat ? base.filter(r=>r.category===appCat) : base;
     const rows = filterRows(catBase, 'panNewAppYearFilter', 'panNewAppPortalFilter', 'panNewAppFrom', 'panNewAppTo', 'panNewAppSearch', 'appDate');
     const tb = $('panNewAppTableBody');
-    if(!rows.length){ tb.innerHTML='<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--muted)">No Approved / Allotted PAN cards found.</td></tr>'; updateBulk('panNewApp'); return; }
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="16" style="text-align:center;padding:24px;color:var(--muted)">No Approved / Allotted PAN cards found.</td></tr>'; updateBulk('panNewApp'); return; }
     tb.innerHTML = rows.map((r,i)=>{
       const repInfo = (r.category==='Minor-Documents Based' && r.repName) ? `<div style="font-size:11px;color:#9a3412;margin-top:3px">Rep: ${esc(r.repName)}</div>` : '';
       return `<tr>
@@ -12256,6 +12257,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${esc(r.aadhaar||'—')}</td>
         <td>${esc(r.mobile||'—')}</td>
         <td><span class="am-badge mode">${esc(r.portal)}</span><div style="font-size:11.5px;color:#475569;margin-top:3px">${esc(r.category)}</div>${repInfo}</td>
+        <td><span class="am-badge mode" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe">${esc(r.source||'—')}</span></td>
         <td>${esc(r.appDate||'—')}</td>
         <td>${badge(r)}</td>
         <td><div class="row-actions"><button type="button" class="mini-action receipt" data-pannew-rcp="${esc(r.id)}">PAN Receipt</button><button type="button" class="mini-action edit" data-pannew-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-pannew-del="${esc(r.id)}">Delete</button></div></td>
@@ -12269,23 +12271,23 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(window.ExcelJS){
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('New PAN Cards');
       ws.pageSetup = { orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 };
-      ws.mergeCells('A1:N1');
+      ws.mergeCells('A1:O1');
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
       t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
-      const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','PAN No.','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Status']);
+      const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','PAN No.','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Received From','Status']);
       hr.height = 24;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
-      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.panNo||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
-      [7,24,8,18,14,22,20,20,16,16,14,24,24,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.panNo||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category,r.source||'—',r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
+      [7,24,8,18,14,22,20,20,16,16,14,24,24,24,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
       const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=fname; a.click(); return;
     }
     if(window.XLSX){
-      const ws = XLSX.utils.json_to_sheet(rows.map((r,i)=>({'S.No.':i+1,'File No.':r.fileNo,'Year':r.year,'Ack No.':r.ackNo,'PAN No.':r.panNo,'Name':r.name,"Father's Name":r.father,"Mother's Name":r.mother||'','DOB':fmtDob(r.dob),'Mobile':r.mobile,'Portal':r.portal,'Category':r.category,'Status':r.status})));
+      const ws = XLSX.utils.json_to_sheet(rows.map((r,i)=>({'S.No.':i+1,'File No.':r.fileNo,'Year':r.year,'Ack No.':r.ackNo,'PAN No.':r.panNo,'Name':r.name,"Father's Name":r.father,"Mother's Name":r.mother||'','DOB':fmtDob(r.dob),'Mobile':r.mobile,'Portal':r.portal,'Category':r.category,'Received From':r.source||'—','Status':r.status})));
       const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'New PAN'); XLSX.writeFile(wb,fname);
     }
   }
@@ -12293,8 +12295,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   function exportPdf(rows, title){
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
-    const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.panNo||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.mobile||'—')}</td><td>${esc(r.portal)}<br><small>${esc(r.category)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.panNo||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.mobile||'—')}</td><td>${esc(r.portal)}<br><small>${esc(r.category)}</small></td><td>${esc(r.source||'—')}</td><td>${esc(r.status)}</td></tr>`).join('');
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>New PAN Cards - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX NEW PAN CARDS (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Mobile</th><th>Portal &amp; Category</th><th>Received From</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
@@ -12615,7 +12617,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       if(from && (!d || d<from)) return false;
       if(to && (!d || d>to)) return false;
       if(q){
-        const hay = `${r.fileNo} ${r.ackNo} ${r.oldPan} ${r.name} ${r.father} ${r.mother||''} ${r.aadhaar||''} ${r.corrType} ${r.category||''} ${r.mobile} ${r.portal} ${r.status}`.toLowerCase();
+        const hay = `${r.fileNo} ${r.ackNo} ${r.oldPan} ${r.name} ${r.father} ${r.mother||''} ${r.aadhaar||''} ${r.corrType} ${r.category||''} ${r.source||''} ${r.mobile} ${r.portal} ${r.status}`.toLowerCase();
         if(!hay.includes(q)) return false;
       }
       return true;
@@ -12654,7 +12656,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
     const rows = filterRows(all.filter(r=>procStage==='ALL'?r.status!=='Approved':r.status===procStage), 'panCorrProcYearFilter', 'panCorrProcPortalFilter', 'panCorrProcFrom', 'panCorrProcTo', 'panCorrProcSearch', 'subDate');
     const tb = $('panCorrProcTableBody');
-    if(!rows.length){ tb.innerHTML=`<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panCorrProc'); return; }
+    if(!rows.length){ tb.innerHTML=`<tr><td colspan="16" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(procStage)} applications found.</td></tr>`; updateBulk('panCorrProc'); return; }
     tb.innerHTML = rows.map((r,i)=>{
       let act = '';
       if(r.status==='Not Submitted') act = `<button type="button" class="mini-action receipt" data-pancorr-sub="${esc(r.id)}">Submit →</button>`;
@@ -12674,6 +12676,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
         <td>${esc(r.aadhaar||'—')}</td>
         <td><span class="am-badge mode">${esc(r.corrType)}</span><div style="font-size:11.5px;color:#475569;margin-top:3px">${esc(r.category||'—')}</div></td>
         <td>${esc(r.mobile||'—')}<div style="font-size:11.5px;color:#475569">${esc(r.portal)}</div></td>
+        <td><span class="am-badge mode" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe">${esc(r.source||'—')}</span></td>
         <td>${subTxt}</td>
         <td>${badge(r)}</td>
         <td><div class="row-actions">${act}<button type="button" class="mini-action edit" data-pancorr-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-pancorr-del="${esc(r.id)}">Delete</button></div></td>
@@ -12687,7 +12690,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     $('panCorrAppTotalPill').textContent = `${base.length} FILES`;
     const rows = filterRows(base, 'panCorrAppYearFilter', 'panCorrAppPortalFilter', 'panCorrAppFrom', 'panCorrAppTo', 'panCorrAppSearch', 'appDate');
     const tb = $('panCorrAppTableBody');
-    if(!rows.length){ tb.innerHTML='<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--muted)">No Approved / Updated PAN cards found.</td></tr>'; updateBulk('panCorrApp'); return; }
+    if(!rows.length){ tb.innerHTML='<tr><td colspan="16" style="text-align:center;padding:24px;color:var(--muted)">No Approved / Updated PAN cards found.</td></tr>'; updateBulk('panCorrApp'); return; }
     tb.innerHTML = rows.map((r,i)=>`<tr>
       <td class="sel-col"><input type="checkbox" class="panCorrApp-row-cb" value="${esc(r.id)}"></td>
       <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code">${esc(r.fileNo)}</span></div></td>
@@ -12701,6 +12704,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
       <td>${esc(r.aadhaar||'—')}</td>
       <td><span class="am-badge mode">${esc(r.corrType)}</span><div style="font-size:11.5px;color:#475569;margin-top:3px">${esc(r.category||'—')}</div></td>
       <td>${esc(r.mobile||'—')}<div style="font-size:11.5px;color:#475569">${esc(r.portal)}</div></td>
+      <td><span class="am-badge mode" style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe">${esc(r.source||'—')}</span></td>
       <td>${esc(r.appDate||'—')}</td>
       <td>${badge(r)}</td>
       <td><div class="row-actions"><button type="button" class="mini-action receipt" data-pancorr-rcp="${esc(r.id)}">Correction Receipt</button><button type="button" class="mini-action edit" data-pancorr-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-pancorr-del="${esc(r.id)}">Delete</button></div></td>
@@ -12713,23 +12717,23 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     if(window.ExcelJS){
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('PAN Correction');
       ws.pageSetup = { orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 };
-      ws.mergeCells('A1:O1');
+      ws.mergeCells('A1:P1');
       const t = ws.getCell('A1');
       t.value = `CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${title.toUpperCase()})`;
       t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
       t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF064E3B'} };
       t.alignment = { vertical:'middle', horizontal:'center' };
       ws.getRow(1).height = 28;
-      const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','Existing PAN','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Correction Type','Status']);
+      const hr = ws.addRow(['S.No.','File No.','Year','Ack. No.','Existing PAN','Applicant Name',"Father's Name","Mother's Name",'DOB (DD-MM-YYYY)','Aadhar','Mobile','Portal','Category','Correction Type','Received From','Status']);
       hr.height = 24;
       hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF047857'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
-      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.oldPan||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category||'—',r.corrType,r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
-      [7,24,8,18,14,22,20,20,16,16,14,24,22,22,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+      rows.forEach((r,i)=>{ const row=ws.addRow([i+1,r.fileNo,r.year,r.ackNo||'—',r.oldPan||'—',r.name,r.father,r.mother||'—',fmtDob(r.dob),r.aadhaar||'—',r.mobile||'—',r.portal,r.category||'—',r.corrType,r.source||'—',r.status]); row.height=24; row.eachCell(c=>{ c.alignment={vertical:'middle',horizontal:'center',wrapText:true}; c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}}; }); });
+      [7,24,8,18,14,22,20,20,16,16,14,24,22,22,24,22].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
       const buf = await wb.xlsx.writeBuffer();
       const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=fname; a.click(); return;
     }
     if(window.XLSX){
-      const ws = XLSX.utils.json_to_sheet(rows.map((r,i)=>({'S.No.':i+1,'File No.':r.fileNo,'Year':r.year,'Ack No.':r.ackNo,'PAN No.':r.oldPan,'Name':r.name,"Father's Name":r.father,"Mother's Name":r.mother||'','DOB':fmtDob(r.dob),'Aadhar':r.aadhaar||'','Mobile':r.mobile,'Portal':r.portal,'Category':r.category||'','Correction Type':r.corrType,'Status':r.status})));
+      const ws = XLSX.utils.json_to_sheet(rows.map((r,i)=>({'S.No.':i+1,'File No.':r.fileNo,'Year':r.year,'Ack No.':r.ackNo,'PAN No.':r.oldPan,'Name':r.name,"Father's Name":r.father,"Mother's Name":r.mother||'','DOB':fmtDob(r.dob),'Aadhar':r.aadhaar||'','Mobile':r.mobile,'Portal':r.portal,'Category':r.category||'','Correction Type':r.corrType,'Received From':r.source||'—','Status':r.status})));
       const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'PAN Correction'); XLSX.writeFile(wb,fname);
     }
   }
@@ -12737,8 +12741,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   function exportPdf(rows, title){
     if(!rows.length){ alert('No records to export with current filters.'); return; }
     const w = window.open('','_blank'); if(!w) return;
-    const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.oldPan||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.corrType)}</td><td>${esc(r.mobile||'—')}<br><small>${esc(r.portal)}</small></td><td>${esc(r.status)}</td></tr>`).join('');
-    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    const body = rows.map((r,i)=>`<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td>${esc(r.ackNo||'—')}</td><td><code>${esc(r.oldPan||'—')}</code></td><td><b>${esc(r.name)}</b></td><td>${esc(r.father)}</td><td>${esc(r.mother||'—')}</td><td>${esc(fmtDob(r.dob))}</td><td>${esc(r.aadhaar||'—')}</td><td>${esc(r.corrType)}</td><td>${esc(r.mobile||'—')}<br><small>${esc(r.portal)}</small></td><td>${esc(r.source||'—')}</td><td>${esc(r.status)}</td></tr>`).join('');
+    window.dbmsCenterPdfWindow(w,`<!doctype html><html><head><meta charset="UTF-8"><title>PAN Correction - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 5px;vertical-align:middle}th{background:#047857;color:#fff;font-size:9.5px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>CSC HAFRADA · KUPWARA — INCOME TAX PAN CORRECTION (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Ack. No.</th><th>PAN No.</th><th>Applicant Name</th><th>Father's Name</th><th>Mother's Name</th><th>DOB</th><th>Aadhar No.</th><th>Correction Type</th><th>Mobile &amp; Portal</th><th>Received From</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
     
   }
 
