@@ -9031,7 +9031,7 @@ const DBMS_CLOUD_CONFIG = {
     const rows = data || [];
     const mirrorMap = {};
     rows.forEach(row => {
-      if (!row.module_key || !Array.isArray(row.records)) return;
+      if (!row.module_key || !row.records || typeof row.records !== 'object') return;
       if (row.module_key.endsWith('_full') && FULL_MIRROR_KEYS.includes(row.module_key.slice(0, -5))) {
         mirrorMap[row.module_key.slice(0, -5)] = row.records;
       } else {
@@ -9066,7 +9066,7 @@ const DBMS_CLOUD_CONFIG = {
       const { error } = await sb.from('dbms_module_records').upsert({
         user_id: currentUser.id,
         module_key: storageKey,
-        records: Array.isArray(records) ? records : [],
+        records: (records && typeof records === 'object') ? records : [],
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id,module_key' });
       if (error) throw error;
@@ -9119,6 +9119,7 @@ const DBMS_CLOUD_CONFIG = {
     if (typeof window.panCorrRefreshHub === 'function') window.panCorrRefreshHub();
     if (typeof window.dbmsMergePreloadedRev === 'function') window.dbmsMergePreloadedRev(false);
     if (typeof window.revRefreshAll === 'function') window.revRefreshAll();
+    if (typeof window.pmRefreshAll === 'function') window.pmRefreshAll();
     if (typeof window.refreshSubmoduleCounts === 'function') window.refreshSubmoduleCounts();
   }
 
@@ -11885,6 +11886,522 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   window.lspRefreshHub = refreshHub;
 })();
 </script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const LMA_KEY = 'dbms_lma_records_v1';
+  const LMA_SEED = 'dbms_lma_seeded_v1';
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const todayStr = () => new Date().toISOString().slice(0,10);
+
+  function normalizeRec(r){
+    if(Array.isArray(r.members) && r.members.length) return r;
+    return {
+      ...r,
+      appliedFor: r.appliedFor || (r.relation==='Self'||r.relation==='Self (Female Worker)'?'Self':'1 Member'),
+      members: [{
+        name: r.brideName || r.workerName || '',
+        relation: r.relation==='Self (Female Worker)'?'Self':(r.relation||'Daughter'),
+        marriageDate: r.marriageDate || '',
+        status: r.status || 'Not Submitted',
+        subDate: r.subDate || '',
+        approvalDate: r.approvalDate || '',
+        revertReason: r.revertReason || '',
+        rejectReason: r.rejectReason || ''
+      }]
+    };
+  }
+  const loadLma = () => { try{ return JSON.parse(localStorage.getItem(LMA_KEY)||'[]').map(normalizeRec); }catch(e){ return []; } };
+  const saveLma = a => { try{ localStorage.setItem(LMA_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } };
+
+  function nextLmaFileNo(yr){
+    const y = yr || String(new Date().getFullYear());
+    const p = `CSC-HAF-LMA/${y}/`;
+    let m = 0;
+    loadLma().forEach(r=>{
+      const f = String(r.fileNo||'');
+      if(f.startsWith(p)){ const n = parseInt(f.slice(p.length),10)||0; if(n>m) m=n; }
+    });
+    return p + String(m+1).padStart(3,'0');
+  }
+
+  function seedLma(){
+    try{
+      if(localStorage.getItem(LMA_SEED)) return;
+      if(!loadLma().length){
+        const y = String(new Date().getFullYear());
+        saveLma([{
+          id:'lma_seed_1', fileNo:`CSC-HAF-LMA/${y}/001`, year:y,
+          workerName:'Abdul Rashid Lone', parentage:'Gh. Mohd Lone', regNo:'JK011704512',
+          mobile:'9622778899', address:'Hafrada, Kupwara', appliedFor:'1 Member',
+          receivedFrom:'Direct Customer', paymentStatus:'Received', renewalUpto:`${Number(y)+1}-03-31`,
+          members:[{ name:'Shabnam Rashid', relation:'Daughter', marriageDate:`${y}-09-15`, status:'Not Submitted', subDate:'', approvalDate:'', revertReason:'', rejectReason:'' }]
+        }]);
+      }
+      localStorage.setItem(LMA_SEED,'1');
+    }catch(e){}
+  }
+
+  let lmaEditId = null, lmaEditMembers = [], activeStage = 'Not Submitted';
+  let tSubmit = null, tApprove = null, tRevert = null, tReject = null;
+
+  function syncAdv(){
+    $('lmaAdvFileNo').textContent = $('lmaFileNo').value || nextLmaFileNo($('lmaYear').value);
+    $('lmaAdvYear').textContent = $('lmaYear').value || String(new Date().getFullYear());
+    $('lmaAdvApplied').textContent = $('lmaAppliedFor').value || '1 Member';
+    $('lmaAdvStage').textContent = lmaEditId ? 'Preserved on Edit' : 'Auto → Not Submitted';
+  }
+
+  function syncAppliedFor(){
+    const af = $('lmaAppliedFor').value;
+    const isSelf = af === 'Self';
+    const isTwo = af === '2 Members';
+    $('lmaMember2Box').classList.toggle('hidden', !isTwo);
+    $('lmaM2Name').required = isTwo;
+    $('lmaM2MarriageDate').required = isTwo;
+    $('lmaM1Title').textContent = isSelf ? '💍 2. Self Marriage Details' : '💍 2. Member (1) Details';
+    $('lmaM1Badge').textContent = isSelf ? 'Self (Worker)' : 'Member 1';
+    if(isSelf){
+      $('lmaM1Name').value = $('lmaWorkerName').value.trim();
+      $('lmaM1Relation').value = 'Self';
+    }
+    syncAdv();
+  }
+
+  $('lmaAppliedFor').addEventListener('change', syncAppliedFor);
+  $('lmaWorkerName').addEventListener('input', ()=>{
+    if($('lmaAppliedFor').value === 'Self') $('lmaM1Name').value = $('lmaWorkerName').value;
+  });
+
+  function resetForm(){
+    lmaEditId = null; lmaEditMembers = [];
+    $('lmaForm').reset();
+    const y = String(new Date().getFullYear());
+    $('lmaYear').value = y;
+    $('lmaAppliedFor').value = '1 Member';
+    $('lmaFileNo').value = nextLmaFileNo(y);
+    $('lmaOtherCafeWrap').classList.add('hidden');
+    $('lmaOtherCafe').required = false;
+    $('lmaFormHeading').textContent = 'Add New Marriage Assistance Entry';
+    $('lmaFormModePill').textContent = 'NEW ENTRY';
+    $('lmaSubmitBtn').textContent = 'Save Marriage Assistance Entry';
+    $('lmaCancelEdit').classList.add('hidden');
+    syncAppliedFor();
+  }
+
+  $('lmaYear').addEventListener('change', ()=>{ if(!lmaEditId) $('lmaFileNo').value = nextLmaFileNo($('lmaYear').value); syncAdv(); });
+  $('lmaReceivedFrom').addEventListener('change', ()=>{
+    const isOther = $('lmaReceivedFrom').value === 'Other Cyber Cafe';
+    $('lmaOtherCafeWrap').classList.toggle('hidden', !isOther);
+    $('lmaOtherCafe').required = isOther;
+    if(!isOther) $('lmaOtherCafe').value = '';
+  });
+
+  function refreshHub(){
+    const list = loadLma();
+    const memCnt = list.reduce((s,r)=>s+(r.members?r.members.length:1),0);
+    $('lmaHubCountPill').textContent = `${list.length} FILES · ${memCnt} MEMBERS`;
+  }
+  window.lmaRefreshHub = refreshHub;
+
+  function filterRows(base, yrId, payId, fromId, toId, qId, dateField){
+    const yr = $(yrId).value, pay = $(payId).value, from = $(fromId).value, to = $(toId).value, q = ($(qId).value||'').trim().toLowerCase();
+    return base.filter(r=>{
+      if(yr && String(r.year||'') !== yr) return false;
+      if(pay && r.paymentStatus !== pay) return false;
+      const ms = r.members || [];
+      if(from && !ms.some(m=>(m[dateField]||'') >= from)) return false;
+      if(to && !ms.some(m=>(m[dateField]||'') <= to)) return false;
+      if(q){
+        const mTxt = ms.map(m=>`${m.name} ${m.relation} ${m.status}`).join(' ');
+        const hay = `${r.fileNo} ${r.year} ${r.workerName} ${r.parentage} ${r.regNo} ${r.mobile} ${r.appliedFor} ${mTxt}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function stackHtml(ms, fn){
+    return '<div class="lsp-stack">' + (ms||[]).map((m, idx)=>`<div class="lsp-stack-item">${fn(m, idx)}</div>`).join('') + '</div>';
+  }
+
+  function badge(m){
+    const st = m.status || 'Not Submitted';
+    const cls = st==='Approved/Sanctioned'?'approved':(st==='Pending for Approval'?'pending':(st==='Reverted'?'reverted':(st==='Rejected'?'rejected':'not-sub')));
+    let extra = '';
+    if(st==='Reverted' && m.revertReason) extra = `<div class="lsp-reason-note"><strong>Revert Reason:</strong> ${esc(m.revertReason)}</div>`;
+    if(st==='Rejected' && m.rejectReason) extra = `<div class="lsp-reason-note rej"><strong>Reject Reason:</strong> ${esc(m.rejectReason)}</div>`;
+    return `<span class="lsp-stage-pill ${cls}">${esc(st)}</span>${extra}`;
+  }
+
+  function updateBulk(prefix){
+    const boxes = [...document.querySelectorAll(`.${prefix}-row-cb`)];
+    const chk = boxes.filter(b=>b.checked);
+    $(`${prefix}SelectedCount`).textContent = String(chk.length);
+    $(`${prefix}DeleteSelected`).disabled = chk.length === 0;
+    $(`${prefix}SelectAll`).checked = boxes.length > 0 && chk.length === boxes.length;
+  }
+
+  function renderProc(){
+    const all = loadLma();
+    const hasSt = (r, st) => (r.members||[]).some(m=>m.status===st);
+    const map = {
+      'Not Submitted': all.filter(r=>hasSt(r,'Not Submitted')),
+      'Reverted': all.filter(r=>hasSt(r,'Reverted')),
+      'Pending for Approval': all.filter(r=>hasSt(r,'Pending for Approval')),
+      'Rejected': all.filter(r=>hasSt(r,'Rejected'))
+    };
+    $('lmaCountNotSub').textContent = String(map['Not Submitted'].length);
+    $('lmaCountReverted').textContent = String(map['Reverted'].length);
+    $('lmaCountPending').textContent = String(map['Pending for Approval'].length);
+    $('lmaCountRejected').textContent = String(map['Rejected'].length);
+    const procUnique = new Set([...map['Not Submitted'],...map['Reverted'],...map['Pending for Approval'],...map['Rejected']].map(x=>x.id)).size;
+    $('lmaProcessTotalPill').textContent = `${procUnique} FILES`;
+
+    const rows = filterRows(map[activeStage]||[], 'lmaProcYearFilter', 'lmaProcPayFilter', 'lmaProcFrom', 'lmaProcTo', 'lmaProcSearch', 'subDate');
+    const tb = $('lmaProcTableBody');
+    if(!rows.length){
+      tb.innerHTML = `<tr><td colspan="16" style="text-align:center;padding:24px;color:var(--muted)">No ${esc(activeStage)} applications found.</td></tr>`;
+      updateBulk('lmaProc'); return;
+    }
+    tb.innerHTML = rows.map((r,i)=>{
+      const ms = r.members || [];
+      const act = ms.map((m, idx)=>{
+        const lbl = ms.length>1 ? `M${idx+1} ` : '';
+        if(m.status==='Not Submitted') return `<button type="button" class="mini-action receipt" data-lma-sub="${esc(r.id)}:${idx}">${lbl}Submit →</button>`;
+        if(m.status==='Reverted') return `<button type="button" class="mini-action receipt" data-lma-resub="${esc(r.id)}:${idx}">${lbl}Resubmit →</button>`;
+        if(m.status==='Pending for Approval') return `<button type="button" class="mini-action receipt" data-lma-app="${esc(r.id)}:${idx}">${lbl}Approve ✓</button><button type="button" class="mini-action revert" data-lma-rev="${esc(r.id)}:${idx}">${lbl}Revert ↩</button><button type="button" class="mini-action reject" data-lma-rej="${esc(r.id)}:${idx}">${lbl}Reject ✕</button>`;
+        return '';
+      }).join('');
+      return `<tr>
+        <td class="sel-col"><input type="checkbox" class="lmaProc-row-cb" value="${esc(r.id)}"></td>
+        <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo)}</span></div></td>
+        <td><span class="lsp-session-pill">${esc(r.year)}</span></td>
+        <td><strong>${esc(r.workerName)}</strong></td>
+        <td>${esc(r.parentage)}</td>
+        <td><span class="lc-data-code">${esc(r.regNo)}</span></td>
+        <td>${esc(r.mobile)}</td>
+        <td><span class="am-badge mode">${esc(r.appliedFor||'1 Member')}</span></td>
+        <td>${stackHtml(ms,(m,idx)=>`<strong>${ms.length>1?(idx+1)+'. ':''}${esc(m.name)}</strong>`)}</td>
+        <td>${stackHtml(ms,m=>esc(m.relation))}</td>
+        <td>${stackHtml(ms,m=>esc(m.marriageDate||'—'))}</td>
+        <td>${stackHtml(ms,m=>esc(m.subDate||'—'))}</td>
+        <td>${stackHtml(ms,m=>badge(m))}</td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td>${esc(r.renewalUpto||'—')}</td>
+        <td><div class="row-actions">${act}<button type="button" class="mini-action edit" data-lma-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lma-del="${esc(r.id)}">Delete</button></div></td>
+      </tr>`;
+    }).join('');
+    updateBulk('lmaProc');
+  }
+
+  function renderApp(){
+    const base = loadLma().filter(r=>(r.members||[]).some(m=>m.status==='Approved/Sanctioned'));
+    $('lmaAppTotalPill').textContent = `${base.length} FILES`;
+    const rows = filterRows(base, 'lmaAppYearFilter', 'lmaAppPayFilter', 'lmaAppFrom', 'lmaAppTo', 'lmaAppSearch', 'approvalDate');
+    const tb = $('lmaAppTableBody');
+    if(!rows.length){
+      tb.innerHTML = '<tr><td colspan="16" style="text-align:center;padding:24px;color:var(--muted)">No Approved/Sanctioned cases found.</td></tr>';
+      updateBulk('lmaApp'); return;
+    }
+    tb.innerHTML = rows.map((r,i)=>{
+      const ms = r.members || [];
+      return `<tr>
+        <td class="sel-col"><input type="checkbox" class="lmaApp-row-cb" value="${esc(r.id)}"></td>
+        <td><strong>${i+1}</strong><div style="margin-top:4px"><span class="lc-data-code" style="font-size:11px">${esc(r.fileNo)}</span></div></td>
+        <td><span class="lsp-session-pill">${esc(r.year)}</span></td>
+        <td><strong>${esc(r.workerName)}</strong></td>
+        <td>${esc(r.parentage)}</td>
+        <td><span class="lc-data-code">${esc(r.regNo)}</span></td>
+        <td>${esc(r.mobile)}</td>
+        <td><span class="am-badge mode">${esc(r.appliedFor||'1 Member')}</span></td>
+        <td>${stackHtml(ms,(m,idx)=>`<strong>${ms.length>1?(idx+1)+'. ':''}${esc(m.name)}</strong>`)}</td>
+        <td>${stackHtml(ms,m=>esc(m.relation))}</td>
+        <td>${stackHtml(ms,m=>esc(m.marriageDate||'—'))}</td>
+        <td>${stackHtml(ms,m=>esc(m.approvalDate||'—'))}</td>
+        <td>${stackHtml(ms,m=>badge(m))}</td>
+        <td><span class="am-badge mode">${esc(r.paymentStatus)}</span></td>
+        <td>${esc(r.renewalUpto||'—')}</td>
+        <td><div class="row-actions"><button type="button" class="mini-action receipt" data-lma-rcp="${esc(r.id)}">Sanction Receipt</button><button type="button" class="mini-action edit" data-lma-edit="${esc(r.id)}">Edit</button><button type="button" class="mini-action delete" data-lma-del="${esc(r.id)}">Delete</button></div></td>
+      </tr>`;
+    }).join('');
+    updateBulk('lmaApp');
+  }
+
+  async function exportLmaExcel(rows, title, fname){
+    if(!rows.length){ alert('No records to export with current filters.'); return; }
+    if(window.ExcelJS){
+      const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Marriage Assistance');
+      ws.pageSetup = { orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 };
+      ws.mergeCells('A1:N1');
+      const t = ws.getCell('A1');
+      t.value = `Direct Customer · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${title.toUpperCase()})`;
+      t.font = { name:'Calibri', size:14, bold:true, color:{argb:'FFFFFFFF'} };
+      t.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF071B3B'} };
+      t.alignment = { vertical:'middle', horizontal:'center' };
+      ws.getRow(1).height = 28;
+      const hr = ws.addRow(['S.No.','File No.','Year','Worker Name','Parentage','Reg. No.','Mobile','Applied For','Beneficiary(s)','Relation','Marriage Date','Status','Payment','Renewal Upto']);
+      hr.height = 24;
+      hr.eachCell(c=>{ c.font={name:'Calibri',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12447E'}}; c.alignment={vertical:'middle',horizontal:'center'}; });
+      rows.forEach((r,i)=>{
+        const ms = r.members || [];
+        const row = ws.addRow([i+1, r.fileNo, r.year, r.workerName, r.parentage, r.regNo, r.mobile, r.appliedFor||'1 Member', ms.map((m,k)=>`${ms.length>1?(k+1)+'. ':''}${m.name}`).join('\n'), ms.map(m=>m.relation).join('\n'), ms.map(m=>m.marriageDate||'—').join('\n'), ms.map(m=>m.status).join('\n'), r.paymentStatus, r.renewalUpto||'—']);
+        row.height = ms.length>1 ? 38 : 24;
+        row.eachCell(c=>{ c.alignment={vertical:'middle',wrapText:true}; c.border={bottom:{style:'thin',color:{argb:'FFE2E8F0'}}}; });
+      });
+      [7,22,8,20,18,16,13,12,24,13,14,22,12,14].forEach((w,i)=>{ ws.getColumn(i+1).width=w; });
+      const buf = await wb.xlsx.writeBuffer();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      a.download = fname; a.click(); return;
+    }
+    if(window.XLSX){
+      const ws = XLSX.utils.json_to_sheet(rows.map((r,i)=>({'S.No.':i+1,'File No.':r.fileNo,'Year':r.year,'Worker Name':r.workerName,'Parentage':r.parentage,'Reg. No.':r.regNo,'Mobile':r.mobile,'Applied For':r.appliedFor,'Beneficiary(s)':(r.members||[]).map(m=>m.name).join(' | '),'Relation':(r.members||[]).map(m=>m.relation).join(' | '),'Marriage Date':(r.members||[]).map(m=>m.marriageDate).join(' | '),'Status':(r.members||[]).map(m=>m.status).join(' | '),'Payment':r.paymentStatus,'Renewal Upto':r.renewalUpto})));
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Marriage Assistance'); XLSX.writeFile(wb, fname);
+    }
+  }
+
+  function exportLmaPdf(rows, title){
+    if(!rows.length){ alert('No records to export with current filters.'); return; }
+    const w = window.open('','_blank'); if(!w) return;
+    const body = rows.map((r,i)=>{
+      const ms = r.members || [];
+      const st = fn => ms.map((m,k)=>`<div class="st-item">${fn(m,k)}</div>`).join('');
+      return `<tr><td class="tc">${i+1}</td><td><code>${esc(r.fileNo)}</code></td><td class="tc">${esc(r.year)}</td><td><b>${esc(r.workerName)}</b></td><td>${esc(r.parentage)}</td><td>${esc(r.regNo)}</td><td class="tc">${esc(r.mobile)}</td><td class="tc">${esc(r.appliedFor||'1 Member')}</td><td>${st((m,k)=>`<b>${ms.length>1?(k+1)+'. ':''}${esc(m.name)}</b>`)}</td><td>${st(m=>esc(m.relation))}</td><td class="tc">${st(m=>esc(m.marriageDate||'—'))}</td><td>${st(m=>esc(m.status))}</td><td class="tc">${esc(r.paymentStatus)}</td><td class="tc">${esc(r.renewalUpto||'—')}</td></tr>`;
+    }).join('');
+    w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Labour Marriage Assistance - ${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;color:#17243a;margin:0}.hdr{background:#071b3b;color:#fff;padding:14px 18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hdr h1{margin:0;font-size:15px}.hdr p{margin:3px 0 0;font-size:10.5px;color:#cbd5e1}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 6px;vertical-align:middle}th{background:#12447e;color:#fff;font-size:10px;text-transform:uppercase}.tc{text-align:center}code{background:#eef4fc;padding:2px 4px;border-radius:4px;color:#12447e;font-weight:700}.st-item+.st-item{border-top:1.5px dashed #94a3b8;margin-top:8px;padding-top:8px}tbody tr:nth-child(even){background:#f8fafd}</style></head><body><div class="hdr"><div><h1>Direct Customer · KUPWARA — LABOUR MARRIAGE ASSISTANCE (${esc(title.toUpperCase())})</h1><p>Total Files: ${rows.length}</p></div><div><b>${new Date().toLocaleDateString('en-GB')}</b></div></div><table><thead><tr><th>S.No.</th><th>File No.</th><th>Year</th><th>Worker Name</th><th>Parentage</th><th>Reg. No.</th><th>Mobile</th><th>Applied For</th><th>Beneficiary(s)</th><th>Relation</th><th>Marriage Date</th><th>Status</th><th>Payment</th><th>Renewal Upto</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+    w.document.close();
+  }
+
+  $('lmaForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const list = loadLma();
+    const af = $('lmaAppliedFor').value;
+    const isSelf = af === 'Self';
+    const isTwo = af === '2 Members';
+    const mkMem = (idx, name, rel, mDate) => {
+      const prev = (lmaEditMembers && lmaEditMembers[idx]) || {};
+      return {
+        name: name.trim(),
+        relation: rel,
+        marriageDate: mDate,
+        status: lmaEditId ? (prev.status || 'Not Submitted') : 'Not Submitted',
+        subDate: lmaEditId ? (prev.subDate || '') : '',
+        approvalDate: lmaEditId ? (prev.approvalDate || '') : '',
+        revertReason: lmaEditId ? (prev.revertReason || '') : '',
+        rejectReason: lmaEditId ? (prev.rejectReason || '') : ''
+      };
+    };
+    const members = [mkMem(0, isSelf ? $('lmaWorkerName').value : $('lmaM1Name').value, isSelf ? 'Self' : $('lmaM1Relation').value, $('lmaM1MarriageDate').value)];
+    if(isTwo) members.push(mkMem(1, $('lmaM2Name').value, $('lmaM2Relation').value, $('lmaM2MarriageDate').value));
+
+    const rec = {
+      id: lmaEditId || ('lma_'+Date.now()),
+      fileNo: $('lmaFileNo').value.trim() || nextLmaFileNo($('lmaYear').value),
+      year: $('lmaYear').value,
+      workerName: $('lmaWorkerName').value.trim(),
+      parentage: $('lmaParentage').value.trim(),
+      regNo: 'JK01170' + $('lmaRegNo').value.trim(),
+      mobile: $('lmaMobile').value.trim(),
+      address: $('lmaAddress').value.trim(),
+      appliedFor: af,
+      receivedFrom: $('lmaReceivedFrom').value==='Other Cyber Cafe' ? 'Other Cyber Cafe - '+$('lmaOtherCafe').value.trim() : $('lmaReceivedFrom').value,
+      paymentStatus: $('lmaPaymentStatus').value,
+      renewalUpto: $('lmaRenewalUpto').value,
+      members
+    };
+    if(lmaEditId){
+      const idx = list.findIndex(x=>x.id===lmaEditId);
+      if(idx>=0) list[idx]=rec;
+    } else list.push(rec);
+    saveLma(list);
+    resetForm();
+    $('lmaFormMsg').textContent = 'Marriage Assistance entry saved (' + rec.fileNo + ').';
+    $('lmaFormMsg').style.display = 'block';
+    setTimeout(()=>{ $('lmaFormMsg').style.display='none'; }, 3500);
+    refreshHub();
+  });
+
+  function openEdit(id){
+    const r = loadLma().find(x=>x.id===id); if(!r) return;
+    lmaEditId = r.id;
+    lmaEditMembers = r.members || [];
+    $('lmaFileNo').value = r.fileNo;
+    $('lmaYear').value = r.year || String(new Date().getFullYear());
+    $('lmaWorkerName').value = r.workerName||'';
+    $('lmaParentage').value = r.parentage||'';
+    $('lmaRegNo').value = String(r.regNo||'').replace(/^JK01170/i,'');
+    $('lmaMobile').value = r.mobile||'';
+    $('lmaAddress').value = r.address||'';
+    $('lmaAppliedFor').value = r.appliedFor || (lmaEditMembers.length===2?'2 Members':'1 Member');
+    syncAppliedFor();
+    const m1 = lmaEditMembers[0] || {};
+    $('lmaM1Name').value = m1.name || '';
+    $('lmaM1Relation').value = ['Son','Daughter','Brother','Sister','Self'].includes(m1.relation) ? m1.relation : 'Daughter';
+    $('lmaM1MarriageDate').value = m1.marriageDate || '';
+    const m2 = lmaEditMembers[1] || {};
+    $('lmaM2Name').value = m2.name || '';
+    $('lmaM2Relation').value = ['Son','Daughter','Brother','Sister','Self'].includes(m2.relation) ? m2.relation : 'Daughter';
+    $('lmaM2MarriageDate').value = m2.marriageDate || '';
+    const rf = String(r.receivedFrom||'');
+    if(rf.startsWith('Other Cyber Cafe - ')){
+      $('lmaReceivedFrom').value='Other Cyber Cafe'; $('lmaOtherCafeWrap').classList.remove('hidden'); $('lmaOtherCafe').value=rf.slice(19);
+    } else {
+      $('lmaReceivedFrom').value=rf; $('lmaOtherCafeWrap').classList.add('hidden');
+    }
+    $('lmaPaymentStatus').value = r.paymentStatus||'Received';
+    $('lmaRenewalUpto').value = r.renewalUpto||'';
+    $('lmaFormHeading').textContent = 'Edit Marriage Assistance Entry';
+    $('lmaFormModePill').textContent = 'EDIT MODE';
+    $('lmaSubmitBtn').textContent = 'Update Marriage Assistance Entry';
+    $('lmaCancelEdit').classList.remove('hidden');
+    syncAdv();
+    show('lmaEntryScreen');
+  }
+
+  function handleTbl(e){
+    const sub = e.target.closest('[data-lma-sub]');
+    const resub = e.target.closest('[data-lma-resub]');
+    const app = e.target.closest('[data-lma-app]');
+    const rev = e.target.closest('[data-lma-rev]');
+    const rej = e.target.closest('[data-lma-rej]');
+    const rcp = e.target.closest('[data-lma-rcp]');
+    const ed = e.target.closest('[data-lma-edit]');
+    const del = e.target.closest('[data-lma-del]');
+    const list = loadLma();
+    if(sub){
+      const [id, mIdx] = sub.dataset.lmaSub.split(':');
+      const r = list.find(x=>x.id===id); const m = r && r.members && r.members[Number(mIdx)]; if(!m) return;
+      const pUrl = 'https://portal.jkbocw.gov.in/LoginGuest.aspx';
+      window.open(pUrl, '_blank', 'noopener');
+      tSubmit = { id, mIdx: Number(mIdx) };
+      $('lmaSubmitMeta').innerHTML = `<strong>${esc(r.fileNo)}</strong> · ${esc(r.workerName)} · Beneficiary: <strong>${esc(m.name)}</strong><div style="margin-top:6px"><a href="${pUrl}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;
+      $('lmaModalSubDate').value = m.subDate || todayStr();
+      $('lmaSubmitModal').classList.remove('hidden');
+    } else if(resub){
+      const [id, mIdx] = resub.dataset.lmaResub.split(':');
+      const r = list.find(x=>x.id===id); const m = r && r.members && r.members[Number(mIdx)]; if(!m) return;
+      const pUrl = 'https://portal.jkbocw.gov.in/LoginGuest.aspx';
+      window.open(pUrl, '_blank', 'noopener');
+      tSubmit = { id, mIdx: Number(mIdx) };
+      $('lmaSubmitMeta').innerHTML = `<strong>${esc(r.fileNo)}</strong> · ${esc(r.workerName)} · Beneficiary: <strong>${esc(m.name)}</strong><div style="margin-top:6px"><a href="${pUrl}" target="_blank" rel="noopener" style="color:#12447e;font-weight:700">Open JKBOCW Portal ↗</a></div>`;
+      $('lmaModalSubDate').value = m.subDate || todayStr();
+      $('lmaSubmitModal').classList.remove('hidden');
+    } else if(app){
+      const [id, mIdx] = app.dataset.lmaApp.split(':');
+      const r = list.find(x=>x.id===id); const m = r && r.members && r.members[Number(mIdx)]; if(!m) return;
+      tApprove = { id, mIdx: Number(mIdx) };
+      $('lmaApproveMeta').innerHTML = `<strong>${esc(r.fileNo)}</strong> · ${esc(r.workerName)} · Beneficiary: <strong>${esc(m.name)}</strong>`;
+      $('lmaModalAppDate').value = m.approvalDate || todayStr();
+      $('lmaApproveModal').classList.remove('hidden');
+    } else if(rev){
+      const [id, mIdx] = rev.dataset.lmaRev.split(':');
+      const r = list.find(x=>x.id===id); const m = r && r.members && r.members[Number(mIdx)]; if(!m) return;
+      tRevert = { id, mIdx: Number(mIdx) };
+      $('lmaRevertMeta').innerHTML = `<strong>${esc(r.fileNo)}</strong> · ${esc(r.workerName)} · ${esc(m.name)}`;
+      $('lmaRevertReason').value = m.revertReason || '';
+      $('lmaRevertModal').classList.remove('hidden');
+    } else if(rej){
+      const [id, mIdx] = rej.dataset.lmaRej.split(':');
+      const r = list.find(x=>x.id===id); const m = r && r.members && r.members[Number(mIdx)]; if(!m) return;
+      tReject = { id, mIdx: Number(mIdx) };
+      $('lmaRejectMeta').innerHTML = `<strong>${esc(r.fileNo)}</strong> · ${esc(r.workerName)} · ${esc(m.name)}`;
+      $('lmaRejectReason').value = m.rejectReason || '';
+      $('lmaRejectModal').classList.remove('hidden');
+    } else if(rcp){
+      const r = list.find(x=>x.id===rcp.dataset.lmaRcp); if(!r) return;
+      const w = window.open('','_blank'); if(!w) return;
+      const memRows = (r.members||[]).map((m,k)=>`<tr><td>Beneficiary ${r.members.length>1?(k+1):''}</td><td><b>${esc(m.name)}</b> (${esc(m.relation)}) · Marriage Date: ${esc(m.marriageDate||'—')} · Approved: <b>${esc(m.approvalDate||'—')}</b></td></tr>`).join('');
+      w.document.write(`<!doctype html><html><head><meta charset="UTF-8"><title>Marriage Assistance Receipt - ${esc(r.fileNo)}</title><style>body{font-family:'Segoe UI',Arial,sans-serif;background:#eef3f9;padding:24px;color:#17243a}.rcp{max-width:680px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #cbd5e1;box-shadow:0 14px 36px #071b3b1f}.top{background:linear-gradient(110deg,#071b3b,#12447e);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:19px}.top p{margin:4px 0 0;font-size:11px;color:#cbd5e1}.tag{background:#e9c879;color:#071b3b;padding:6px 12px;border-radius:20px;font-weight:800;font-size:11px}.body{padding:24px 26px}table{width:100%;border-collapse:collapse;font-size:13.5px}td{padding:9px 8px;border-bottom:1px solid #edf2f8}td:first-child{color:#64748b;font-weight:700;width:36%}.sign{display:flex;justify-content:space-between;margin-top:26px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:11px;color:#475569}@media print{body{background:#fff;padding:0}.rcp{box-shadow:none}}</style></head><body><div class="rcp"><div class="top"><div><h1>Direct Customer · KUPWARA</h1><p>LABOUR MARRIAGE ASSISTANCE SCHEME · SANCTION RECEIPT</p></div><div class="tag">SANCTIONED</div></div><div class="body"><table><tr><td>File Number</td><td><b>${esc(r.fileNo)}</b></td></tr><tr><td>Worker Name</td><td><b>${esc(r.workerName)}</b></td></tr><tr><td>Parentage / Spouse</td><td>${esc(r.parentage)}</td></tr><tr><td>Registration Number</td><td><b>${esc(r.regNo)}</b></td></tr><tr><td>Mobile Number</td><td>${esc(r.mobile)}</td></tr><tr><td>Address</td><td>${esc(r.address)}</td></tr><tr><td>Applied For</td><td><b>${esc(r.appliedFor||'1 Member')}</b></td></tr>${memRows}<tr><td>Payment Status</td><td>${esc(r.paymentStatus)}</td></tr><tr><td>Renewal Upto</td><td>${esc(r.renewalUpto||'—')}</td></tr></table><div class="sign"><div><b>Verified By:</b><br>Operator Hilal (Data Manager)</div><div style="text-align:right"><b>Authorized Seal &amp; Signature</b><br>CSC Village Level Entrepreneur</div></div></div></div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);
+      w.document.close();
+    } else if(ed){ openEdit(ed.dataset.lmaEdit); }
+    else if(del){
+      const id = del.dataset.lmaDel;
+      const doDel = ()=>{ saveLma(loadLma().filter(x=>x.id!==id)); renderProc(); renderApp(); refreshHub(); };
+      if(window.amAskConfirm) window.amAskConfirm('Delete Marriage Assistance Entry','Are you sure you want to delete this entry?','Delete',doDel);
+      else doDel();
+    }
+  }
+
+  $('lmaProcTableBody').addEventListener('click', handleTbl);
+  $('lmaAppTableBody').addEventListener('click', handleTbl);
+
+  $('lmaSubmitCancel').addEventListener('click', ()=>{ $('lmaSubmitModal').classList.add('hidden'); tSubmit=null; });
+  $('lmaSubmitModalForm').addEventListener('submit', e=>{
+    e.preventDefault(); if(!tSubmit) return;
+    const list = loadLma(), r = list.find(x=>x.id===tSubmit.id), m = r && r.members && r.members[tSubmit.mIdx];
+    if(m){ m.subDate = $('lmaModalSubDate').value||todayStr(); m.status='Pending for Approval'; saveLma(list); renderProc(); renderApp(); refreshHub(); }
+    $('lmaSubmitModal').classList.add('hidden'); tSubmit=null;
+  });
+
+  $('lmaApproveCancel').addEventListener('click', ()=>{ $('lmaApproveModal').classList.add('hidden'); tApprove=null; });
+  $('lmaApproveModalForm').addEventListener('submit', e=>{
+    e.preventDefault(); if(!tApprove) return;
+    const list = loadLma(), r = list.find(x=>x.id===tApprove.id), m = r && r.members && r.members[tApprove.mIdx];
+    if(m){ m.approvalDate = $('lmaModalAppDate').value||todayStr(); m.status='Approved/Sanctioned'; saveLma(list); renderProc(); renderApp(); refreshHub(); }
+    $('lmaApproveModal').classList.add('hidden'); tApprove=null;
+  });
+
+  $('lmaRevertCancel').addEventListener('click', ()=>{ $('lmaRevertModal').classList.add('hidden'); tRevert=null; });
+  $('lmaRevertModalForm').addEventListener('submit', e=>{
+    e.preventDefault(); if(!tRevert) return;
+    const list = loadLma(), r = list.find(x=>x.id===tRevert.id), m = r && r.members && r.members[tRevert.mIdx];
+    if(m){ m.revertReason = $('lmaRevertReason').value.trim(); m.status='Reverted'; saveLma(list); renderProc(); renderApp(); refreshHub(); }
+    $('lmaRevertModal').classList.add('hidden'); tRevert=null;
+  });
+
+  $('lmaRejectCancel').addEventListener('click', ()=>{ $('lmaRejectModal').classList.add('hidden'); tReject=null; });
+  $('lmaRejectModalForm').addEventListener('submit', e=>{
+    e.preventDefault(); if(!tReject) return;
+    const list = loadLma(), r = list.find(x=>x.id===tReject.id), m = r && r.members && r.members[tReject.mIdx];
+    if(m){ m.rejectReason = $('lmaRejectReason').value.trim(); m.status='Rejected'; saveLma(list); renderProc(); renderApp(); refreshHub(); }
+    $('lmaRejectModal').classList.add('hidden'); tReject=null;
+  });
+
+  document.querySelectorAll('[data-lma-stage]').forEach(b=>b.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-lma-stage]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); activeStage = b.dataset.lmaStage; renderProc();
+  }));
+
+  function wireBulk(prefix, bodyId){
+    $(`${prefix}SelectAll`).addEventListener('change', e=>{ document.querySelectorAll(`.${prefix}-row-cb`).forEach(c=>{c.checked=e.target.checked}); updateBulk(prefix); });
+    $(`${prefix}SelectAllBtn`).addEventListener('click', ()=>{ const bs=[...document.querySelectorAll(`.${prefix}-row-cb`)]; const all=bs.length>0&&bs.every(b=>b.checked); bs.forEach(b=>{b.checked=!all}); updateBulk(prefix); });
+    $(bodyId).addEventListener('change', e=>{ if(e.target.classList.contains(`${prefix}-row-cb`)) updateBulk(prefix); });
+    $(`${prefix}DeleteSelected`).addEventListener('click', ()=>{
+      const ids = new Set([...document.querySelectorAll(`.${prefix}-row-cb:checked`)].map(c=>c.value));
+      if(!ids.size) return;
+      const doDel = ()=>{ saveLma(loadLma().filter(x=>!ids.has(x.id))); renderProc(); renderApp(); refreshHub(); };
+      if(window.amAskConfirm) window.amAskConfirm(`Delete ${ids.size} Files`, `Delete ${ids.size} selected marriage assistance files?`, 'Delete', doDel);
+      else doDel();
+    });
+  }
+  wireBulk('lmaProc','lmaProcTableBody');
+  wireBulk('lmaApp','lmaAppTableBody');
+
+  ['lmaProcYearFilter','lmaProcPayFilter','lmaProcFrom','lmaProcTo','lmaProcSearch'].forEach(id=>$(id).addEventListener('input',renderProc));
+  $('lmaProcReset').addEventListener('click', ()=>{ ['lmaProcYearFilter','lmaProcPayFilter','lmaProcFrom','lmaProcTo','lmaProcSearch'].forEach(id=>$(id).value=''); renderProc(); });
+  $('lmaProcExcel').addEventListener('click', ()=>exportLmaExcel(filterRows(loadLma().filter(r=>(r.members||[]).some(m=>m.status===activeStage)),'lmaProcYearFilter','lmaProcPayFilter','lmaProcFrom','lmaProcTo','lmaProcSearch','subDate'), activeStage, 'Labour_Marriage_Assistance_'+activeStage.replace(/[^a-z0-9]/gi,'_')+'.xlsx'));
+  $('lmaProcPrint').addEventListener('click', ()=>exportLmaPdf(filterRows(loadLma().filter(r=>(r.members||[]).some(m=>m.status===activeStage)),'lmaProcYearFilter','lmaProcPayFilter','lmaProcFrom','lmaProcTo','lmaProcSearch','subDate'), activeStage));
+
+  ['lmaAppYearFilter','lmaAppPayFilter','lmaAppFrom','lmaAppTo','lmaAppSearch'].forEach(id=>$(id).addEventListener('input',renderApp));
+  $('lmaAppReset').addEventListener('click', ()=>{ ['lmaAppYearFilter','lmaAppPayFilter','lmaAppFrom','lmaAppTo','lmaAppSearch'].forEach(id=>$(id).value=''); renderApp(); });
+  $('lmaAppExcel').addEventListener('click', ()=>exportLmaExcel(filterRows(loadLma().filter(r=>(r.members||[]).some(m=>m.status==='Approved/Sanctioned')),'lmaAppYearFilter','lmaAppPayFilter','lmaAppFrom','lmaAppTo','lmaAppSearch','approvalDate'), 'Approved/Sanctioned', 'Labour_Marriage_Assistance_Approved.xlsx'));
+  $('lmaAppPrint').addEventListener('click', ()=>exportLmaPdf(filterRows(loadLma().filter(r=>(r.members||[]).some(m=>m.status==='Approved/Sanctioned')),'lmaAppYearFilter','lmaAppPayFilter','lmaAppFrom','lmaAppTo','lmaAppSearch','approvalDate'), 'Approved/Sanctioned'));
+
+  $('lmaCancelEdit').addEventListener('click', resetForm);
+  $('lmaOpenAdd').addEventListener('click', ()=>{ resetForm(); show('lmaEntryScreen'); });
+  $('lmaOpenProcess').addEventListener('click', ()=>{ renderProc(); show('lmaUnderProcessScreen'); });
+  $('lmaOpenApproved').addEventListener('click', ()=>{ renderApp(); show('lmaApprovedScreen'); });
+  $('lmaBackDepartment').addEventListener('click', ()=>show('labourScreen'));
+  $('lmaBackFromEntry').addEventListener('click', ()=>{ refreshHub(); show('labourMarriageScreen'); });
+  $('lmaBackFromProcess').addEventListener('click', ()=>{ refreshHub(); show('labourMarriageScreen'); });
+  $('lmaBackFromApproved').addEventListener('click', ()=>{ refreshHub(); show('labourMarriageScreen'); });
+
+  seedLma();
+  refreshHub();
+})();
+</script>
+
 
 <script>
 (function(){
@@ -25146,6 +25663,7 @@ document.addEventListener('click', function(e){
   ensureLspFileNos();
   window.addEventListener('resize', ()=>document.querySelectorAll('.pm-ta-menu.open').forEach(m=>m.classList.remove('open')));
   showHub();
+  window.pmRefreshAll = function(){ try{ ensureNlcFileNos(); ensureRlcFileNos(); ensureLspFileNos(); updateHubBadges(); if(typeof renderTable==='function') renderTable(); if(activeSubView==='entry' && typeof initInlineEntryForm==='function') initInlineEntryForm(); }catch(_){} };
 })();
 </script>
 
@@ -25718,4 +26236,6 @@ window.dbmsNormalizeDirectCustomer();
   });
 })();
 </script>
+
+
 </body></html>
