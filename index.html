@@ -937,7 +937,7 @@ body.data-fullscreen #lspReceiptsScreen .lsr-main {
 main:has(> #amDashboard:not(.hidden)){max-width:100%!important;width:100%!important;margin:10px 0!important;padding:0 16px!important}
 #amDashboard{width:100%;max-width:100%;margin:0;padding:8px 4px 50px;box-sizing:border-box}
 #amDashboard .mj-card,#amDashboard .mj-month-bar,#amDashboard .mj-table-wrap{background:#ffffff!important;opacity:1!important;min-width:0;box-sizing:border-box}
-#amDashboard .mj-ie-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#amDashboard .mj-ie-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px} #amDashboard .mj-ie-grid.mj-ie-divided{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);gap:16px;align-items:stretch} #amDashboard .mj-ie-grid.mj-ie-divided > div{min-width:0} #amDashboard .mj-ie-divider{width:2px;min-width:2px;background:linear-gradient(180deg,#dc2626 0%,#64748b 50%,#16a34a 100%);border-radius:999px;align-self:stretch;opacity:0.9} @media(max-width:1100px){#amDashboard .mj-ie-grid.mj-ie-divided{grid-template-columns:minmax(0,1fr);gap:14px} #amDashboard .mj-ie-divider{width:100%;height:2px;min-width:0;background:linear-gradient(90deg,#dc2626 0%,#64748b 50%,#16a34a 100%)}}
 #amDashboard .mj-ie-grid > div{min-width:0}
 #amDashboard .mj-bottom-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #amDashboard .mj-bottom-grid > div{min-width:0}
@@ -4159,7 +4159,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
  <div class="am-mw-banner">
   <div>
    <h1>CSC HAFRADA — ACCOUNTS MANAGEMENT (MONTH-WISE)</h1>
-   <p>Signed in as <strong id="amWelcomeName">DM_DBMS_KUP</strong> (<span id="amWelcomeRole">Data Manager</span><span id="amRoleLabel" class="hidden"></span><span id="amSessionTypeLabel" class="hidden"></span>) · Monthly Income, Expenditure, Cashbook, Liabilities, Dues &amp; Balances</p>
+   <p>Signed in as <strong id="amWelcomeName">DM_DBMS_KUP</strong> (<span id="amWelcomeRole">Data Manager</span><span id="amRoleLabel" class="hidden"></span><span id="amSessionTypeLabel" class="hidden"></span>) · Monthly Income, Expenditure, Liabilities, Dues &amp; Balances</p>
   </div>
   <div style="text-align:right">
    <div style="font-size:11px;color:#a7f3d0;text-transform:uppercase;font-weight:700">Active Month</div>
@@ -4177,7 +4177,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
     <button type="button" class="mj-btn mj-btn-sm" id="amMwNextMonthBtn">Next ▶</button>
    </div>
    <div class="mj-month-right">
-    <button type="button" class="mj-btn mj-btn-gold" id="amMwCarryBalBtn">↻ Carry Forward Opening Balance</button>
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:12px;font-weight:800">🔒 Opening Balance: Auto from Prev Closing</span>
    </div>
   </div>
   <div class="mj-pills" id="amMwSavedMonthPills"></div>
@@ -4192,9 +4192,9 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
     <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwIEExportPdfBtn">📄 Export PDF (With Balances)</button>
    </div>
   </div>
-  <div class="mj-ie-grid">
+  <div class="mj-ie-grid mj-ie-divided">
    <!-- EXPENDITURE -->
-   <div>
+   <div style="background:#fff;border:1px solid #fecaca;border-top:4px solid #dc2626;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(153,27,27,.06)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
      <h3 style="margin:0;color:#991b1b;font-size:14px">EXPENDITURE ACCOUNT</h3>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -4204,7 +4204,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
       <input type="file" id="amMwExpImportFile" accept=".xlsx,.xls,.csv" hidden>
      </div>
     </div>
-    <form id="amMwExpForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <form id="amMwExpForm" class="mj-form-grid">
      <input type="hidden" id="amMwExpEditId">
      <div class="mj-field"><label>Date</label><input type="date" id="amMwExpDate" required></div>
      <div class="mj-field"><label>Category</label><select id="amMwExpCat"></select></div>
@@ -4226,8 +4226,10 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
     </div>
    </div>
 
+   <div class="mj-ie-divider" aria-hidden="true"></div>
+
    <!-- INCOME -->
-   <div>
+   <div style="background:#fff;border:1px solid #bbf7d0;border-top:4px solid #16a34a;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(22,101,52,.06)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
      <h3 style="margin:0;color:#166534;font-size:14px">INCOME ACCOUNT</h3>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -4237,7 +4239,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
       <input type="file" id="amMwIncImportFile" accept=".xlsx,.xls,.csv" hidden>
      </div>
     </div>
-    <form id="amMwIncForm" class="mj-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <form id="amMwIncForm" class="mj-form-grid">
      <input type="hidden" id="amMwIncEditId">
      <div class="mj-field"><label>Date</label><input type="date" id="amMwIncDate" required></div>
      <div class="mj-field"><label>Category</label><select id="amMwIncCat"></select></div>
@@ -4261,14 +4263,14 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
   </div>
  </div>
 
- <!-- Section 2: 3 Bottom Summary Cards (Monthly Balance, Liabilities, Category-Wise Income & Exp) -->
- <div class="mj-bottom-grid">
+ <!-- Section 2: 2 Summary Cards (Monthly Balance & Category-Wise Income/Exp) -->
+ <div class="mj-bottom-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
   <!-- Card 1: Monthly Balance & Profit Summary -->
   <div class="mj-card">
    <div class="mj-card-hdr"><h2>MONTHLY BALANCE &amp; PROFIT SUMMARY</h2></div>
    <table class="mj-kv-table">
     <tbody>
-     <tr><td>OPENING BALANCE</td><td><input type="number" id="amMwOpeningBalInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td>OPENING BALANCE <span style="font-size:10.5px;color:#059669;font-weight:700">(Auto · Prev Closing)</span></td><td><input type="number" id="amMwOpeningBalInput" class="mj-kv-input" step="0.01" readonly tabindex="-1" title="Auto-calculated from previous month closing balance (non-editable)" style="background:#f1f5f9;color:#0f172a;font-weight:800;cursor:not-allowed;border-color:#cbd5e1"></td></tr>
      <tr><td>INCOME IN THIS MONTH</td><td id="amMwSumInc" style="color:#166534">₹0</td></tr>
      <tr><td>EXPENDITURE IN THIS MONTH</td><td id="amMwSumExp" style="color:#991b1b">₹0</td></tr>
      <tr><td>NET PROFIT / (LOSS) THIS MONTH</td><td id="amMwSumProfit">₹0</td></tr>
@@ -4277,28 +4279,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
    </table>
   </div>
 
-  <!-- Card 2: Liabilities Account -->
-  <div class="mj-card">
-   <div class="mj-card-hdr"><h2>LIABILITIES / PAYABLES ACCOUNT</h2><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwLiabDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwLiabDelCnt">0</span>)</button></div>
-   <form id="amMwLiabForm" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-    <input type="text" id="amMwLiabName" placeholder="Liability / Payable Particulars" required style="flex:1;min-width:120px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
-    <input type="number" id="amMwLiabAmt" placeholder="Amount" min="0" step="0.01" required style="width:90px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
-    <select id="amMwLiabStatus" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
-     <option value="Pending">Pending</option>
-     <option value="Settled">Settled</option>
-    </select>
-    <button type="submit" class="mj-btn mj-btn-primary mj-btn-sm">+ Add</button>
-   </form>
-   <div class="mj-table-wrap">
-    <table class="mj-table">
-     <thead><tr><th style="width:32px"><input type="checkbox" id="amMwLiabSelectAll" title="Select All"></th><th>Liabilities</th><th>Amount (₹)</th><th>Status</th><th>Action</th></tr></thead>
-     <tbody id="amMwLiabTbody"></tbody>
-     <tfoot><tr><td colspan="2">ACTIVE LIABILITIES</td><td id="amMwLiabActiveTot">₹0</td><td colspan="2"></td></tr></tfoot>
-    </table>
-   </div>
-  </div>
-
-  <!-- Card 3: Category-Wise Income & Expenditures (Auto-Calculated) -->
+  <!-- Card 2: Category-Wise Income & Expenditures (Auto-Calculated) -->
   <div class="mj-card">
    <div class="mj-card-hdr"><h2>CATEGORY-WISE INCOME &amp; EXPENDITURES</h2><span style="font-size:11px;font-weight:700;color:#64748b">Auto-Calculated</span></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -4326,8 +4307,254 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
   </div>
  </div>
 
- <!-- Section 3: Daily Cashbook / Daybook Side-by-Side (Cash Out & Cash In) -->
- <div class="mj-card">
+ <!-- Dedicated Section: Vendor-Wise Liabilities & Stock Ledger -->
+ <div class="mj-card" id="amMwLiabSection" style="border-top:4px solid #7c3aed">
+  <!-- Header with Mode Switcher -->
+  <div class="mj-card-hdr" style="flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px">
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 style="margin:0;color:#4c1d95">LIABILITIES &amp; VENDOR LEDGER</h2>
+    <span id="amMwLiabSummaryBadge" style="font-size:11.5px;font-weight:800;color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe;padding:3px 10px;border-radius:999px">Total: ₹0 · Paid: ₹0 · Balance: ₹0</span>
+   </div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="amMwTabVendorsBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#7c3aed);color:#fff;border:none;font-weight:800">📒 View Added Vendors</button>
+    <button type="button" id="amMwTabAddVendorBtn" class="mj-btn mj-btn-sm" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:800">➕ Add Vendor</button>
+   </div>
+  </div>
+
+  <!-- VIEW 1: ADD / EDIT VENDOR FORM -->
+  <div id="amMwAddVendorView" class="hidden" style="display:none;max-width:680px;margin:0 auto 6px;background:#f8fafc;border:1.5px solid #ddd6fe;border-radius:14px;padding:18px 20px">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:14.5px;font-weight:800;color:#4c1d95" id="amMwVendorFormTitle">➕ Add New Vendor / Shop</div>
+    <button type="button" id="amMwVendorFormBackBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155">← Back to Vendors</button>
+   </div>
+   <form id="amMwVendorForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <input type="hidden" id="amMwVendorEditKey">
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Vendor / Shop Name <span style="color:#dc2626">*</span></label>
+     <input type="text" id="amMwVName" placeholder="e.g. Kumar Trading Tarathpora" required style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px;font-weight:600">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Proprietor / Owner Name</label>
+     <input type="text" id="amMwVOwner" placeholder="e.g. Ramesh Kumar" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px;font-weight:600">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Mobile Number</label>
+     <input type="tel" id="amMwVPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric" pattern="\d{10}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" title="Enter exactly 10 digits" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Address / Location</label>
+     <input type="text" id="amMwVAddress" placeholder="e.g. Main Market Tarathpora" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px">
+    </div>
+    <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+     <button type="button" id="amMwVendorCancelBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;padding:9px 16px">Cancel</button>
+     <button type="submit" id="amMwVendorSaveBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#7c3aed);color:#fff;border:none;font-weight:800;padding:9px 20px">💾 Save Vendor</button>
+    </div>
+   </form>
+  </div>
+
+  <!-- VIEW 2: ADDED VENDORS LIST (DEFAULT) -->
+  <div id="amMwVendorListView">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div style="font-size:12.5px;font-weight:700;color:#475569">Click any vendor card to open their stock history, add new stock, or record payment.</div>
+    <input type="text" id="amMwLiabSearch" placeholder="🔍 Search vendor, address, phone..." style="padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;min-width:220px">
+   </div>
+   <div id="amMwLiabVendorGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"></div>
+  </div>
+
+  <!-- VIEW 3: SELECTED VENDOR DETAIL / STOCK HISTORY -->
+  <div id="amMwVendorDetailView" class="hidden" style="display:none">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(135deg,#f5f3ff 0%,#ecfdf5 100%);border:1.5px solid #ddd6fe;border-radius:14px;padding:14px 16px">
+    <div style="min-width:0">
+     <button type="button" id="amMwDetailBackBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;margin-bottom:8px;font-weight:700">← Back to All Vendors</button>
+     <div style="font-size:18px;font-weight:900;color:#0f172a" id="amMwDetailName">—</div>
+     <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#475569;margin-top:3px">
+      <span id="amMwDetailOwner">👤 —</span>
+      <span id="amMwDetailPhone">📞 —</span>
+      <span id="amMwDetailAddr">📍 —</span>
+     </div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+     <button type="button" id="amMwDetailAddStockBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff;border:none;font-weight:800;padding:8px 14px">➕ Add Stock</button>
+     <button type="button" id="amMwDetailPayVendorBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;font-weight:800;padding:8px 14px">💳 Pay Vendor</button>
+     <button type="button" id="amMwDetailPdfBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:none;font-weight:800;padding:8px 14px">📄 Export Reports</button>
+     <button type="button" id="amMwDetailEditVendorBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;font-weight:700">✏️ Edit Info</button>
+     <button type="button" id="amMwDetailDelVendorBtn" class="mj-btn mj-btn-sm mj-btn-danger">🗑️ Delete</button>
+    </div>
+   </div>
+
+   <!-- 4 KPI Cards for Selected Vendor -->
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px">
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase">Stock Bills</div>
+     <div id="amMwDetBillsCnt" style="font-size:18px;font-weight:900;color:#0f172a;margin-top:2px">0</div>
+    </div>
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#1d4ed8;text-transform:uppercase">Total Stock Bill</div>
+     <div id="amMwDetTotalBill" style="font-size:18px;font-weight:900;color:#1e3a8a;margin-top:2px">₹0</div>
+    </div>
+    <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#15803d;text-transform:uppercase">Total Paid</div>
+     <div id="amMwDetTotalPaid" style="font-size:18px;font-weight:900;color:#166534;margin-top:2px">₹0</div>
+    </div>
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#b91c1c;text-transform:uppercase">Balance Due</div>
+     <div id="amMwDetBalance" style="font-size:18px;font-weight:900;color:#991b1b;margin-top:2px">₹0</div>
+    </div>
+   </div>
+
+   <!-- Add / Edit Stock Form inside Vendor Detail (Credit purchase — pay later via Pay Vendor) -->
+   <form id="amMwLiabForm" style="display:grid;grid-template-columns:150px minmax(240px,1fr) 150px auto;gap:10px;align-items:end;margin-bottom:14px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:11px;padding:12px">
+    <input type="hidden" id="amMwLiabEditId">
+    <input type="hidden" id="amMwLiabName">
+    <input type="hidden" id="amMwLiabPaid" value="0">
+    <input type="hidden" id="amMwLiabBalPreview" value="0">
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Stock Date</label>
+     <input type="date" id="amMwLiabDate" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Particulars / Stock Items Brought</label>
+     <input type="text" id="amMwLiabItems" placeholder="e.g. Milk 20kg, Bread 15 pkt, Soap, Oil..." required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Bill Amount (₹)</label>
+     <input type="number" id="amMwLiabAmt" placeholder="0.00" min="0" step="0.01" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:700">
+    </div>
+    <div style="display:flex;gap:6px">
+     <button type="submit" class="mj-btn mj-btn-primary mj-btn-sm" id="amMwLiabSaveBtn" style="padding:9px 18px;white-space:nowrap;background:linear-gradient(135deg,#059669,#7c3aed);border:none;font-weight:800">+ Add Stock</button>
+     <button type="button" class="mj-btn mj-btn-sm hidden" id="amMwLiabCancelBtn" style="padding:9px 12px">✕</button>
+    </div>
+    <select id="amMwLiabStatus" hidden><option value="Pending">Pending</option><option value="Settled">Settled</option></select>
+    <div style="grid-column:1 / -1;font-size:11px;color:#64748b;margin-top:-4px">💡 Payment baad mein karne ke liye upar <strong>💳 Pay Vendor</strong> button use karo — balance automatically adjust ho jayega.</div>
+   </form>
+
+   <!-- Stock History Table Header + Bulk Delete -->
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:12.5px;font-weight:800;color:#0f172a;text-transform:uppercase">📒 Liability Ledger <span style="font-size:10.5px;font-weight:600;color:#64748b;text-transform:none">(Debit = Stock Purchase · Credit = Payment)</span></div>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwLiabDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwLiabDelCnt">0</span>)</button>
+   </div>
+   <div class="mj-table-wrap">
+    <table class="mj-table">
+     <thead>
+      <tr>
+       <th style="width:32px"><input type="checkbox" id="amMwLiabSelectAll" title="Select All"></th>
+       <th>Date</th>
+       <th style="text-align:left">Particulars</th>
+       <th style="text-align:right">Debit</th>
+       <th style="text-align:right">Credit</th>
+       <th style="text-align:right">Balance</th>
+       <th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="amMwLiabTbody"></tbody>
+     <tfoot>
+      <tr>
+       <td colspan="3" style="text-align:right;font-weight:800">TOTAL</td>
+       <td id="amMwLiabGrossTot" style="text-align:right;font-weight:800">₹0</td>
+       <td id="amMwLiabPaidTot" style="text-align:right;font-weight:800;color:#166534">₹0</td>
+       <td id="amMwLiabActiveTot" style="text-align:right;font-weight:900;color:#991b1b">₹0</td>
+       <td></td>
+      </tr>
+     </tfoot>
+    </table>
+   </div>
+
+   <!-- Payment History for Selected Vendor -->
+   <div id="amMwDetPayHistWrap" style="display:none;margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:12px">
+    <div style="font-size:12px;font-weight:800;color:#065f46;text-transform:uppercase;margin-bottom:6px">💳 Payment History</div>
+    <div id="amMwDetPayHistList" style="display:flex;flex-direction:column;gap:5px"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- Advanced Vendor Payment Modal -->
+ <div id="amMwLiabPayModal" class="hidden" style="position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px">
+  <div style="width:100%;max-width:480px;background:#ffffff;border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.35);overflow:hidden;border:1px solid #e2e8f0;animation:amPayPop .18s ease-out">
+   <div style="height:5px;background:linear-gradient(90deg,#059669 0%,#7c3aed 55%,#4f46e5 100%)"></div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px 12px;border-bottom:1px solid #f1f5f9">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0">
+     <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#059669,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 6px 14px rgba(124,58,237,.28)">💳</div>
+     <div style="min-width:0">
+      <div style="font-size:15.5px;font-weight:800;color:#0f172a;letter-spacing:.01em">Record Vendor Payment</div>
+      <div id="amPayVendorName" style="font-size:12.5px;font-weight:700;color:#6d28d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">—</div>
+     </div>
+    </div>
+    <button type="button" id="amPayCloseBtn" aria-label="Close" style="background:#f1f5f9;border:none;width:32px;height:32px;border-radius:9px;font-size:16px;color:#475569;cursor:pointer;font-weight:700">✕</button>
+   </div>
+
+   <div style="padding:16px 20px 18px">
+    <div id="amPayItemsWrap" style="margin-bottom:12px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;font-size:11.5px;color:#334155">
+     <strong style="color:#0f172a">Stock:</strong> <span id="amPayItemsText">—</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;text-align:center">
+      <div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase">Total Bill</div>
+      <div id="amPayTotalBill" style="font-size:14.5px;font-weight:800;color:#0f172a;margin-top:2px">₹0</div>
+     </div>
+     <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:10px;padding:9px 10px;text-align:center">
+      <div style="font-size:10px;font-weight:700;color:#15803d;text-transform:uppercase">Already Paid</div>
+      <div id="amPayAlreadyPaid" style="font-size:14.5px;font-weight:800;color:#166534;margin-top:2px">₹0</div>
+     </div>
+     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:9px 10px;text-align:center">
+      <div style="font-size:10px;font-weight:700;color:#b91c1c;text-transform:uppercase">Remaining Due</div>
+      <div id="amPayRemDue" style="font-size:14.5px;font-weight:800;color:#991b1b;margin-top:2px">₹0</div>
+     </div>
+    </div>
+
+    <form id="amPayForm">
+     <input type="hidden" id="amPayLiabId">
+     <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+       <label style="font-size:11.5px;font-weight:800;color:#334155">Payment Amount (₹)</label>
+       <div style="display:flex;gap:5px">
+        <button type="button" class="am-pay-chip" data-pct="0.25" style="padding:2px 8px;font-size:10.5px;font-weight:700;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;cursor:pointer">25%</button>
+        <button type="button" class="am-pay-chip" data-pct="0.5" style="padding:2px 8px;font-size:10.5px;font-weight:700;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;cursor:pointer">50%</button>
+        <button type="button" class="am-pay-chip" data-pct="1" style="padding:2px 8px;font-size:10.5px;font-weight:800;border:1px solid #7c3aed;background:#f5f3ff;color:#6d28d9;border-radius:999px;cursor:pointer">Full Due</button>
+       </div>
+      </div>
+      <input type="number" id="amPayAmount" min="0.01" step="0.01" required placeholder="0.00" style="width:100%;box-sizing:border-box;padding:10px 12px;font-size:18px;font-weight:800;color:#0f172a;border:2px solid #cbd5e1;border-radius:10px;outline:none">
+      <div id="amPayAfterNote" style="margin-top:5px;font-size:11.5px;font-weight:700;color:#6d28d9"></div>
+     </div>
+
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div>
+       <label style="display:block;font-size:11px;font-weight:700;color:#334155;margin-bottom:4px">Payment Mode</label>
+       <select id="amPayMode" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;font-weight:600;color:#0f172a">
+        <option value="Cash">💵 Cash</option>
+        <option value="UPI">📱 UPI</option>
+        <option value="Bank Transfer">🏦 Bank Transfer</option>
+        <option value="Cheque">🧾 Cheque</option>
+       </select>
+      </div>
+      <div>
+       <label style="display:block;font-size:11px;font-weight:700;color:#334155;margin-bottom:4px">Payment Date</label>
+       <input type="date" id="amPayDate" required style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px;font-weight:600;color:#0f172a">
+      </div>
+     </div>
+
+     <div style="margin-bottom:12px">
+      <label style="display:block;font-size:11px;font-weight:700;color:#334155;margin-bottom:4px">Note / Reference <span style="font-weight:500;color:#94a3b8">(Optional)</span></label>
+      <input type="text" id="amPayNote" placeholder="e.g. UTR no., receipt #, paid to..." style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12.5px">
+     </div>
+
+     <div id="amPayHistWrap" style="display:none;margin-bottom:12px;border-top:1px dashed #cbd5e1;padding-top:10px">
+      <div style="font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase;margin-bottom:5px">Previous Payments</div>
+      <div id="amPayHistList" style="max-height:95px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"></div>
+     </div>
+
+     <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px">
+      <button type="button" id="amPayCancelBtn" style="padding:9px 16px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:13px;border-radius:10px;cursor:pointer">Cancel</button>
+      <button type="submit" id="amPaySubmitBtn" style="padding:9px 20px;border:none;background:linear-gradient(135deg,#059669 0%,#7c3aed 100%);color:#fff;font-weight:800;font-size:13px;border-radius:10px;cursor:pointer;box-shadow:0 6px 16px rgba(124,58,237,.3)">✓ Confirm Payment</button>
+     </div>
+    </form>
+   </div>
+  </div>
+ </div>
+ <style>@keyframes amPayPop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}#amPayAmount:focus{border-color:#7c3aed!important;box-shadow:0 0 0 3px rgba(124,58,237,.15)}</style>
+
+ <!-- Section 3: Daily Cashbook Removed from Dashboard UI -->
+ <div class="mj-card hidden" id="amMwCbRemovedWrap" style="display:none!important">
   <div class="mj-card-hdr">
    <h2 id="amMwCbTitle">DAILY CASHBOOK (CASH OUT &amp; CASH IN) —</h2>
    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -4408,7 +4635,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
 
  <!-- Section 4: Total Balances (Bank + Cash + Cashbook + Dues) -->
  <div class="mj-card">
-  <div class="mj-card-hdr"><h2>TOTAL BALANCES (BANK + CASH + CASHBOOK + DUES)</h2></div>
+  <div class="mj-card-hdr"><h2>TOTAL BALANCES (BANK + CASH + DUES)</h2></div>
   <div class="am-mw-totbal-grid">
    <table class="mj-kv-table">
     <tbody>
@@ -4421,74 +4648,188 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
    </table>
    <table class="mj-kv-table">
     <tbody>
-     <tr><td>CASHBOOK IN (THIS MONTH)</td><td id="amMwSumCbIn" style="color:#166534">₹0</td></tr>
-     <tr><td>CASHBOOK OUT (THIS MONTH)</td><td id="amMwSumCbOut" style="color:#991b1b">₹0</td></tr>
-     <tr><td style="background:#ecfdf5;color:#064e3b">CASHBOOK NET BALANCE</td><td id="amMwSumCbNet" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
-     <tr><td>PENDING DUES (THIS MONTH)</td><td id="amMwSumDuesPending" style="color:#991b1b">₹0</td></tr>
-     <tr><td style="background:#ecfdf5;color:#064e3b">CASHBOOK CLOSING BALANCE</td><td id="amMwSumCbClosing" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK IN (THIS MONTH)</td><td id="amMwSumCbIn" style="color:#166534">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK OUT (THIS MONTH)</td><td id="amMwSumCbOut" style="color:#991b1b">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK NET BALANCE</td><td id="amMwSumCbNet">₹0</td></tr>
+     <tr><td>PENDING DUES (THIS MONTH)</td><td id="amMwSumDuesPending" style="color:#991b1b;font-weight:800">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK CLOSING BALANCE</td><td id="amMwSumCbClosing">₹0</td></tr>
     </tbody>
    </table>
   </div>
  </div>
 
- <!-- Section 5: Customer Pending Dues / Udhaar (Month-Wise) -->
- <div class="mj-card">
-  <div class="mj-card-hdr">
-   <h2 id="amMwDuesTitle">CUSTOMER PENDING DUES / UDHAAR —</h2>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <input type="text" id="amMwDuesSearch" placeholder="Search Customer, Mobile, Service..." style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px">
-    <select id="amMwDuesStatusFilter" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px">
-     <option value="All">All Status</option>
-     <option value="Settled">Settled</option>
-     <option value="Half Paid">Half Paid</option>
-     <option value="Pending">Pending</option>
-    </select>
-    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwDuesDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwDuesDelCnt">0</span>)</button>
+ <!-- Section 5: Customer-Wise Udhaar / Pending Dues Ledger -->
+ <div class="mj-card" id="amMwUdhaarSection" style="border-top:4px solid #059669">
+  <div class="mj-card-hdr" style="flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px">
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 id="amMwDuesTitle" style="margin:0;color:#065f46">CUSTOMER UDHAAR / PENDING DUES —</h2>
+    <span id="amMwUdhaarSummaryBadge" style="font-size:11.5px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 10px;border-radius:999px">0 Customers · Total: ₹0 · Received: ₹0 · Pending: ₹0</span>
+   </div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button type="button" id="amMwCustTabListBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#7c3aed);color:#fff;border:none;font-weight:800">📒 View Customers</button>
+    <button type="button" id="amMwCustTabAddBtn" class="mj-btn mj-btn-sm" style="background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;font-weight:800">➕ Add Customer</button>
     <button type="button" class="mj-btn mj-btn-sm mj-btn-gold" id="amMwDuesExportExcelBtn">📊 Export Excel</button>
-    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwDuesExportPdfBtn">📄 Export PDF</button>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-primary" id="amMwDuesExportPdfBtn">📄 Summary PDF</button>
    </div>
   </div>
-  <form id="amMwDuesForm" class="mj-form-grid">
-   <input type="hidden" id="amMwDuesEditId">
-   <div class="mj-field"><label>Date</label><input type="date" id="amMwDuesDate" required></div>
-   <div class="mj-field"><label>Customer Name</label><input type="text" id="amMwDuesName" placeholder="Full name" required></div>
-   <div class="mj-field"><label>Mobile</label><input type="tel" id="amMwDuesPhone" placeholder="10-digit mobile" required></div>
-   <div class="mj-field"><label>Service / Particular</label><input type="text" id="amMwDuesService" placeholder="e.g. Domicile + Print" required></div>
-   <div class="mj-field"><label>Total Fee (₹)</label><input type="number" id="amMwDuesTotal" min="1" step="0.01" required></div>
-   <div class="mj-field"><label>Paid (₹)</label><input type="number" id="amMwDuesPaid" min="0" step="0.01" value="0"></div>
-   <div style="display:flex;gap:6px">
-    <button type="submit" class="mj-btn mj-btn-primary" id="amMwDuesSaveBtn" style="flex:1">+ Add Due</button>
-    <button type="button" class="mj-btn hidden" id="amMwDuesCancelBtn">Cancel</button>
+
+  <!-- VIEW 1: ADD / EDIT CUSTOMER FORM -->
+  <div id="amMwAddCustView" class="hidden" style="display:none;max-width:680px;margin:0 auto 6px;background:#f8fafc;border:1.5px solid #a7f3d0;border-radius:14px;padding:18px 20px">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:14.5px;font-weight:800;color:#065f46" id="amMwCustFormTitle">➕ Add New Customer</div>
+    <button type="button" id="amMwCustFormBackBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155">← Back to Customers</button>
    </div>
-  </form>
-  <div class="mj-table-wrap">
-   <table class="mj-table">
-    <thead>
-     <tr>
-      <th style="width:32px"><input type="checkbox" id="amMwDuesSelectAll" title="Select All"></th>
-      <th>S.No</th>
-      <th>Date</th>
-      <th>Customer Name</th>
-      <th>Mobile</th>
-      <th>Service / Particular</th>
-      <th>Total Fee</th>
-      <th>Paid</th>
-      <th>Pending</th>
-      <th>Status</th>
-      <th>Actions</th>
-     </tr>
-    </thead>
-    <tbody id="amMwDuesTbody"></tbody>
-    <tfoot>
-     <tr>
-      <td colspan="6">TOTAL</td>
-      <td id="amMwDuesTotFee">₹0</td>
-      <td id="amMwDuesTotPaid">₹0</td>
-      <td id="amMwDuesTotPending">₹0</td>
-      <td colspan="2" id="amMwDuesTotCount">0 Accounts</td>
-     </tr>
-    </tfoot>
-   </table>
+   <form id="amMwCustForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <input type="hidden" id="amMwCustEditKey">
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Customer Name <span style="color:#dc2626">*</span></label>
+     <input type="text" id="amMwCName" placeholder="Full Name" required style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px;font-weight:600">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Father / Guardian Name</label>
+     <input type="text" id="amMwCFather" placeholder="S/o, W/o, D/o" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Mobile Number</label>
+     <input type="tel" id="amMwCPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric" pattern="\d{10}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" title="Enter exactly 10 digits" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11.5px;font-weight:800;color:#334155">Address / Village</label>
+     <input type="text" id="amMwCAddress" placeholder="e.g. Hafrada, Kupwara" style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13.5px">
+    </div>
+    <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+     <button type="button" id="amMwCustCancelBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;padding:9px 16px">Cancel</button>
+     <button type="submit" id="amMwCustSaveBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#7c3aed);color:#fff;border:none;font-weight:800;padding:9px 20px">💾 Save Customer</button>
+    </div>
+   </form>
+  </div>
+
+  <!-- VIEW 2: CUSTOMERS GRID (DEFAULT) -->
+  <div id="amMwCustListView">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div style="font-size:12.5px;font-weight:700;color:#475569">Click any customer card to open their udhaar history, add new udhaar, or receive payment.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <input type="text" id="amMwDuesSearch" placeholder="🔍 Search customer, mobile, address..." style="padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;min-width:210px">
+     <select id="amMwDuesStatusFilter" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px">
+      <option value="All">All Status</option>
+      <option value="Pending">Pending Due</option>
+      <option value="Settled">Settled</option>
+     </select>
+    </div>
+   </div>
+   <div id="amMwCustGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px"></div>
+  </div>
+
+  <!-- VIEW 3: SELECTED CUSTOMER DETAIL / UDHAAR HISTORY -->
+  <div id="amMwCustDetailView" class="hidden" style="display:none">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:linear-gradient(135deg,#ecfdf5 0%,#f5f3ff 100%);border:1.5px solid #a7f3d0;border-radius:14px;padding:14px 16px">
+    <div style="min-width:0">
+     <button type="button" id="amMwCustDetailBackBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;margin-bottom:8px;font-weight:700">← Back to All Customers</button>
+     <div style="font-size:18px;font-weight:900;color:#0f172a" id="amMwCustDetName">—</div>
+     <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#475569;margin-top:3px">
+      <span id="amMwCustDetFather">👤 —</span>
+      <span id="amMwCustDetPhone">📞 —</span>
+      <span id="amMwCustDetAddr">📍 —</span>
+     </div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+     <button type="button" id="amMwCustAddUdhaarBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff;border:none;font-weight:800;padding:8px 14px">➕ Add Udhaar</button>
+     <button type="button" id="amMwCustPayBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;font-weight:800;padding:8px 14px">💳 Receive Payment</button>
+     <button type="button" id="amMwCustPdfBtn" class="mj-btn mj-btn-sm" style="background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:none;font-weight:800;padding:8px 14px">📄 Export Reports</button>
+     <button type="button" id="amMwCustEditBtn" class="mj-btn mj-btn-sm" style="background:#fff;border:1px solid #cbd5e1;color:#334155;font-weight:700">✏️ Edit Info</button>
+     <button type="button" id="amMwCustDelBtn" class="mj-btn mj-btn-sm mj-btn-danger">🗑️ Delete</button>
+    </div>
+   </div>
+
+   <!-- 4 KPI Cards for Selected Customer -->
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px">
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase">Udhaar Entries</div>
+     <div id="amMwCustDetCnt" style="font-size:18px;font-weight:900;color:#0f172a;margin-top:2px">0</div>
+    </div>
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#1d4ed8;text-transform:uppercase">Total Udhaar</div>
+     <div id="amMwCustDetTot" style="font-size:18px;font-weight:900;color:#1e3a8a;margin-top:2px">₹0</div>
+    </div>
+    <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#15803d;text-transform:uppercase">Total Received</div>
+     <div id="amMwCustDetPaid" style="font-size:18px;font-weight:900;color:#166534;margin-top:2px">₹0</div>
+    </div>
+    <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:11px;padding:10px 12px">
+     <div style="font-size:10.5px;font-weight:800;color:#b91c1c;text-transform:uppercase">Pending Balance</div>
+     <div id="amMwCustDetBal" style="font-size:18px;font-weight:900;color:#991b1b;margin-top:2px">₹0</div>
+    </div>
+   </div>
+
+   <!-- Add / Edit Udhaar Form inside Customer Detail -->
+   <form id="amMwDuesForm" style="display:grid;grid-template-columns:135px minmax(200px,1.8fr) 120px 120px 120px auto;gap:8px;align-items:end;margin-bottom:14px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:11px;padding:12px">
+    <input type="hidden" id="amMwDuesEditId">
+    <input type="hidden" id="amMwDuesName">
+    <input type="hidden" id="amMwDuesPhone">
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Date</label>
+     <input type="date" id="amMwDuesDate" required style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Service / Item / Work</label>
+     <input type="text" id="amMwDuesService" placeholder="e.g. Domicile + Print, Ration..." required style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Total Fee (₹)</label>
+     <input type="number" id="amMwDuesTotal" min="1" step="0.01" required style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#334155">Paid Now (₹)</label>
+     <input type="number" id="amMwDuesPaid" min="0" step="0.01" value="0" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+    </div>
+    <div class="mj-field">
+     <label style="font-size:11px;font-weight:700;color:#047857">Pending (Auto)</label>
+     <input type="number" id="amMwDuesBalPreview" value="0" readonly tabindex="-1" style="padding:7px 9px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-weight:800;border-radius:7px;font-size:12.5px;cursor:not-allowed">
+    </div>
+    <div style="display:flex;gap:5px">
+     <button type="submit" class="mj-btn mj-btn-primary mj-btn-sm" id="amMwDuesSaveBtn" style="padding:8px 14px;white-space:nowrap;background:linear-gradient(135deg,#059669,#7c3aed);border:none">+ Add Udhaar</button>
+     <button type="button" class="mj-btn mj-btn-sm hidden" id="amMwDuesCancelBtn" style="padding:8px 10px">✕</button>
+    </div>
+   </form>
+
+   <!-- Udhaar History Table Header + Bulk Delete -->
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:12.5px;font-weight:800;color:#0f172a;text-transform:uppercase">📋 Udhaar History</div>
+    <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" id="amMwDuesDelSelectedBtn" disabled>🗑️ Delete Selected (<span id="amMwDuesDelCnt">0</span>)</button>
+   </div>
+   <div class="mj-table-wrap">
+    <table class="mj-table">
+     <thead>
+      <tr>
+       <th style="width:32px"><input type="checkbox" id="amMwDuesSelectAll" title="Select All"></th>
+       <th>S.No</th>
+       <th>Date</th>
+       <th style="text-align:left">Service / Item / Work</th>
+       <th>Total Fee (₹)</th>
+       <th>Received (₹)</th>
+       <th>Pending (₹)</th>
+       <th>Status</th>
+       <th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="amMwDuesTbody"></tbody>
+     <tfoot>
+      <tr>
+       <td colspan="4" style="text-align:right;font-weight:800">TOTAL</td>
+       <td id="amMwDuesTotFee" style="font-weight:800">₹0</td>
+       <td id="amMwDuesTotPaid" style="font-weight:800;color:#166534">₹0</td>
+       <td id="amMwDuesTotPending" style="font-weight:800;color:#991b1b">₹0</td>
+       <td colspan="2" id="amMwDuesTotCount">0 Entries</td>
+      </tr>
+     </tfoot>
+    </table>
+   </div>
+
+   <!-- Payment Received History -->
+   <div id="amMwCustPayHistWrap" style="display:none;margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:12px">
+    <div style="font-size:12px;font-weight:800;color:#065f46;text-transform:uppercase;margin-bottom:6px">💳 Payment Received History</div>
+    <div id="amMwCustPayHistList" style="display:flex;flex-direction:column;gap:5px"></div>
+   </div>
   </div>
  </div>
 
@@ -20638,11 +20979,19 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   const cbOpening = cbAll.filter(r => r.date && r.date.slice(0, 7) < ym).reduce((a, b) => a + (b.type === 'in' ? Number(b.amount || 0) : -Number(b.amount || 0)), 0);
   const cbClosing = cbOpening + cbNet;
 
-  const openBal = Number(meta.openingBalance || 0);
+  const _prevMonths = getAllKnownMonths().filter(m => m < ym).sort((a, b) => b.localeCompare(a));
+  const openBal = _prevMonths.length ? getPrevClosingBalance(ym) : Number(meta.openingBalance || 0);
   const profit = totInc - totExp;
   const closeBal = openBal + profit;
-  const liab = meta.liabilities || [];
-  const activeLiab = liab.filter(l => l.status !== 'Settled').reduce((a, b) => a + Number(b.amount || 0), 0);
+  const liab = (meta.liabilities || []).map(l => {
+   const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+   const pd = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+   const bal = Math.max(0, tot - pd);
+   return { ...l, _total: tot, _paid: pd, _bal: bal, _status: bal <= 0 ? 'Settled' : (pd > 0 ? 'Partial' : 'Pending') };
+  });
+  const totalLiabGross = liab.reduce((a, b) => a + b._total, 0);
+  const totalLiabPaid = liab.reduce((a, b) => a + b._paid, 0);
+  const activeLiab = liab.reduce((a, b) => a + b._bal, 0);
   const bankBal = Number(meta.bankBalance || 0);
   const cashHand = Number(meta.cashInHand || 0);
   const totalBal = bankBal + cashHand;
@@ -20659,7 +21008,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
    .filter(r => r.date && r.date.slice(0, 7) < ym)
    .reduce((a, d) => a + Math.max(0, Number(d.total || 0) - Number(d.paid || 0)), 0);
 
-  return { meta, incRows, expRows, totInc, totExp, incCatMap, expCatMap, cbInRows, cbOutRows, totCbIn, totCbOut, cbNet, cbOpening, cbClosing, openBal, profit, closeBal, liab, activeLiab, bankBal, cashHand, totalBal, netWorth, duesMonth, duesTotFee, duesTotPaid, duesTotPending, prevDuesPending };
+  return { meta, incRows, expRows, totInc, totExp, incCatMap, expCatMap, cbInRows, cbOutRows, totCbIn, totCbOut, cbNet, cbOpening, cbClosing, openBal, profit, closeBal, liab, totalLiabGross, totalLiabPaid, activeLiab, bankBal, cashHand, totalBal, netWorth, duesMonth, duesTotFee, duesTotPaid, duesTotPending, prevDuesPending };
  }
 
  function dueStatus(total, paid) {
@@ -20750,22 +21099,212 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $id('amMwIncTotal').textContent = fmtMoney(sum.totInc);
 
   // Bottom Card 1: Monthly Balance
-  $id('amMwOpeningBalInput').value = Number(meta.openingBalance || 0);
+  $id('amMwOpeningBalInput').value = Number(sum.openBal || 0).toFixed(2);
   $id('amMwSumInc').textContent = fmtMoney(sum.totInc);
   $id('amMwSumExp').textContent = fmtMoney(sum.totExp);
   $id('amMwSumProfit').textContent = fmtMoney(sum.profit);
   $id('amMwSumProfit').style.color = sum.profit >= 0 ? '#166534' : '#991b1b';
   $id('amMwSumClosing').textContent = fmtMoney(sum.closeBal);
 
-  // Bottom Card 2: Liabilities
-  $id('amMwLiabTbody').innerHTML = sum.liab.length ? sum.liab.map(l => `<tr>
-   <td><input type="checkbox" class="am-mw-liab-chk" value="${esc(l.id)}"></td>
-   <td style="text-align:left;font-weight:600">${esc(l.name)}</td>
-   <td style="font-weight:700">${fmtMoney(l.amount)}</td>
-   <td><button type="button" class="mj-btn mj-btn-sm ${l.status === 'Settled' ? 'mj-badge-paid' : 'mj-badge-pend'}" data-ammw-liab-toggle="${esc(l.id)}">${esc(l.status || 'Pending')}</button></td>
-   <td><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-liab-del="${esc(l.id)}">Del</button></td>
-  </tr>`).join('') : '<tr><td colspan="5" style="color:#64748b;padding:10px">No liabilities</td></tr>';
-  $id('amMwLiabActiveTot').textContent = fmtMoney(sum.activeLiab);
+  // Dedicated Section: Vendor-Wise Liabilities & Stock Ledger
+  const allMonthsArr = readArr(MW_KEY);
+  const vendorMap = {};
+  const ensureV = (name, phone, address, savedKey, owner) => {
+   const disp = (name || 'Unnamed Vendor').trim();
+   const key = (savedKey || disp).toUpperCase();
+   if (!vendorMap[key]) vendorMap[key] = { key, name: disp, owner: owner || '', phone: phone || '', address: address || '', count: 0, total: 0, paid: 0, bal: 0, entries: [], payments: [] };
+   else {
+    if (owner) vendorMap[key].owner = owner;
+    if (phone) vendorMap[key].phone = phone;
+    if (address) vendorMap[key].address = address;
+   }
+   return vendorMap[key];
+  };
+  // Collect saved vendor profiles from ALL months so vendors persist across months
+  (Array.isArray(allMonthsArr) ? allMonthsArr : []).forEach(m => {
+   if (m && Array.isArray(m.vendors)) {
+    m.vendors.forEach(v => ensureV(v.name, v.phone, v.address, v.key, v.owner));
+   }
+  });
+  // Also auto-include vendors that have liability entries in the current month
+  sum.liab.forEach(l => {
+   const v = ensureV(l.name);
+   v.count += 1;
+   v.total += l._total;
+   v.paid += l._paid;
+   v.bal += l._bal;
+   v.entries.push(l);
+   if (Array.isArray(l.payments)) {
+    l.payments.forEach(p => v.payments.push({ ...p, billDate: l.date || '', billItems: l.items || '' }));
+   }
+  });
+
+  window._amMwVendorMap = vendorMap;
+  if ($id('amMwLiabSummaryBadge')) {
+   const vCnt = Object.keys(vendorMap).length;
+   $id('amMwLiabSummaryBadge').textContent = `${vCnt} ${vCnt === 1 ? 'Vendor' : 'Vendors'} · Total: ${fmtMoney(sum.totalLiabGross)} · Paid: ${fmtMoney(sum.totalLiabPaid)} · Balance: ${fmtMoney(sum.activeLiab)}`;
+  }
+
+  const uiMode = window._amMwLiabView || 'list'; // 'list' | 'add' | 'detail'
+  const selVKey = window._amMwSelectedVendorKey || '';
+  const vListEl = $id('amMwVendorListView');
+  const vAddEl = $id('amMwAddVendorView');
+  const vDetEl = $id('amMwVendorDetailView');
+  const tListBtn = $id('amMwTabVendorsBtn');
+  const tAddBtn = $id('amMwTabAddVendorBtn');
+
+  const showView = (el, on) => { if (!el) return; el.classList.toggle('hidden', !on); el.style.display = on ? 'block' : 'none'; };
+  showView(vListEl, uiMode === 'list');
+  showView(vAddEl, uiMode === 'add');
+  showView(vDetEl, uiMode === 'detail' && !!vendorMap[selVKey]);
+
+  if (tListBtn && tAddBtn) {
+   if (uiMode === 'add') {
+    tAddBtn.style.background = 'linear-gradient(135deg,#059669,#7c3aed)'; tAddBtn.style.color = '#fff'; tAddBtn.style.border = 'none';
+    tListBtn.style.background = '#f1f5f9'; tListBtn.style.color = '#334155'; tListBtn.style.border = '1px solid #cbd5e1';
+   } else {
+    tListBtn.style.background = 'linear-gradient(135deg,#059669,#7c3aed)'; tListBtn.style.color = '#fff'; tListBtn.style.border = 'none';
+    tAddBtn.style.background = '#f1f5f9'; tAddBtn.style.color = '#334155'; tAddBtn.style.border = '1px solid #cbd5e1';
+   }
+  }
+
+  // Render View 2: Added Vendors Grid
+  const q = ($id('amMwLiabSearch')?.value || '').trim().toLowerCase();
+  const vendorKeys = Object.keys(vendorMap)
+   .filter(k => {
+    if (!q) return true;
+    const v = vendorMap[k];
+    return `${v.name} ${v.owner} ${v.phone} ${v.address}`.toLowerCase().includes(q);
+   })
+   .sort((a, b) => vendorMap[b].bal - vendorMap[a].bal || vendorMap[a].name.localeCompare(vendorMap[b].name));
+
+  const vGrid = $id('amMwLiabVendorGrid');
+  if (vGrid) {
+   vGrid.innerHTML = vendorKeys.length ? vendorKeys.map(k => {
+    const v = vendorMap[k];
+    const settled = v.bal <= 0;
+    const statusTxt = v.count === 0 ? 'No Stock Yet' : (settled ? 'Settled ✓' : 'Balance Due');
+    const statusBg = v.count === 0 ? '#f1f5f9' : (settled ? '#dcfce7' : '#fee2e2');
+    const statusCol = v.count === 0 ? '#475569' : (settled ? '#166534' : '#991b1b');
+    return `<div data-ammw-open-vendor="${esc(k)}" style="cursor:pointer;background:#fff;border:1.5px solid ${settled ? '#cbd5e1' : '#fecaca'};border-top:4px solid ${settled ? '#059669' : '#7c3aed'};border-radius:12px;padding:12px 14px;box-shadow:0 3px 10px rgba(15,23,42,.05);transition:transform .12s,box-shadow .12s">
+     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+      <div style="font-weight:900;font-size:14px;color:#0f172a;line-height:1.25">${esc(v.name)}</div>
+      <span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:${statusBg};color:${statusCol};white-space:nowrap">${statusTxt}</span>
+     </div>
+     <div style="font-size:11.5px;color:#64748b;margin-bottom:8px;line-height:1.45">
+      ${v.owner ? `<div style="font-weight:700;color:#4c1d95">👤 Prop: ${esc(v.owner)}</div>` : ''}
+      ${v.phone ? `📞 ${esc(v.phone)}` : '<span style="opacity:.6">No phone</span>'}
+      ${v.address ? ` · 📍 ${esc(v.address)}` : ''}
+     </div>
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 8px;text-align:center">
+      <div><div style="font-size:9.5px;font-weight:700;color:#64748b">BILL</div><div style="font-size:12px;font-weight:800;color:#0f172a">${fmtMoney(v.total)}</div></div>
+      <div><div style="font-size:9.5px;font-weight:700;color:#15803d">PAID</div><div style="font-size:12px;font-weight:800;color:#166534">${fmtMoney(v.paid)}</div></div>
+      <div><div style="font-size:9.5px;font-weight:700;color:#b91c1c">BAL</div><div style="font-size:12px;font-weight:900;color:${settled ? '#166534' : '#991b1b'}">${fmtMoney(v.bal)}</div></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;font-weight:700;color:#6d28d9">
+      <span>${v.count} stock ${v.count === 1 ? 'bill' : 'bills'}</span>
+      <span>Open Ledger →</span>
+     </div>
+    </div>`;
+   }).join('') : `<div style="grid-column:1/-1;text-align:center;padding:24px 16px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;color:#475569">
+    <div style="font-size:14px;font-weight:800;margin-bottom:4px">No vendors found</div>
+    <div style="font-size:12px">Click <strong>➕ Add Vendor</strong> above to add shops like <em>Kumar Trading Tarathpora</em> or <em>Sahil Bakery Shop</em>.</div>
+   </div>`;
+  }
+
+  // Render View 3: Selected Vendor Detail
+  const activeV = vendorMap[selVKey];
+  if (uiMode === 'detail' && activeV) {
+   if ($id('amMwDetailName')) $id('amMwDetailName').textContent = activeV.name;
+   if ($id('amMwDetailOwner')) $id('amMwDetailOwner').textContent = activeV.owner ? `👤 Prop: ${activeV.owner}` : '👤 Owner not added';
+   if ($id('amMwDetailPhone')) $id('amMwDetailPhone').textContent = activeV.phone ? `📞 ${activeV.phone}` : '📞 No mobile added';
+   if ($id('amMwDetailAddr')) $id('amMwDetailAddr').textContent = activeV.address ? `📍 ${activeV.address}` : '📍 No address added';
+   if ($id('amMwLiabName')) $id('amMwLiabName').value = activeV.name;
+   if ($id('amMwDetBillsCnt')) $id('amMwDetBillsCnt').textContent = String(activeV.count);
+   if ($id('amMwDetTotalBill')) $id('amMwDetTotalBill').textContent = fmtMoney(activeV.total);
+   if ($id('amMwDetTotalPaid')) $id('amMwDetTotalPaid').textContent = fmtMoney(activeV.paid);
+   if ($id('amMwDetBalance')) {
+    $id('amMwDetBalance').textContent = fmtMoney(activeV.bal);
+    $id('amMwDetBalance').style.color = activeV.bal > 0 ? '#991b1b' : '#166534';
+   }
+   const payVendBtn = $id('amMwDetailPayVendorBtn');
+   if (payVendBtn) {
+    payVendBtn.disabled = activeV.bal <= 0;
+    payVendBtn.style.opacity = activeV.bal <= 0 ? '0.5' : '1';
+   }
+   const ledgerRows = [];
+   const payBatchMap = {};
+   activeV.entries.forEach(l => {
+    ledgerRows.push({
+     type: 'stock', id: l.id, date: l.date || '', sortKey: (l.date || '') + '_0_' + String(l.id || ''),
+     particulars: `Stock Purchase${l.items ? ' — ' + l.items : ''}`,
+     debit: Number(l._total || 0), credit: 0
+    });
+    const pays = Array.isArray(l.payments) ? l.payments : [];
+    if (pays.length) {
+     pays.forEach((p, pi) => {
+      const pAmt = Number(p.amount || 0);
+      if (pAmt <= 0) return;
+      const pDt = p.date || l.date || '';
+      const pMode = p.mode || 'Cash';
+      const pNote = (p.note || '').trim();
+      const bKey = p.batchId || `${pDt}|${pMode}|${pNote}`;
+      if (!payBatchMap[bKey]) {
+       payBatchMap[bKey] = {
+        type: 'payment', id: l.id, bKey, pDate: pDt, pMode, pNote, date: pDt, sortKey: pDt + '_1_' + String(p.batchId || (l.id + '_' + pi)),
+        particulars: `${pMode} Payment${pNote ? ' — ' + pNote : ''}`,
+        debit: 0, credit: 0
+       };
+       ledgerRows.push(payBatchMap[bKey]);
+      }
+      payBatchMap[bKey].credit = Math.round((payBatchMap[bKey].credit + pAmt) * 100) / 100;
+     });
+    } else if (Number(l._paid || 0) > 0) {
+     const legKey = `LEGACY_${l.id}`;
+     ledgerRows.push({
+      type: 'payment', id: l.id, bKey: legKey, pDate: l.date || '', pMode: 'Cash', pNote: '', date: l.date || '', sortKey: (l.date || '') + '_1_' + String(l.id || ''),
+      particulars: 'Payment', debit: 0, credit: Number(l._paid || 0)
+     });
+    }
+   });
+   ledgerRows.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+   let runBal = 0;
+   const withRun = ledgerRows.map(r => {
+    runBal = Math.round((runBal + r.debit - r.credit) * 100) / 100;
+    return { ...r, _bal: runBal };
+   });
+   $id('amMwLiabTbody').innerHTML = withRun.length ? withRun.map(r => `<tr>
+     <td><input type="checkbox" class="am-mw-liab-chk" value="${r.type === 'stock' ? esc(r.id) : 'PAY:' + esc(r.bKey)}"></td>
+     <td style="white-space:nowrap">${esc(r.date || '—')}</td>
+     <td style="text-align:left;color:${r.type === 'payment' ? '#065f46' : '#0f172a'};font-weight:${r.type === 'payment' ? '700' : '600'}">${esc(r.particulars)}</td>
+     <td style="text-align:right;font-weight:${r.debit ? '700' : '400'};color:#0f172a">${r.debit ? fmtMoney(r.debit) : '—'}</td>
+     <td style="text-align:right;font-weight:${r.credit ? '700' : '400'};color:#166534">${r.credit ? fmtMoney(r.credit) : '—'}</td>
+     <td style="text-align:right;font-weight:900;color:${r._bal > 0 ? '#991b1b' : '#166534'}">${fmtMoney(r._bal)}</td>
+     <td style="white-space:nowrap">${r.type === 'stock'
+      ? `<button type="button" class="mj-btn mj-btn-sm" style="background:#6d28d9;color:#fff;border:none;margin-right:3px" data-ammw-liab-edit="${esc(r.id)}">Edit</button><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-liab-del="${esc(r.id)}">Del</button>`
+      : `<button type="button" class="mj-btn mj-btn-sm" style="background:#6d28d9;color:#fff;border:none;margin-right:3px" data-ammw-pay-edit="${esc(r.bKey)}">Edit</button><button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-pay-del="${esc(r.bKey)}">Del</button>`
+     }</td>
+    </tr>`).join('') : '<tr><td colspan="7" style="color:#64748b;padding:14px">No ledger entries for this vendor yet. Add stock above!</td></tr>';
+   const exactDebit = withRun.reduce((s, r) => s + Number(r.debit || 0), 0);
+   const exactCredit = withRun.reduce((s, r) => s + Number(r.credit || 0), 0);
+   const exactBal = Math.round((exactDebit - exactCredit) * 100) / 100;
+   if ($id('amMwLiabGrossTot')) $id('amMwLiabGrossTot').textContent = fmtMoney(exactDebit);
+   if ($id('amMwLiabPaidTot')) $id('amMwLiabPaidTot').textContent = fmtMoney(exactCredit);
+   if ($id('amMwLiabActiveTot')) $id('amMwLiabActiveTot').textContent = fmtMoney(exactBal);
+
+   const phw = $id('amMwDetPayHistWrap'), phl = $id('amMwDetPayHistList');
+   if (phw && phl) {
+    if (activeV.payments.length) {
+     phw.style.display = 'block';
+     phl.innerHTML = activeV.payments.slice().reverse().map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;background:#ecfdf5;border:1px solid #bbf7d0;padding:6px 10px;border-radius:8px">
+      <span><strong>${esc(p.date || '')}</strong> · ${esc(p.mode || 'Cash')}${p.note ? ' — ' + esc(p.note) : ''}${p.billItems ? ` <span style="color:#64748b">(${esc(p.billItems)})</span>` : ''}</span>
+      <span style="font-weight:900;color:#166534;white-space:nowrap">+${fmtMoney(p.amount)}</span>
+     </div>`).join('');
+    } else {
+     phw.style.display = 'none'; phl.innerHTML = '';
+    }
+   }
+  }
 
   // Bottom Card 3: Category-Wise Income & Expenditures (Auto-Calculated)
   const incCats = Object.entries(sum.incCatMap).sort((a, b) => b[1].amt - a[1].amt);
@@ -20829,39 +21368,154 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   if ($id('amMwSumCbClosing')) $id('amMwSumCbClosing').textContent = fmtMoney(sum.cbClosing);
 
   // Dues Table (Month-Wise)
-  const dq = ($id('amMwDuesSearch')?.value || '').trim().toLowerCase();
-  const dst = $id('amMwDuesStatusFilter')?.value || 'All';
-  const duesFiltered = sum.duesMonth.map((d, i) => ({ ...d, _sno: i + 1 })).filter(d => {
-   const st = dueStatus(Number(d.total || 0), Number(d.paid || 0)).label;
-   if (dst !== 'All' && st !== dst) return false;
-   if (dq && !`${d.name||''} ${d.phone||''} ${d.service||''}`.toLowerCase().includes(dq)) return false;
-   return true;
+  // Section 5: Customer-Wise Udhaar / Pending Dues Ledger
+  const allMonthsCustArr = readArr(MW_KEY);
+  const custMap = {};
+  const ensureC = (name, phone, address, savedKey, father) => {
+   const disp = (name || 'Unnamed Customer').trim();
+   const key = (savedKey || disp).toUpperCase();
+   if (!custMap[key]) custMap[key] = { key, name: disp, father: father || '', phone: phone || '', address: address || '', count: 0, total: 0, paid: 0, bal: 0, entries: [], payments: [] };
+   else {
+    if (father) custMap[key].father = father;
+    if (phone) custMap[key].phone = phone;
+    if (address) custMap[key].address = address;
+   }
+   return custMap[key];
+  };
+  (Array.isArray(allMonthsCustArr) ? allMonthsCustArr : []).forEach(m => {
+   if (m && Array.isArray(m.customers)) {
+    m.customers.forEach(c => ensureC(c.name, c.phone, c.address, c.key, c.father));
+   }
   });
-  $id('amMwDuesTbody').innerHTML = duesFiltered.length ? duesFiltered.map(d => {
+  sum.duesMonth.forEach(d => {
+   const c = ensureC(d.name, d.phone, d.address);
    const tf = Number(d.total || 0), pd = Number(d.paid || 0), pend = Math.max(0, tf - pd);
-   const st = dueStatus(tf, pd);
-   return `<tr>
-    <td><input type="checkbox" class="am-mw-dues-chk" value="${esc(d.id)}"></td>
-    <td>${d._sno}</td>
-    <td>${esc(dmy(d.date))}</td>
-    <td style="text-align:left;font-weight:700">${esc(d.name)}</td>
-    <td>${esc(d.phone || '—')}</td>
-    <td style="text-align:left">${esc(d.service || '')}</td>
-    <td style="font-weight:700">${fmtMoney(tf)}</td>
-    <td style="color:#166534;font-weight:700">${fmtMoney(pd)}</td>
-    <td style="color:${pend > 0 ? '#991b1b' : '#166534'};font-weight:700">${fmtMoney(pend)}</td>
-    <td><span class="mj-badge ${st.cls}">${st.label}</span></td>
-    <td style="white-space:nowrap">
-     ${pend > 0 ? `<button type="button" class="mj-btn mj-btn-sm mj-btn-primary" data-ammw-due-pay="${esc(d.id)}">+ Pay</button>` : ''}
-     <button type="button" class="mj-btn mj-btn-sm" data-ammw-due-edit="${esc(d.id)}">Edit</button>
-     <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-due-del="${esc(d.id)}">Del</button>
-    </td>
-   </tr>`;
-  }).join('') : '<tr><td colspan="11" style="color:#64748b;padding:14px">No customer dues recorded for this month.</td></tr>';
-  $id('amMwDuesTotFee').textContent = fmtMoney(sum.duesTotFee);
-  $id('amMwDuesTotPaid').textContent = fmtMoney(sum.duesTotPaid);
-  $id('amMwDuesTotPending').textContent = fmtMoney(sum.duesTotPending);
-  $id('amMwDuesTotCount').textContent = `${sum.duesMonth.length} Accounts`;
+   c.count += 1; c.total += tf; c.paid += pd; c.bal += pend;
+   c.entries.push({ ...d, _tf: tf, _pd: pd, _pend: pend });
+   if (Array.isArray(d.payments)) {
+    d.payments.forEach(p => c.payments.push({ ...p, billItems: d.service || '' }));
+   }
+  });
+  window._amMwCustMap = custMap;
+
+  if ($id('amMwUdhaarSummaryBadge')) {
+   const cCnt = Object.keys(custMap).length;
+   $id('amMwUdhaarSummaryBadge').textContent = `${cCnt} ${cCnt === 1 ? 'Customer' : 'Customers'} · Total: ${fmtMoney(sum.duesTotFee)} · Received: ${fmtMoney(sum.duesTotPaid)} · Pending: ${fmtMoney(sum.duesTotPending)}`;
+  }
+
+  const cUi = window._amMwCustView || 'list';
+  const selCKey = window._amMwSelectedCustKey || '';
+  const showCView = (el, on) => { if (!el) return; el.classList.toggle('hidden', !on); el.style.display = on ? 'block' : 'none'; };
+  showCView($id('amMwCustListView'), cUi === 'list');
+  showCView($id('amMwAddCustView'), cUi === 'add');
+  showCView($id('amMwCustDetailView'), cUi === 'detail' && !!custMap[selCKey]);
+
+  const ctList = $id('amMwCustTabListBtn'), ctAdd = $id('amMwCustTabAddBtn');
+  if (ctList && ctAdd) {
+   if (cUi === 'add') {
+    ctAdd.style.background = 'linear-gradient(135deg,#059669,#7c3aed)'; ctAdd.style.color = '#fff'; ctAdd.style.border = 'none';
+    ctList.style.background = '#f1f5f9'; ctList.style.color = '#334155'; ctList.style.border = '1px solid #cbd5e1';
+   } else {
+    ctList.style.background = 'linear-gradient(135deg,#059669,#7c3aed)'; ctList.style.color = '#fff'; ctList.style.border = 'none';
+    ctAdd.style.background = '#f1f5f9'; ctAdd.style.color = '#334155'; ctAdd.style.border = '1px solid #cbd5e1';
+   }
+  }
+
+  const cq = ($id('amMwDuesSearch')?.value || '').trim().toLowerCase();
+  const cStF = $id('amMwDuesStatusFilter')?.value || 'All';
+  const custKeys = Object.keys(custMap).filter(k => {
+   const c = custMap[k];
+   if (cStF === 'Pending' && c.bal <= 0) return false;
+   if (cStF === 'Settled' && c.bal > 0) return false;
+   if (cq && !`${c.name} ${c.father} ${c.phone} ${c.address}`.toLowerCase().includes(cq)) return false;
+   return true;
+  }).sort((a, b) => custMap[b].bal - custMap[a].bal || custMap[a].name.localeCompare(custMap[b].name));
+
+  const cGrid = $id('amMwCustGrid');
+  if (cGrid) {
+   cGrid.innerHTML = custKeys.length ? custKeys.map(k => {
+    const c = custMap[k];
+    const settled = c.bal <= 0;
+    const stTxt = c.count === 0 ? 'No Udhaar' : (settled ? 'Settled ✓' : 'Pending Due');
+    const stBg = c.count === 0 ? '#f1f5f9' : (settled ? '#dcfce7' : '#fee2e2');
+    const stCol = c.count === 0 ? '#475569' : (settled ? '#166534' : '#991b1b');
+    return `<div data-ammw-open-cust="${esc(k)}" style="cursor:pointer;background:#fff;border:1.5px solid ${settled ? '#cbd5e1' : '#fecaca'};border-top:4px solid ${settled ? '#059669' : '#d97706'};border-radius:12px;padding:12px 14px;box-shadow:0 3px 10px rgba(15,23,42,.05);transition:transform .12s">
+     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+      <div style="font-weight:900;font-size:14px;color:#0f172a;line-height:1.25">${esc(c.name)}</div>
+      <span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:${stBg};color:${stCol};white-space:nowrap">${stTxt}</span>
+     </div>
+     <div style="font-size:11.5px;color:#64748b;margin-bottom:8px;line-height:1.45">
+      ${c.father ? `<div style="font-weight:700;color:#065f46">👤 ${esc(c.father)}</div>` : ''}
+      ${c.phone ? `📞 ${esc(c.phone)}` : '<span style="opacity:.6">No phone</span>'}
+      ${c.address ? ` · 📍 ${esc(c.address)}` : ''}
+     </div>
+     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 8px;text-align:center">
+      <div><div style="font-size:9.5px;font-weight:700;color:#64748b">TOTAL</div><div style="font-size:12px;font-weight:800;color:#0f172a">${fmtMoney(c.total)}</div></div>
+      <div><div style="font-size:9.5px;font-weight:700;color:#15803d">RCVD</div><div style="font-size:12px;font-weight:800;color:#166534">${fmtMoney(c.paid)}</div></div>
+      <div><div style="font-size:9.5px;font-weight:700;color:#b91c1c">BAL</div><div style="font-size:12px;font-weight:900;color:${settled ? '#166534' : '#991b1b'}">${fmtMoney(c.bal)}</div></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;font-weight:700;color:#047857">
+      <span>${c.count} udhaar ${c.count === 1 ? 'entry' : 'entries'}</span>
+      <span>Open Khata →</span>
+     </div>
+    </div>`;
+   }).join('') : `<div style="grid-column:1/-1;text-align:center;padding:24px 16px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;color:#475569">
+    <div style="font-size:14px;font-weight:800;margin-bottom:4px">No customers found</div>
+    <div style="font-size:12px">Click <strong>➕ Add Customer</strong> above to start tracking customer udhaar.</div>
+   </div>`;
+  }
+
+  const activeC = custMap[selCKey];
+  if (cUi === 'detail' && activeC) {
+   if ($id('amMwCustDetName')) $id('amMwCustDetName').textContent = activeC.name;
+   if ($id('amMwCustDetFather')) $id('amMwCustDetFather').textContent = activeC.father ? `👤 ${activeC.father}` : '👤 Father/Guardian not added';
+   if ($id('amMwCustDetPhone')) $id('amMwCustDetPhone').textContent = activeC.phone ? `📞 ${activeC.phone}` : '📞 No mobile added';
+   if ($id('amMwCustDetAddr')) $id('amMwCustDetAddr').textContent = activeC.address ? `📍 ${activeC.address}` : '📍 No address added';
+   if ($id('amMwDuesName')) $id('amMwDuesName').value = activeC.name;
+   if ($id('amMwDuesPhone')) $id('amMwDuesPhone').value = activeC.phone || '';
+   if ($id('amMwCustDetCnt')) $id('amMwCustDetCnt').textContent = String(activeC.count);
+   if ($id('amMwCustDetTot')) $id('amMwCustDetTot').textContent = fmtMoney(activeC.total);
+   if ($id('amMwCustDetPaid')) $id('amMwCustDetPaid').textContent = fmtMoney(activeC.paid);
+   if ($id('amMwCustDetBal')) {
+    $id('amMwCustDetBal').textContent = fmtMoney(activeC.bal);
+    $id('amMwCustDetBal').style.color = activeC.bal > 0 ? '#991b1b' : '#166534';
+   }
+   const cpBtn = $id('amMwCustPayBtn');
+   if (cpBtn) { cpBtn.disabled = activeC.bal <= 0; cpBtn.style.opacity = activeC.bal <= 0 ? '0.5' : '1'; }
+
+   $id('amMwDuesTbody').innerHTML = activeC.entries.length ? activeC.entries.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((d, idx) => {
+    const st = dueStatus(d._tf, d._pd);
+    return `<tr>
+     <td><input type="checkbox" class="am-mw-dues-chk" value="${esc(d.id)}"></td>
+     <td>${idx + 1}</td>
+     <td style="white-space:nowrap">${esc(dmy(d.date))}</td>
+     <td style="text-align:left;font-weight:600">${esc(d.service || '—')}</td>
+     <td style="font-weight:700">${fmtMoney(d._tf)}</td>
+     <td style="color:#166534;font-weight:700">${fmtMoney(d._pd)}</td>
+     <td style="color:${d._pend > 0 ? '#991b1b' : '#166534'};font-weight:800">${fmtMoney(d._pend)}</td>
+     <td><span class="mj-badge ${st.cls}">${st.label}</span></td>
+     <td style="white-space:nowrap">
+      <button type="button" class="mj-btn mj-btn-sm" style="background:#6d28d9;color:#fff;border:none;margin-right:3px" data-ammw-due-edit="${esc(d.id)}">Edit</button>
+      <button type="button" class="mj-btn mj-btn-sm mj-btn-danger" data-ammw-due-del="${esc(d.id)}">Del</button>
+     </td>
+    </tr>`;
+   }).join('') : '<tr><td colspan="9" style="color:#64748b;padding:14px">No udhaar entries for this customer yet.</td></tr>';
+   $id('amMwDuesTotFee').textContent = fmtMoney(activeC.total);
+   $id('amMwDuesTotPaid').textContent = fmtMoney(activeC.paid);
+   $id('amMwDuesTotPending').textContent = fmtMoney(activeC.bal);
+   $id('amMwDuesTotCount').textContent = `${activeC.count} Entries`;
+
+   const chw = $id('amMwCustPayHistWrap'), chl = $id('amMwCustPayHistList');
+   if (chw && chl) {
+    if (activeC.payments.length) {
+     chw.style.display = 'block';
+     chl.innerHTML = activeC.payments.slice().reverse().map(p => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;background:#ecfdf5;border:1px solid #bbf7d0;padding:6px 10px;border-radius:8px">
+      <span><strong>${esc(p.date || '')}</strong> · ${esc(p.mode || 'Cash')}${p.note ? ' — ' + esc(p.note) : ''}${p.billItems ? ` <span style="color:#64748b">(${esc(p.billItems)})</span>` : ''}</span>
+      <span style="font-weight:900;color:#166534;white-space:nowrap">+${fmtMoney(p.amount)}</span>
+     </div>`).join('');
+    } else { chw.style.display = 'none'; chl.innerHTML = ''; }
+   }
+  }
 
   renderPills();
   amMwUpdateAllSelCounts();
@@ -21083,129 +21737,781 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   });
  });
 
- // Liabilities CRUD
+ // Liabilities & Vendor-Wise Khata CRUD
+ const updateLiabBalPreview = () => {
+  const t = Number($id('amMwLiabAmt')?.value || 0);
+  const p = Number($id('amMwLiabPaid')?.value || 0);
+  if ($id('amMwLiabBalPreview')) $id('amMwLiabBalPreview').value = Math.max(0, t - p).toFixed(2);
+ };
+ $id('amMwLiabAmt')?.addEventListener('input', updateLiabBalPreview);
+ $id('amMwLiabPaid')?.addEventListener('input', updateLiabBalPreview);
+
+ const resetLiabForm = () => {
+  if ($id('amMwLiabEditId')) $id('amMwLiabEditId').value = '';
+  if ($id('amMwLiabItems')) $id('amMwLiabItems').value = '';
+  if ($id('amMwLiabAmt')) $id('amMwLiabAmt').value = '';
+  if ($id('amMwLiabPaid')) $id('amMwLiabPaid').value = '0';
+  if ($id('amMwLiabBalPreview')) $id('amMwLiabBalPreview').value = '0';
+  if ($id('amMwLiabDate')) $id('amMwLiabDate').value = new Date().toISOString().slice(0, 10);
+  if ($id('amMwLiabSaveBtn')) $id('amMwLiabSaveBtn').textContent = '+ Add Stock';
+  $id('amMwLiabCancelBtn')?.classList.add('hidden');
+ };
+ const resetVendorForm = () => {
+  if ($id('amMwVendorEditKey')) $id('amMwVendorEditKey').value = '';
+  if ($id('amMwVName')) $id('amMwVName').value = '';
+  if ($id('amMwVOwner')) $id('amMwVOwner').value = '';
+  if ($id('amMwVPhone')) $id('amMwVPhone').value = '';
+  if ($id('amMwVAddress')) $id('amMwVAddress').value = '';
+  if ($id('amMwVendorFormTitle')) $id('amMwVendorFormTitle').textContent = '➕ Add New Vendor / Shop';
+  if ($id('amMwVendorSaveBtn')) $id('amMwVendorSaveBtn').textContent = '💾 Save Vendor';
+ };
+ if ($id('amMwLiabDate') && !$id('amMwLiabDate').value) $id('amMwLiabDate').value = new Date().toISOString().slice(0, 10);
+
+ // Top View Switcher Buttons
+ $id('amMwTabVendorsBtn')?.addEventListener('click', () => { window._amMwLiabView = 'list'; renderAll(); });
+ $id('amMwTabAddVendorBtn')?.addEventListener('click', () => { resetVendorForm(); window._amMwLiabView = 'add'; renderAll(); setTimeout(() => $id('amMwVName')?.focus(), 40); });
+ $id('amMwVendorFormBackBtn')?.addEventListener('click', () => { window._amMwLiabView = 'list'; renderAll(); });
+ $id('amMwVendorCancelBtn')?.addEventListener('click', () => {
+  window._amMwLiabView = window._amMwSelectedVendorKey ? 'detail' : 'list';
+  renderAll();
+ });
+ $id('amMwDetailBackBtn')?.addEventListener('click', () => { window._amMwLiabView = 'list'; window._amMwSelectedVendorKey = ''; resetLiabForm(); renderAll(); });
+ $id('amMwLiabSearch')?.addEventListener('input', () => renderAll());
+ $id('amMwLiabCancelBtn')?.addEventListener('click', resetLiabForm);
+
+ // Save / Update Vendor Profile
+ $id('amMwVendorForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = ($id('amMwVName')?.value || '').trim();
+  if (!name) return;
+  const owner = ($id('amMwVOwner')?.value || '').trim();
+  const phone = ($id('amMwVPhone')?.value || '').replace(/\D/g, '').slice(0, 10);
+  if (phone && phone.length !== 10) { alert('Please enter a valid 10-digit mobile number.'); $id('amMwVPhone')?.focus(); return; }
+  const address = ($id('amMwVAddress')?.value || '').trim();
+  const editKey = ($id('amMwVendorEditKey')?.value || '').trim().toUpperCase();
+  const newKey = name.toUpperCase();
+
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.vendors = Array.isArray(rec.vendors) ? rec.vendors : [];
+  rec.liabilities = Array.isArray(rec.liabilities) ? rec.liabilities : [];
+
+  const existingIdx = rec.vendors.findIndex(v => (v.key || v.name || '').toUpperCase() === (editKey || newKey));
+  const vObj = { key: newKey, name, owner, phone, address };
+  if (existingIdx >= 0) rec.vendors[existingIdx] = vObj;
+  else rec.vendors.push(vObj);
+
+  // If renaming vendor, rename matching entries in current month
+  if (editKey && editKey !== newKey) {
+   rec.liabilities.forEach(l => {
+    if ((l.name || '').trim().toUpperCase() === editKey) l.name = name;
+   });
+  }
+  saveMonthMeta(rec);
+  window._amMwSelectedVendorKey = newKey;
+  window._amMwLiabView = 'detail';
+  resetVendorForm();
+  resetLiabForm();
+  renderAll();
+ });
+
+ // Open Vendor Detail on Card Click
+ $id('amMwLiabVendorGrid')?.addEventListener('click', e => {
+  const card = e.target.closest('[data-ammw-open-vendor]');
+  if (!card) return;
+  window._amMwSelectedVendorKey = card.dataset.ammwOpenVendor || '';
+  window._amMwLiabView = 'detail';
+  resetLiabForm();
+  renderAll();
+ });
+
+ // Vendor Detail Header Actions
+ $id('amMwDetailAddStockBtn')?.addEventListener('click', () => {
+  resetLiabForm();
+  $id('amMwLiabForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => $id('amMwLiabItems')?.focus(), 160);
+ });
+ $id('amMwDetailEditVendorBtn')?.addEventListener('click', () => {
+  const v = (window._amMwVendorMap || {})[window._amMwSelectedVendorKey];
+  if (!v) return;
+  $id('amMwVendorEditKey').value = v.key;
+  $id('amMwVName').value = v.name || '';
+  if ($id('amMwVOwner')) $id('amMwVOwner').value = v.owner || '';
+  $id('amMwVPhone').value = v.phone || '';
+  $id('amMwVAddress').value = v.address || '';
+  if ($id('amMwVendorFormTitle')) $id('amMwVendorFormTitle').textContent = '✏️ Edit Vendor Info';
+  if ($id('amMwVendorSaveBtn')) $id('amMwVendorSaveBtn').textContent = '💾 Update Vendor';
+  window._amMwLiabView = 'add';
+  renderAll();
+ });
+ $id('amMwDetailDelVendorBtn')?.addEventListener('click', () => {
+  const vKey = window._amMwSelectedVendorKey;
+  const v = (window._amMwVendorMap || {})[vKey];
+  if (!v) return;
+  const doDelete = () => {
+   const rec = getOrCreateMonthMeta(activeMonth, true);
+   rec.vendors = (rec.vendors || []).filter(x => (x.key || x.name || '').toUpperCase() !== vKey);
+   rec.liabilities = (rec.liabilities || []).filter(x => (x.name || '').trim().toUpperCase() !== vKey);
+   saveMonthMeta(rec);
+   window._amMwSelectedVendorKey = '';
+   window._amMwLiabView = 'list';
+   renderAll();
+  };
+  if (typeof window.dbmsProConfirm === 'function') {
+   window.dbmsProConfirm({
+    title: 'Delete Vendor & All Stock?',
+    message: `Delete "${v.name}" and all ${v.count} stock ${v.count === 1 ? 'bill' : 'bills'} in this month?`,
+    confirmText: 'Delete Permanently',
+    danger: true
+   }).then(ok => { if (ok) doDelete(); });
+  } else if (confirm(`Delete vendor "${v.name}" and all its stock entries?`)) {
+   doDelete();
+  }
+ });
+ $id('amMwDetailPayVendorBtn')?.addEventListener('click', () => {
+  const v = (window._amMwVendorMap || {})[window._amMwSelectedVendorKey];
+  if (v && v.bal > 0 && typeof window._openAmVendorPayModal === 'function') window._openAmVendorPayModal(v);
+ });
+ $id('amMwDetailPdfBtn')?.addEventListener('click', () => {
+  const v = (window._amMwVendorMap || {})[window._amMwSelectedVendorKey];
+  if (!v) return;
+  const ledgerRows = [];
+  const payBatchMap = {};
+  v.entries.forEach(l => {
+   ledgerRows.push({
+    date: l.date || '', sortKey: (l.date || '') + '_0_' + String(l.id || ''),
+    particulars: `Stock Purchase${l.items ? ' — ' + l.items : ''}`,
+    debit: Number(l._total || 0), credit: 0
+   });
+   const pays = Array.isArray(l.payments) ? l.payments : [];
+   if (pays.length) {
+    pays.forEach((p, pi) => {
+     const pAmt = Number(p.amount || 0);
+     if (pAmt <= 0) return;
+     const pDt = p.date || l.date || '';
+     const pMode = p.mode || 'Cash';
+     const pNote = (p.note || '').trim();
+     const bKey = p.batchId || `${pDt}|${pMode}|${pNote}`;
+     if (!payBatchMap[bKey]) {
+      payBatchMap[bKey] = {
+       date: pDt, sortKey: pDt + '_1_' + String(p.batchId || (l.id + '_' + pi)),
+       particulars: `${pMode} Payment${pNote ? ' — ' + pNote : ''}`,
+       debit: 0, credit: 0
+      };
+      ledgerRows.push(payBatchMap[bKey]);
+     }
+     payBatchMap[bKey].credit = Math.round((payBatchMap[bKey].credit + pAmt) * 100) / 100;
+    });
+   } else if (Number(l._paid || 0) > 0) {
+    ledgerRows.push({
+     date: l.date || '', sortKey: (l.date || '') + '_1_' + String(l.id || ''),
+     particulars: 'Payment', debit: 0, credit: Number(l._paid || 0)
+    });
+   }
+  });
+  ledgerRows.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  let rb = 0;
+  const rows = ledgerRows.map(r => {
+   rb = Math.round((rb + r.debit - r.credit) * 100) / 100;
+   return `<tr>
+    <td style="white-space:nowrap">${esc(r.date || '—')}</td>
+    <td style="font-weight:${r.credit ? '700' : '600'};color:${r.credit ? '#065f46' : '#0f172a'}">${esc(r.particulars)}</td>
+    <td style="text-align:right;font-weight:${r.debit ? '700' : '400'}">${r.debit ? fmtMoney(r.debit) : '—'}</td>
+    <td style="text-align:right;font-weight:${r.credit ? '700' : '400'};color:#166534">${r.credit ? fmtMoney(r.credit) : '—'}</td>
+    <td style="text-align:right;font-weight:900;color:${rb > 0 ? '#991b1b' : '#166534'}">${fmtMoney(rb)}</td>
+   </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:#64748b">No entries</td></tr>';
+  const ts = new Date().toLocaleString('en-IN');
+  const w = window.open('', '_blank', 'width=920,height=740');
+  if (!w) { alert('Please allow popups to export report.'); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(v.name)} - Liability Ledger Report</title>
+  <style>
+   body{font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;margin:0;padding:24px;background:#f8fafc}
+   .bill{max-width:840px;margin:0 auto;background:#fff;border:2px solid #0f172a;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.12)}
+   .hdr{background:linear-gradient(135deg,#064e3b,#4c1d95);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start}
+   .hdr h1{margin:0;font-size:21px;letter-spacing:.3px}.hdr p{margin:4px 0 0;font-size:12px;opacity:.92}
+   .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 24px;background:#f8fafc;border-bottom:1.5px solid #cbd5e1}
+   .kpi{border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;text-align:center;background:#fff}
+   .kpi small{display:block;font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px}.kpi strong{font-size:20px;display:block;margin-top:3px}
+   .info{display:flex;justify-content:space-between;gap:16px;padding:12px 24px;border-bottom:1px solid #e2e8f0;font-size:12.5px}
+   .sec{padding:10px 24px 16px}.sec h3{margin:6px 0 8px;font-size:13px;text-transform:uppercase;color:#4c1d95;border-bottom:2px solid #ddd6fe;padding-bottom:4px;letter-spacing:.4px}
+   table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{border:1px solid #cbd5e1;padding:8px 10px}th{background:#0f172a;color:#fff;font-size:11px;text-transform:uppercase}
+   tfoot td{background:#f1f5f9;font-weight:800}
+   .note{margin:10px 24px 4px;font-size:11.5px;color:#334155}
+   .digisig{margin:14px 24px 20px;padding:12px 16px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#065f46}
+   .digisig strong{font-size:12.5px;display:block}
+   .noprint{text-align:center;margin:14px 0}@media print{.noprint{display:none}body{padding:0;background:#fff}.bill{border:1.5px solid #000;border-radius:0;box-shadow:none}}
+  </style></head><body>
+  <div class="noprint"><button onclick="window.print()" style="padding:10px 24px;font-size:14px;font-weight:800;background:linear-gradient(135deg,#059669,#4c1d95);color:#fff;border:none;border-radius:9px;cursor:pointer">🖨️ Print / Save Report as PDF</button></div>
+  <div class="bill">
+   <div class="hdr">
+    <div><h1>${esc(v.name)}</h1><p>${v.owner ? 'Prop: ' + esc(v.owner) + ' · ' : ''}Liability Ledger Report</p></div>
+    <div style="text-align:right;font-size:12px"><strong>CSC Hafrada · Kupwara</strong><br>Report Month: ${esc(activeMonth)}<br>Generated: ${ts}</div>
+   </div>
+   <div class="kpis">
+    <div class="kpi" style="border-color:#93c5fd;background:#eff6ff"><small style="color:#1d4ed8">Total Debit (Stock)</small><strong style="color:#1e3a8a">${fmtMoney(v.total)}</strong></div>
+    <div class="kpi" style="border-color:#86efac;background:#ecfdf5"><small style="color:#15803d">Total Credit (Paid)</small><strong style="color:#166534">${fmtMoney(v.paid)}</strong></div>
+    <div class="kpi" style="border-color:${v.bal > 0 ? '#fca5a5' : '#86efac'};background:${v.bal > 0 ? '#fef2f2' : '#ecfdf5'}"><small style="color:${v.bal > 0 ? '#b91c1c' : '#15803d'}">Net Balance</small><strong style="color:${v.bal > 0 ? '#991b1b' : '#166534'}">${fmtMoney(v.bal)}</strong></div>
+   </div>
+   <div class="info">
+    <div><strong>Vendor / Shop:</strong> ${esc(v.name)}<br><strong>Proprietor / Owner:</strong> ${esc(v.owner || '—')}</div>
+    <div style="text-align:right"><strong>Mobile:</strong> ${esc(v.phone || '—')}<br><strong>Address:</strong> ${esc(v.address || '—')}</div>
+   </div>
+   <div class="sec">
+    <h3>Liability Ledger</h3>
+    <table><thead><tr><th>Date</th><th style="text-align:left">Particulars</th><th style="text-align:right">Debit</th><th style="text-align:right">Credit</th><th style="text-align:right">Balance</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="2" style="text-align:right">TOTAL</td><td style="text-align:right">${fmtMoney(v.total)}</td><td style="text-align:right;color:#166534">${fmtMoney(v.paid)}</td><td style="text-align:right;color:${v.bal > 0 ? '#991b1b' : '#166534'}">${fmtMoney(v.bal)}</td></tr></tfoot></table>
+   </div>
+   <div class="note"><strong>Accounting logic:</strong> Debit increases the payable liability (Stock Purchase), and Credit reduces it (Cash / UPI / Bank Payment).</div>
+   <div class="digisig">
+    <div><strong>✓ Digitally Signed &amp; Computer Generated</strong><span>Issued electronically by CSC Hafrada · Kupwara (Database Management System 2.0)</span></div>
+    <div style="text-align:right"><strong>Verified Report</strong><span>${ts}</span></div>
+   </div>
+  </div></body></html>`);
+  w.document.close();
+ });
+
+ // Stock Entry Submit (Add / Update) inside Vendor Detail
  $id('amMwLiabForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const rec = getOrCreateMonthMeta(activeMonth, true);
   rec.liabilities = rec.liabilities || [];
-  rec.liabilities.push({
-   id: Date.now(),
-   name: $id('amMwLiabName').value.trim(),
-   amount: Number($id('amMwLiabAmt').value || 0),
-   status: $id('amMwLiabStatus').value || 'Pending'
-  });
+  const editId = ($id('amMwLiabEditId')?.value || '').trim();
+  const vObj = (window._amMwVendorMap || {})[window._amMwSelectedVendorKey];
+  const name = (vObj ? vObj.name : ($id('amMwLiabName')?.value || '')).trim();
+  if (!name) return;
+  const date = $id('amMwLiabDate')?.value || new Date().toISOString().slice(0, 10);
+  const items = ($id('amMwLiabItems')?.value || '').trim();
+  const total = Math.max(0, Number($id('amMwLiabAmt').value || 0));
+  const paid = Math.max(0, Number($id('amMwLiabPaid')?.value || 0));
+  const balance = Math.max(0, total - paid);
+  const status = balance <= 0 ? 'Settled' : (paid > 0 ? 'Partial' : 'Pending');
+  const payload = { name, date, items, total, amount: total, paid, balance, status };
+  if (editId) {
+   const idx = rec.liabilities.findIndex(x => String(x.id) === String(editId));
+   if (idx >= 0) rec.liabilities[idx] = { ...rec.liabilities[idx], ...payload };
+  } else {
+   const newEntry = { id: Date.now(), ...payload, payments: paid > 0 ? [{ date, amount: paid, mode: 'Cash', note: 'Initial payment at purchase' }] : [] };
+   rec.liabilities.push(newEntry);
+  }
   saveMonthMeta(rec);
-  $id('amMwLiabName').value = ''; $id('amMwLiabAmt').value = '';
+  resetLiabForm();
   renderAll();
  });
+
+ // Helper: extract unique payment batches for a vendor and re-allocate cleanly FIFO
+ window._amGetVendorPayBatches = (rec, vKey) => {
+  const map = {};
+  const list = [];
+  (rec.liabilities || []).filter(x => (x.name || '').trim().toUpperCase() === vKey).forEach(l => {
+   const pays = Array.isArray(l.payments) ? l.payments : [];
+   if (pays.length) {
+    pays.forEach(p => {
+     const pAmt = Number(p.amount || 0);
+     if (pAmt <= 0) return;
+     const pDt = p.date || l.date || '';
+     const pMode = p.mode || 'Cash';
+     const pNote = (p.note || '').trim();
+     const bKey = p.batchId || `${pDt}|${pMode}|${pNote}`;
+     if (!map[bKey]) {
+      map[bKey] = { batchId: p.batchId || ('PAY-' + Date.now() + '-' + list.length), bKey, date: pDt, mode: pMode, note: pNote, amount: 0 };
+      list.push(map[bKey]);
+     }
+     map[bKey].amount = Math.round((map[bKey].amount + pAmt) * 100) / 100;
+    });
+   } else if (Number(l.paid || 0) > 0) {
+    const legKey = `LEGACY_${l.id}`;
+    const b = { batchId: legKey, bKey: legKey, date: l.date || '', mode: 'Cash', note: '', amount: Number(l.paid || 0) };
+    map[legKey] = b; list.push(b);
+   }
+  });
+  return list.sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.batchId).localeCompare(String(b.batchId)));
+ };
+ window._amRebuildVendorFifo = (rec, vKey, batches) => {
+  const bills = (rec.liabilities || [])
+   .filter(x => (x.name || '').trim().toUpperCase() === vKey)
+   .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+  bills.forEach(l => {
+   const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+   l.total = tot; l.amount = tot; l.paid = 0; l.balance = tot; l.status = 'Pending'; l.payments = [];
+  });
+  batches.forEach(b => {
+   let rem = Number(b.amount || 0);
+   if (rem <= 0) return;
+   bills.forEach(l => {
+    if (rem <= 0) return;
+    const bBal = Math.max(0, l.total - l.paid);
+    if (bBal <= 0) return;
+    const alloc = Math.min(rem, bBal);
+    l.paid = Math.round((l.paid + alloc) * 100) / 100;
+    l.balance = Math.max(0, Math.round((l.total - l.paid) * 100) / 100);
+    l.status = l.balance <= 0 ? 'Settled' : 'Partial';
+    l.payments.push({ batchId: b.batchId || b.bKey, date: b.date, amount: alloc, mode: b.mode || 'Cash', note: b.note || '' });
+    rem = Math.round((rem - alloc) * 100) / 100;
+   });
+  });
+ };
+
+ // Liability Ledger Row Actions (Stock + Payment Edit/Delete)
  $id('amMwLiabTbody')?.addEventListener('click', e => {
-  const tg = e.target.closest('[data-ammw-liab-toggle]'), dl = e.target.closest('[data-ammw-liab-del]');
+  const tg = e.target.closest('[data-ammw-liab-toggle]');
+  const py = e.target.closest('[data-ammw-liab-pay]');
+  const ed = e.target.closest('[data-ammw-liab-edit]');
+  const dl = e.target.closest('[data-ammw-liab-del]');
+  const pEd = e.target.closest('[data-ammw-pay-edit]');
+  const pDl = e.target.closest('[data-ammw-pay-del]');
   const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.liabilities = rec.liabilities || [];
+  if (pEd) {
+   const bKey = pEd.dataset.ammwPayEdit;
+   const vKey = window._amMwSelectedVendorKey;
+   const batches = window._amGetVendorPayBatches(rec, vKey);
+   const target = batches.find(x => x.bKey === bKey);
+   if (target && typeof window._openAmPayEditModal === 'function') {
+    const v = (window._amMwVendorMap || {})[vKey];
+    window._openAmPayEditModal(v, target);
+   }
+   return;
+  }
+  if (pDl) {
+   const bKey = pDl.dataset.ammwPayDel;
+   const vKey = window._amMwSelectedVendorKey;
+   const batches = window._amGetVendorPayBatches(rec, vKey);
+   const remaining = batches.filter(x => x.bKey !== bKey);
+   window._amRebuildVendorFifo(rec, vKey, remaining);
+   saveMonthMeta(rec); renderAll();
+   return;
+  }
   if (tg) {
-   const l = (rec.liabilities || []).find(x => String(x.id) === String(tg.dataset.ammwLiabToggle));
-   if (l) { l.status = l.status === 'Settled' ? 'Pending' : 'Settled'; saveMonthMeta(rec); renderAll(); }
+   const l = rec.liabilities.find(x => String(x.id) === String(tg.dataset.ammwLiabToggle));
+   if (l) {
+    const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+    const curBal = Math.max(0, tot - Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0)));
+    if (curBal > 0) { l.paid = tot; l.balance = 0; l.status = 'Settled'; }
+    else { l.paid = 0; l.balance = tot; l.status = 'Pending'; }
+    l.total = tot; l.amount = tot;
+    saveMonthMeta(rec); renderAll();
+   }
+  } else if (py) {
+   const l = rec.liabilities.find(x => String(x.id) === String(py.dataset.ammwLiabPay));
+   if (l && typeof window._openAmLiabPayModal === 'function') window._openAmLiabPayModal(l);
+  } else if (ed) {
+   const l = rec.liabilities.find(x => String(x.id) === String(ed.dataset.ammwLiabEdit));
+   if (l) {
+    const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+    const curPaid = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+    $id('amMwLiabEditId').value = l.id;
+    $id('amMwLiabDate').value = l.date || new Date().toISOString().slice(0, 10);
+    $id('amMwLiabItems').value = l.items || '';
+    $id('amMwLiabAmt').value = tot;
+    $id('amMwLiabPaid').value = curPaid;
+    updateLiabBalPreview();
+    if ($id('amMwLiabSaveBtn')) $id('amMwLiabSaveBtn').textContent = '💾 Update';
+    $id('amMwLiabCancelBtn')?.classList.remove('hidden');
+    $id('amMwLiabForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+   }
   } else if (dl) {
-   rec.liabilities = (rec.liabilities || []).filter(x => String(x.id) !== String(dl.dataset.ammwLiabDel));
+   rec.liabilities = rec.liabilities.filter(x => String(x.id) !== String(dl.dataset.ammwLiabDel));
    saveMonthMeta(rec); renderAll();
   }
  });
 
- // Dues CRUD
+ // Advanced Payment Modal wiring (Supports single bill AND whole-vendor FIFO payment)
+ (function wireAmLiabPayModal() {
+  const modal = $id('amMwLiabPayModal');
+  if (!modal) return;
+  let curBal = 0;
+  let payModeType = 'bill'; // 'bill' | 'vendor'
+  let targetVendorKey = '';
+  const closeModal = () => { modal.style.display = 'none'; modal.classList.add('hidden'); };
+  const updateAfterNote = () => {
+   const amt = Number($id('amPayAmount').value || 0);
+   const noteEl = $id('amPayAfterNote');
+   if (!noteEl) return;
+   if (isNaN(amt) || amt <= 0) { noteEl.textContent = ''; return; }
+   if (amt > curBal) {
+    noteEl.style.color = '#b91c1c';
+    noteEl.textContent = `⚠ Max payable is ${fmtMoney(curBal)} (remaining due)`;
+   } else {
+    const left = Math.max(0, curBal - amt);
+    if (left <= 0.009) {
+     noteEl.style.color = '#059669';
+     noteEl.textContent = '✓ This will mark the account as Fully Settled!';
+    } else {
+     noteEl.style.color = '#6d28d9';
+     noteEl.textContent = `After this payment: Remaining Due ${fmtMoney(left)}`;
+    }
+   }
+  };
+  const openShared = ({ title, itemsText, tot, paid, bal, hist, idVal, mode, vKey }) => {
+   payModeType = mode; targetVendorKey = vKey || ''; curBal = bal;
+   $id('amPayLiabId').value = idVal || '';
+   $id('amPayVendorName').textContent = title;
+   const iw = $id('amPayItemsWrap');
+   if (itemsText) { iw.style.display = 'block'; $id('amPayItemsText').textContent = itemsText; }
+   else { iw.style.display = 'none'; }
+   $id('amPayTotalBill').textContent = fmtMoney(tot);
+   $id('amPayAlreadyPaid').textContent = fmtMoney(paid);
+   $id('amPayRemDue').textContent = fmtMoney(bal);
+   $id('amPayAmount').value = bal > 0 ? bal : '';
+   $id('amPayAmount').max = bal > 0 ? bal : '';
+   $id('amPayDate').value = new Date().toISOString().slice(0, 10);
+   $id('amPayNote').value = '';
+   const hw = $id('amPayHistWrap'), hl = $id('amPayHistList');
+   if (hist && hist.length) {
+    hw.style.display = 'block';
+    hl.innerHTML = hist.slice(-8).reverse().map(p => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px 8px;border-radius:7px">
+     <span><strong>${esc(p.date || '')}</strong> · ${esc(p.mode || 'Cash')}${p.note ? ' — ' + esc(p.note) : ''}</span>
+     <span style="font-weight:800;color:#166534">+${fmtMoney(p.amount)}</span>
+    </div>`).join('');
+   } else { hw.style.display = 'none'; hl.innerHTML = ''; }
+   updateAfterNote();
+   modal.classList.remove('hidden'); modal.style.display = 'flex';
+   setTimeout(() => { $id('amPayAmount').focus(); $id('amPayAmount').select(); }, 40);
+  };
+  window._openAmLiabPayModal = (l) => {
+   const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+   const curPaid = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+   openShared({ title: l.name || 'Vendor', itemsText: l.items || '', tot, paid: curPaid, bal: Math.max(0, tot - curPaid), hist: l.payments || [], idVal: l.id, mode: 'bill' });
+  };
+  window._openAmVendorPayModal = (v) => {
+   openShared({ title: `${v.name} (All Unpaid Bills)`, itemsText: `${v.count} stock ${v.count === 1 ? 'bill' : 'bills'} — auto-adjusts oldest bill first`, tot: v.total, paid: v.paid, bal: v.bal, hist: v.payments || [], idVal: '', mode: 'vendor', vKey: v.key });
+  };
+  window._openAmPayEditModal = (v, batch) => {
+   const maxAllowed = Math.round(((v ? v.bal : 0) + Number(batch.amount || 0)) * 100) / 100;
+   openShared({
+    title: `Edit Payment — ${v ? v.name : 'Vendor'}`,
+    itemsText: `Editing ${batch.mode || 'Cash'} payment (${batch.date || ''})`,
+    tot: v ? v.total : batch.amount,
+    paid: Math.max(0, (v ? v.paid : batch.amount) - Number(batch.amount || 0)),
+    bal: maxAllowed,
+    hist: [],
+    idVal: batch.bKey,
+    mode: 'pay_edit',
+    vKey: v ? v.key : ''
+   });
+   $id('amPayAmount').value = batch.amount;
+   $id('amPayDate').value = batch.date || new Date().toISOString().slice(0, 10);
+   $id('amPayMode').value = batch.mode || 'Cash';
+   $id('amPayNote').value = batch.note || '';
+   updateAfterNote();
+  };
+  window._openAmCustPayModal = (c) => {
+   openShared({ title: `${c.name} (Receive Udhaar Payment)`, itemsText: `${c.count} udhaar ${c.count === 1 ? 'entry' : 'entries'} — auto-adjusts oldest entry first`, tot: c.total, paid: c.paid, bal: c.bal, hist: c.payments || [], idVal: '', mode: 'customer', vKey: c.key });
+  };
+  $id('amPayCloseBtn')?.addEventListener('click', closeModal);
+  $id('amPayCancelBtn')?.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.style.display === 'flex') closeModal(); });
+  $id('amPayAmount')?.addEventListener('input', updateAfterNote);
+  modal.querySelectorAll('.am-pay-chip').forEach(btn => {
+   btn.addEventListener('click', () => {
+    const pct = Number(btn.dataset.pct || 1);
+    $id('amPayAmount').value = Math.round(curBal * pct * 100) / 100;
+    updateAfterNote(); $id('amPayAmount').focus();
+   });
+  });
+  $id('amPayForm')?.addEventListener('submit', e => {
+   e.preventDefault();
+   const addAmt = Number($id('amPayAmount').value || 0);
+   if (isNaN(addAmt) || addAmt <= 0) return;
+   const pDate = $id('amPayDate').value || new Date().toISOString().slice(0, 10);
+   const pMode = $id('amPayMode').value || 'Cash';
+   const pNote = ($id('amPayNote').value || '').trim();
+   const rec = getOrCreateMonthMeta(activeMonth, true);
+   rec.liabilities = rec.liabilities || [];
+   if (payModeType === 'customer' && targetVendorKey) {
+    const dList = readArr(DUE_KEY);
+    let rem = Math.min(addAmt, curBal);
+    const bills = dList
+     .filter(x => (x.name || '').trim().toUpperCase() === targetVendorKey)
+     .sort((a, b) => (a.date || '').localeCompare(b.date || '') || String(a.id).localeCompare(String(b.id)));
+    bills.forEach(d => {
+     if (rem <= 0) return;
+     const tf = Number(d.total || 0), curPd = Number(d.paid || 0);
+     const bBal = Math.max(0, tf - curPd);
+     if (bBal <= 0) return;
+     const alloc = Math.min(rem, bBal);
+     d.paid = curPd + alloc;
+     d.payments = Array.isArray(d.payments) ? d.payments : [];
+     d.payments.push({ date: pDate, amount: alloc, mode: pMode, note: pNote });
+     rem = Math.round((rem - alloc) * 100) / 100;
+    });
+    writeArr(DUE_KEY, dList);
+    closeModal(); renderAll(); return;
+   }
+   if (payModeType === 'pay_edit' && targetVendorKey) {
+    const editBKey = $id('amPayLiabId').value;
+    const batches = window._amGetVendorPayBatches(rec, targetVendorKey);
+    const tb = batches.find(x => x.bKey === editBKey);
+    if (tb) {
+     tb.amount = Math.min(addAmt, curBal);
+     tb.date = pDate;
+     tb.mode = pMode;
+     tb.note = pNote;
+     window._amRebuildVendorFifo(rec, targetVendorKey, batches);
+     saveMonthMeta(rec);
+    }
+    closeModal(); renderAll(); return;
+   }
+   if (payModeType === 'vendor' && targetVendorKey) {
+    window._amCurPayBatchId = 'PAY-' + Date.now();
+    let rem = Math.min(addAmt, curBal);
+    const bills = rec.liabilities
+     .filter(x => (x.name || '').trim().toUpperCase() === targetVendorKey)
+     .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+    bills.forEach(l => {
+     if (rem <= 0) return;
+     const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+     const curPaid = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+     const bBal = Math.max(0, tot - curPaid);
+     if (bBal <= 0) return;
+     const alloc = Math.min(rem, bBal);
+     l.total = tot; l.amount = tot;
+     l.paid = curPaid + alloc;
+     l.balance = Math.max(0, tot - l.paid);
+     l.status = l.balance <= 0 ? 'Settled' : 'Partial';
+     l.payments = Array.isArray(l.payments) ? l.payments : [];
+     l.payments.push({ batchId: window._amCurPayBatchId || ('PAY-' + Date.now()), date: pDate, amount: alloc, mode: pMode, note: pNote });
+     rem = Math.round((rem - alloc) * 100) / 100;
+    });
+   } else {
+    const id = $id('amPayLiabId').value;
+    const l = rec.liabilities.find(x => String(x.id) === String(id));
+    if (!l) return closeModal();
+    const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+    const curPaid = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+    const finalAdd = Math.min(addAmt, Math.max(0, tot - curPaid));
+    if (finalAdd <= 0) return closeModal();
+    l.total = tot; l.amount = tot;
+    l.paid = Math.min(tot, curPaid + finalAdd);
+    l.balance = Math.max(0, tot - l.paid);
+    l.status = l.balance <= 0 ? 'Settled' : 'Partial';
+    l.payments = Array.isArray(l.payments) ? l.payments : [];
+    l.payments.push({ date: pDate, amount: finalAdd, mode: pMode, note: pNote });
+   }
+   saveMonthMeta(rec); closeModal(); renderAll();
+  });
+ })();
+
+ // Customer-Wise Udhaar / Dues CRUD
+ const updDuesBalPrev = () => {
+  const t = Number($id('amMwDuesTotal')?.value || 0);
+  const p = Number($id('amMwDuesPaid')?.value || 0);
+  if ($id('amMwDuesBalPreview')) $id('amMwDuesBalPreview').value = Math.max(0, t - p).toFixed(2);
+ };
+ $id('amMwDuesTotal')?.addEventListener('input', updDuesBalPrev);
+ $id('amMwDuesPaid')?.addEventListener('input', updDuesBalPrev);
+ const resetDuesForm = () => {
+  if ($id('amMwDuesEditId')) $id('amMwDuesEditId').value = '';
+  if ($id('amMwDuesService')) $id('amMwDuesService').value = '';
+  if ($id('amMwDuesTotal')) $id('amMwDuesTotal').value = '';
+  if ($id('amMwDuesPaid')) $id('amMwDuesPaid').value = '0';
+  if ($id('amMwDuesBalPreview')) $id('amMwDuesBalPreview').value = '0';
+  if ($id('amMwDuesDate')) $id('amMwDuesDate').value = new Date().toISOString().slice(0, 10);
+  if ($id('amMwDuesSaveBtn')) $id('amMwDuesSaveBtn').textContent = '+ Add Udhaar';
+  $id('amMwDuesCancelBtn')?.classList.add('hidden');
+ };
+ const resetCustForm = () => {
+  if ($id('amMwCustEditKey')) $id('amMwCustEditKey').value = '';
+  if ($id('amMwCName')) $id('amMwCName').value = '';
+  if ($id('amMwCFather')) $id('amMwCFather').value = '';
+  if ($id('amMwCPhone')) $id('amMwCPhone').value = '';
+  if ($id('amMwCAddress')) $id('amMwCAddress').value = '';
+  if ($id('amMwCustFormTitle')) $id('amMwCustFormTitle').textContent = '➕ Add New Customer';
+  if ($id('amMwCustSaveBtn')) $id('amMwCustSaveBtn').textContent = '💾 Save Customer';
+ };
+ if ($id('amMwDuesDate') && !$id('amMwDuesDate').value) $id('amMwDuesDate').value = new Date().toISOString().slice(0, 10);
+
  $id('amMwDuesSearch')?.addEventListener('input', renderAll);
  $id('amMwDuesStatusFilter')?.addEventListener('change', renderAll);
+ $id('amMwCustTabListBtn')?.addEventListener('click', () => { window._amMwCustView = 'list'; renderAll(); });
+ $id('amMwCustTabAddBtn')?.addEventListener('click', () => { resetCustForm(); window._amMwCustView = 'add'; renderAll(); setTimeout(() => $id('amMwCName')?.focus(), 40); });
+ $id('amMwCustFormBackBtn')?.addEventListener('click', () => { window._amMwCustView = 'list'; renderAll(); });
+ $id('amMwCustCancelBtn')?.addEventListener('click', () => { window._amMwCustView = window._amMwSelectedCustKey ? 'detail' : 'list'; renderAll(); });
+ $id('amMwCustDetailBackBtn')?.addEventListener('click', () => { window._amMwCustView = 'list'; window._amMwSelectedCustKey = ''; resetDuesForm(); renderAll(); });
+ $id('amMwDuesCancelBtn')?.addEventListener('click', resetDuesForm);
+
+ $id('amMwCustForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = ($id('amMwCName')?.value || '').trim();
+  if (!name) return;
+  const father = ($id('amMwCFather')?.value || '').trim();
+  const phone = ($id('amMwCPhone')?.value || '').replace(/\D/g, '').slice(0, 10);
+  if (phone && phone.length !== 10) { alert('Please enter a valid 10-digit mobile number.'); $id('amMwCPhone')?.focus(); return; }
+  const address = ($id('amMwCAddress')?.value || '').trim();
+  const editKey = ($id('amMwCustEditKey')?.value || '').trim().toUpperCase();
+  const newKey = name.toUpperCase();
+
+  const rec = getOrCreateMonthMeta(activeMonth, true);
+  rec.customers = Array.isArray(rec.customers) ? rec.customers : [];
+  const idx = rec.customers.findIndex(c => (c.key || c.name || '').toUpperCase() === (editKey || newKey));
+  const cObj = { key: newKey, name, father, phone, address };
+  if (idx >= 0) rec.customers[idx] = cObj;
+  else rec.customers.push(cObj);
+  saveMonthMeta(rec);
+
+  if (editKey && editKey !== newKey) {
+   const dList = readArr(DUE_KEY);
+   dList.forEach(d => { if ((d.name || '').trim().toUpperCase() === editKey) { d.name = name; if (phone) d.phone = phone; if (address) d.address = address; } });
+   writeArr(DUE_KEY, dList);
+  }
+  window._amMwSelectedCustKey = newKey;
+  window._amMwCustView = 'detail';
+  resetCustForm(); resetDuesForm(); renderAll();
+ });
+
+ $id('amMwCustGrid')?.addEventListener('click', e => {
+  const card = e.target.closest('[data-ammw-open-cust]');
+  if (!card) return;
+  window._amMwSelectedCustKey = card.dataset.ammwOpenCust || '';
+  window._amMwCustView = 'detail';
+  resetDuesForm(); renderAll();
+ });
+
+ $id('amMwCustAddUdhaarBtn')?.addEventListener('click', () => {
+  resetDuesForm();
+  $id('amMwDuesForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => $id('amMwDuesService')?.focus(), 160);
+ });
+ $id('amMwCustEditBtn')?.addEventListener('click', () => {
+  const c = (window._amMwCustMap || {})[window._amMwSelectedCustKey];
+  if (!c) return;
+  $id('amMwCustEditKey').value = c.key;
+  $id('amMwCName').value = c.name || '';
+  if ($id('amMwCFather')) $id('amMwCFather').value = c.father || '';
+  $id('amMwCPhone').value = c.phone || '';
+  $id('amMwCAddress').value = c.address || '';
+  if ($id('amMwCustFormTitle')) $id('amMwCustFormTitle').textContent = '✏️ Edit Customer Info';
+  if ($id('amMwCustSaveBtn')) $id('amMwCustSaveBtn').textContent = '💾 Update Customer';
+  window._amMwCustView = 'add'; renderAll();
+ });
+ $id('amMwCustDelBtn')?.addEventListener('click', () => {
+  const cKey = window._amMwSelectedCustKey;
+  const c = (window._amMwCustMap || {})[cKey];
+  if (!c) return;
+  const doDel = () => {
+   const rec = getOrCreateMonthMeta(activeMonth, true);
+   rec.customers = (rec.customers || []).filter(x => (x.key || x.name || '').toUpperCase() !== cKey);
+   saveMonthMeta(rec);
+   const dList = readArr(DUE_KEY).filter(d => (d.name || '').trim().toUpperCase() !== cKey);
+   writeArr(DUE_KEY, dList);
+   window._amMwSelectedCustKey = ''; window._amMwCustView = 'list'; renderAll();
+  };
+  if (typeof window.dbmsProConfirm === 'function') {
+   window.dbmsProConfirm({ title: 'Delete Customer & All Udhaar?', message: `Delete "${c.name}" and all ${c.count} udhaar records?`, confirmText: 'Delete Permanently', danger: true }).then(ok => { if (ok) doDel(); });
+  } else if (confirm(`Delete customer "${c.name}" and all udhaar entries?`)) doDel();
+ });
+ $id('amMwCustPayBtn')?.addEventListener('click', () => {
+  const c = (window._amMwCustMap || {})[window._amMwSelectedCustKey];
+  if (c && c.bal > 0 && typeof window._openAmCustPayModal === 'function') window._openAmCustPayModal(c);
+ });
+ $id('amMwCustPdfBtn')?.addEventListener('click', () => {
+  const c = (window._amMwCustMap || {})[window._amMwSelectedCustKey];
+  if (!c) return;
+  const rows = c.entries.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((d, idx) => {
+   const st = dueStatus(d._tf, d._pd);
+   return `<tr><td style="text-align:center">${idx + 1}</td><td>${esc(dmy(d.date))}</td><td>${esc(d.service || '—')}</td><td style="text-align:right;font-weight:700">${fmtMoney(d._tf)}</td><td style="text-align:right;color:#166534">${fmtMoney(d._pd)}</td><td style="text-align:right;font-weight:800;color:${d._pend > 0 ? '#991b1b' : '#166534'}">${fmtMoney(d._pend)}</td><td style="text-align:center">${esc(st.label)}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b">No udhaar entries</td></tr>';
+  const payRows = c.payments.length ? c.payments.map((p, idx) => `<tr><td style="text-align:center">${idx + 1}</td><td>${esc(p.date || '—')}</td><td>${esc(p.mode || 'Cash')}</td><td>${esc(p.note || p.billItems || '—')}</td><td style="text-align:right;font-weight:800;color:#166534">${fmtMoney(p.amount)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b">No payments recorded yet</td></tr>';
+  const w = window.open('', '_blank', 'width=900,height=720');
+  if (!w) { alert('Please allow popups to export report.'); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(c.name)} - Customer Udhaar Report</title>
+  <style>
+   body{font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;margin:0;padding:24px;background:#fff}
+   .bill{max-width:820px;margin:0 auto;border:2px solid #0f172a;border-radius:10px;overflow:hidden}
+   .hdr{background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start}
+   .hdr h1{margin:0;font-size:20px}.hdr p{margin:3px 0 0;font-size:12px;opacity:.92}
+   .info{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;background:#f8fafc;border-bottom:1.5px solid #cbd5e1;font-size:12.5px}
+   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 22px}
+   .kpi{border:1px solid #cbd5e1;border-radius:8px;padding:10px;text-align:center;background:#fff}
+   .kpi small{display:block;font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase}.kpi strong{font-size:16px}
+   .sec{padding:4px 22px 16px}.sec h3{margin:8px 0 6px;font-size:13px;text-transform:uppercase;color:#065f46;border-bottom:1.5px solid #a7f3d0;padding-bottom:3px}
+   table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px}th{background:#0f172a;color:#fff;font-size:11px;text-transform:uppercase}
+   tfoot td{background:#f1f5f9;font-weight:800}
+   .noprint{text-align:center;margin:14px 0}@media print{.noprint{display:none}body{padding:0}.bill{border:1.5px solid #000;border-radius:0}}
+  </style></head><body>
+  <div class="noprint"><button onclick="window.print()" style="padding:10px 22px;font-size:14px;font-weight:700;background:#065f46;color:#fff;border:none;border-radius:8px;cursor:pointer">🖨️ Print / Save as PDF</button></div>
+  <div class="bill">
+   <div class="hdr">
+    <div><h1>${esc(c.name)}</h1><p>${c.father ? esc(c.father) + ' · ' : ''}Customer Udhaar / Pending Dues Report</p></div>
+    <div style="text-align:right;font-size:12px"><strong>CSC Hafrada · Kupwara</strong><br>Month: ${esc(activeMonth)}<br>Printed: ${new Date().toLocaleDateString('en-IN')}</div>
+   </div>
+   <div class="info">
+    <div><strong>Customer:</strong> ${esc(c.name)}<br><strong>Father / Guardian:</strong> ${esc(c.father || '—')}</div>
+    <div style="text-align:right"><strong>Mobile:</strong> ${esc(c.phone || '—')}<br><strong>Address:</strong> ${esc(c.address || '—')}</div>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><small>Udhaar Entries</small><strong>${c.count}</strong></div>
+    <div class="kpi"><small>Total Udhaar</small><strong style="color:#1e3a8a">${fmtMoney(c.total)}</strong></div>
+    <div class="kpi"><small>Total Received</small><strong style="color:#166534">${fmtMoney(c.paid)}</strong></div>
+    <div class="kpi"><small>Pending Balance</small><strong style="color:${c.bal > 0 ? '#991b1b' : '#166534'}">${fmtMoney(c.bal)}</strong></div>
+   </div>
+   <div class="sec">
+    <h3>Udhaar History</h3>
+    <table><thead><tr><th>#</th><th>Date</th><th>Service / Item / Work</th><th style="text-align:right">Fee (₹)</th><th style="text-align:right">Received (₹)</th><th style="text-align:right">Pending (₹)</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td colspan="3" style="text-align:right">TOTAL</td><td style="text-align:right">${fmtMoney(c.total)}</td><td style="text-align:right;color:#166534">${fmtMoney(c.paid)}</td><td style="text-align:right;color:${c.bal > 0 ? '#991b1b' : '#166534'}">${fmtMoney(c.bal)}</td><td></td></tr></tfoot></table>
+   </div>
+   <div class="sec">
+    <h3>Payment Received History</h3>
+    <table><thead><tr><th>#</th><th>Date</th><th>Mode</th><th>Reference / Note</th><th style="text-align:right">Amount (₹)</th></tr></thead><tbody>${payRows}</tbody></table>
+   </div>
+   <div style="margin:14px 22px 20px;padding:12px 16px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#065f46"><div><strong style="font-size:12.5px;display:block">✓ Digitally Signed &amp; Computer Generated</strong><span>Issued electronically by CSC Hafrada · Kupwara (Database Management System 2.0)</span></div><div style="text-align:right"><strong>Verified Report</strong></div></div>
+  </div></body></html>`);
+  w.document.close();
+ });
+
  $id('amMwDuesForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const list = readArr(DUE_KEY);
   const eid = $id('amMwDuesEditId').value;
+  const cObj = (window._amMwCustMap || {})[window._amMwSelectedCustKey];
+  const name = (cObj ? cObj.name : ($id('amMwDuesName')?.value || '')).trim();
+  if (!name) return;
+  const phone = (cObj ? cObj.phone : ($id('amMwDuesPhone')?.value || '')).trim();
+  const address = (cObj ? cObj.address : '').trim();
+  const date = $id('amMwDuesDate').value || new Date().toISOString().slice(0, 10);
+  const paid = Math.max(0, Number($id('amMwDuesPaid').value || 0));
+  const total = Math.max(0, Number($id('amMwDuesTotal').value || 0));
   const item = {
    id: eid || ('du_' + Date.now()),
-   date: $id('amMwDuesDate').value,
-   name: $id('amMwDuesName').value.trim(),
-   phone: $id('amMwDuesPhone').value.trim(),
-   address: '',
+   date, name, phone, address,
    service: $id('amMwDuesService').value.trim(),
-   total: Number($id('amMwDuesTotal').value || 0),
-   paid: Number($id('amMwDuesPaid').value || 0),
-   dueDate: '',
-   notes: ''
+   total, paid, dueDate: '', notes: ''
   };
   if (eid) {
    const idx = list.findIndex(x => String(x.id) === String(eid));
    if (idx >= 0) list[idx] = { ...list[idx], ...item };
-  } else list.push(item);
+  } else {
+   item.payments = paid > 0 ? [{ date, amount: paid, mode: 'Cash', note: 'Initial payment' }] : [];
+   list.push(item);
+  }
   writeArr(DUE_KEY, list);
-  $id('amMwDuesEditId').value = ''; $id('amMwDuesName').value = ''; $id('amMwDuesPhone').value = '';
-  $id('amMwDuesService').value = ''; $id('amMwDuesTotal').value = ''; $id('amMwDuesPaid').value = '0';
-  $id('amMwDuesSaveBtn').textContent = '+ Add Due'; $id('amMwDuesCancelBtn').classList.add('hidden');
-  renderAll();
- });
- $id('amMwDuesCancelBtn')?.addEventListener('click', () => {
-  $id('amMwDuesEditId').value = ''; $id('amMwDuesName').value = ''; $id('amMwDuesPhone').value = '';
-  $id('amMwDuesService').value = ''; $id('amMwDuesTotal').value = ''; $id('amMwDuesPaid').value = '0';
-  $id('amMwDuesSaveBtn').textContent = '+ Add Due'; $id('amMwDuesCancelBtn').classList.add('hidden');
+  resetDuesForm(); renderAll();
  });
  $id('amMwDuesTbody')?.addEventListener('click', e => {
-  const payBtn = e.target.closest('[data-ammw-due-pay]');
   const edBtn = e.target.closest('[data-ammw-due-edit]');
   const delBtn = e.target.closest('[data-ammw-due-del]');
   const list = readArr(DUE_KEY);
-  if (payBtn) {
-   const r = list.find(x => String(x.id) === String(payBtn.dataset.ammwDuePay));
-   if (!r) return;
-   const rem = Math.max(0, Number(r.total || 0) - Number(r.paid || 0));
-   const val = prompt(`Receive payment from ${r.name} (Pending: ₹${rem}):`, rem);
-   if (val === null) return;
-   const amt = Number(val || 0);
-   if (amt <= 0) return;
-   r.paid = Number(r.paid || 0) + amt;
-   writeArr(DUE_KEY, list);
-   if (confirm("Also record this payment in this month's Income Account?")) {
-    const ie = readArr(IE_KEY);
-    ie.push({
-     id: 'ie_' + Date.now(),
-     date: new Date().toISOString().slice(0, 10).startsWith(activeMonth) ? new Date().toISOString().slice(0, 10) : `${activeMonth}-01`,
-     type: 'income',
-     category: 'CSC Services',
-     mode: 'Cash',
-     party: r.name,
-     title: `Due Recovery (${r.service})`,
-     amount: amt,
-     notes: 'Recovered from Pending Dues'
-    });
-    writeArr(IE_KEY, ie);
-   }
-   renderAll();
-  } else if (edBtn) {
+  if (edBtn) {
    const r = list.find(x => String(x.id) === String(edBtn.dataset.ammwDueEdit));
    if (!r) return;
-   $id('amMwDuesEditId').value = r.id; $id('amMwDuesDate').value = r.date;
-   $id('amMwDuesName').value = r.name; $id('amMwDuesPhone').value = r.phone || '';
-   $id('amMwDuesService').value = r.service || ''; $id('amMwDuesTotal').value = r.total || 0;
+   $id('amMwDuesEditId').value = r.id;
+   $id('amMwDuesDate').value = r.date || new Date().toISOString().slice(0, 10);
+   $id('amMwDuesService').value = r.service || '';
+   $id('amMwDuesTotal').value = r.total || 0;
    $id('amMwDuesPaid').value = r.paid || 0;
-   $id('amMwDuesSaveBtn').textContent = 'Save Changes'; $id('amMwDuesCancelBtn').classList.remove('hidden');
+   updDuesBalPrev();
+   $id('amMwDuesSaveBtn').textContent = '💾 Update';
+   $id('amMwDuesCancelBtn').classList.remove('hidden');
+   $id('amMwDuesForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } else if (delBtn) {
-   if (!confirm('Delete this customer due entry?')) return;
    writeArr(DUE_KEY, list.filter(x => String(x.id) !== String(delBtn.dataset.ammwDueDel)));
    renderAll();
   }
  });
 
- // Select All & Bulk Delete
- const wireBulk = (selAllId, chkCls, delBtnId, onDel) => {
-  $id(selAllId)?.addEventListener('change', e => {
-   document.querySelectorAll('.' + chkCls).forEach(c => { c.checked = e.target.checked; });
-   amMwUpdateAllSelCounts();
-  });
-  document.addEventListener('change', e => {
-   if (e.target && e.target.classList && e.target.classList.contains(chkCls)) amMwUpdateAllSelCounts();
-  });
-  $id(delBtnId)?.addEventListener('click', () => {
-   const ids = Array.from(document.querySelectorAll('.' + chkCls + ':checked')).map(c => c.value);
-   if (!ids.length || !confirm(`Delete ${ids.length} selected record(s)?`)) return;
-   onDel(new Set(ids));
-   renderAll();
-  });
- };
  wireBulk('amMwExpSelectAll', 'am-mw-exp-chk', 'amMwExpDelSelectedBtn', set => writeArr(IE_KEY, readArr(IE_KEY).filter(x => !set.has(String(x.id)))));
  wireBulk('amMwIncSelectAll', 'am-mw-inc-chk', 'amMwIncDelSelectedBtn', set => writeArr(IE_KEY, readArr(IE_KEY).filter(x => !set.has(String(x.id)))));
  wireBulk('amMwCbOutSelectAll', 'am-mw-cbout-chk', 'amMwCbOutDelSelectedBtn', set => writeArr(CB_KEY, readArr(CB_KEY).filter(x => !set.has(String(x.id)))));
@@ -21213,7 +22519,21 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
  wireBulk('amMwDuesSelectAll', 'am-mw-dues-chk', 'amMwDuesDelSelectedBtn', set => writeArr(DUE_KEY, readArr(DUE_KEY).filter(x => !set.has(String(x.id)))));
  wireBulk('amMwLiabSelectAll', 'am-mw-liab-chk', 'amMwLiabDelSelectedBtn', set => {
   const rec = getOrCreateMonthMeta(activeMonth, true);
-  rec.liabilities = (rec.liabilities || []).filter(x => !set.has(String(x.id)));
+  const stockIds = new Set();
+  const payKeys = new Set();
+  set.forEach(val => {
+   const s = String(val);
+   if (s.startsWith('PAY:')) payKeys.add(s.slice(4));
+   else stockIds.add(s);
+  });
+  if (stockIds.size) {
+   rec.liabilities = (rec.liabilities || []).filter(x => !stockIds.has(String(x.id)));
+  }
+  if (payKeys.size && window._amMwSelectedVendorKey) {
+   const vKey = window._amMwSelectedVendorKey;
+   const remaining = window._amGetVendorPayBatches(rec, vKey).filter(b => !payKeys.has(b.bKey));
+   window._amRebuildVendorFifo(rec, vKey, remaining);
+  }
   saveMonthMeta(rec);
  });
 
@@ -21474,7 +22794,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
      <tr><td><strong>Closing Balance</strong></td><td><strong>${fmtMoney(sum.closeBal)}</strong></td></tr>
     </tbody></table>
     <table><thead><tr><th colspan="3">LIABILITIES ACCOUNT</th></tr></thead><tbody>
-     ${sum.liab.length ? sum.liab.map(l => `<tr><td>${esc(l.name)}</td><td>${fmtMoney(l.amount)}</td><td>${esc(l.status)}</td></tr>`).join('') : '<tr><td colspan="3">No liabilities</td></tr>'}
+     ${sum.liab.length ? sum.liab.map(l => `<tr><td>${esc(l.name)}${l.items ? ' — ' + esc(l.items) : ''}</td><td>Bill ${fmtMoney(l._total)} · Paid ${fmtMoney(l._paid)} · Bal ${fmtMoney(l._bal)}</td><td>${esc(l._status)}</td></tr>`).join('') : '<tr><td colspan="3">No liabilities</td></tr>'}
      <tr><td><strong>Active Liabilities</strong></td><td colspan="2"><strong>${fmtMoney(sum.activeLiab)}</strong></td></tr>
     </tbody></table>
     <table><thead><tr><th colspan="2">TOTAL BALANCES</th></tr></thead><tbody>
