@@ -27509,8 +27509,10 @@ window.dbmsNormalizeDirectCustomer();
       btn.classList.contains('rev-btn-del') ||
       /\b(delete|remove)\b/i.test(txt);
     if(!isDeleteBtn) return;
-    // Ignore non-destructive filter/clear buttons that might say "Remove Filter"
-    if(/filter|chip|tag|cancel|no/i.test(txt)) return;
+    // NEVER hijack Revert, Revoke, Reject, Cancel, Edit, Pay, Print, Approve, Submit, or Filter buttons
+    if(/\b(revert|revoke|reject|resubmit|restore|undo|back|cancel|edit|pay|print|receipt|view|approve|issue|submit|forward|filter|chip|tag|no|close)\b/i.test(txt)) return;
+    const attrNames = Array.from(btn.attributes || []).map(a => a.name).join(' ');
+    if(/(revert|revoke|reject|resubmit|restore|undo|edit|pay|view|approve|issue|submit|forward)/i.test(attrNames)) return;
     if(typeof window.dbmsProConfirm !== 'function') return;
 
     // Intercept & show the exact same Smart Delete Permanently modal as Revenue
@@ -27543,6 +27545,71 @@ window.dbmsNormalizeDirectCustomer();
       btn.dataset.dbmsConfirmed = '1';
       try { btn.click(); } finally {
         setTimeout(() => { delete btn.dataset.dbmsConfirmed; window._dbmsBypassNextConfirm = false; }, 120);
+      }
+    });
+  }, true);
+
+  // Global Smart Confirmation Interceptor for Workflow Actions (Revoke / Revert / Bulk Approve) across ALL modules
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, a');
+    if (!btn) return;
+    if (btn.disabled) return;
+    if (btn.dataset.dbmsConfirmed === '1') return;
+    if (btn.closest('#revConfirmModal, #amMwLiabPayModal')) return;
+    const secId = (btn.closest('section')?.id || '');
+    // Skip Revenue / LMA / SMAS / OAP buttons that already open their own dedicated custom modal with reason input
+    const attrStr = Array.from(btn.attributes || []).map(a => a.name).join(' ');
+    if (/data-rev-|data-lma-|data-smas-|data-oap-/i.test(attrStr)) return;
+    const label = (btn.textContent || '').trim().replace(/\s+/g, ' ');
+    if (!label) return;
+
+    let cfg = null;
+    if (/\brevoke\s*(submission|action)?\b/i.test(label) || /data-.*revoke/i.test(attrStr)) {
+      cfg = {
+        icon: '↩️', tone: 'warn',
+        title: /action/i.test(label) ? 'Revoke Action?' : 'Revoke Submission?',
+        okLabel: '↩️ Yes, Revoke',
+        desc: 'This will revoke the current status and move the record back to the previous stage.'
+      };
+    } else if (/\bapprove\s+selected\b/i.test(label)) {
+      cfg = {
+        icon: '✅', tone: 'ok',
+        title: 'Approve Selected Records?',
+        okLabel: '✅ Yes, Approve',
+        desc: 'This will approve all selected record(s) and move them to the next stage.'
+      };
+    }
+    if (!cfg) return;
+    if (typeof window.dbmsProConfirm !== 'function') return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const row = btn.closest('tr');
+    let preview = '';
+    if (row) {
+      const cells = Array.from(row.cells || [])
+        .map(td => (td.textContent || '').trim().replace(/\s+/g, ' '))
+        .filter(t => t && t.length <= 48 && !/take action|delete|edit|revoke|revert/i.test(t))
+        .slice(0, 3);
+      if (cells.length) preview = `<strong>${cells.join(' · ')}</strong><br>`;
+    }
+    const sec = btn.closest('section');
+    const h2 = sec ? sec.querySelector('h2') : null;
+    const modTitle = h2 ? h2.textContent.trim() : (secId || 'Workflow Action');
+
+    window.dbmsProConfirm({
+      icon: cfg.icon,
+      tone: cfg.tone,
+      title: cfg.title,
+      subtitle: modTitle,
+      body: `${preview}${cfg.desc}`,
+      okLabel: cfg.okLabel
+    }, () => {
+      window._dbmsBypassNextConfirm = true;
+      btn.dataset.dbmsConfirmed = '1';
+      try { btn.click(); } finally {
+        setTimeout(() => { delete btn.dataset.dbmsConfirmed; window._dbmsBypassNextConfirm = false; }, 140);
       }
     });
   }, true);
