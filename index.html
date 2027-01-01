@@ -3050,17 +3050,134 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
  <div class="bottom"><span>Database Management System 2.0 · Expired Labour Card Renewals</span></div>
 </section>
 <section id="socialWelfareScreen" class="hidden">
-<div class="welcome"><div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>Social Welfare Department</h2><p>Select the scheme category you want to manage.</p></div><div class="user-pill"><strong>3 SUB-MODULES</strong><small>Welfare schemes</small></div></div>
+<div class="welcome"><div><div class="eyebrow">Data Manager · Social Welfare Department</div><h2>Social Welfare Department</h2><p>Select the scheme category you want to manage.</p></div><div class="user-pill"><strong>4 SUB-MODULES</strong><small>Schemes &amp; payments</small></div></div>
  <div class="top-back-bar"><button class="back" id="backDashboardWelfare">← Back to Dashboard</button></div>
  <div class="section-head"><div><h3>Social Welfare Department Modules</h3><p>Choose one scheme to continue.</p></div></div>
  <div class="cards">
   <button class="card" data-welfare-type="Marriage Assistance Scheme"><span class="ico ico-welfare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><strong>1. Marriage Assistance Scheme</strong><small>Marriage assistance applications and records</small></button>
   <button class="card" data-welfare-type="Old Age Pension Scheme"><span class="ico ico-labour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></span><strong>2. Old Age Pension Scheme</strong><small>Old age pension beneficiary records</small></button>
   <button class="card" data-welfare-type="National Family Benefits Scheme"><span class="ico ico-revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>3. National Family Benefits Scheme</strong><small>Family benefit applications and records</small></button>
+  <button class="card" id="swOpenPaySummary" data-welfare-type="Payment Summary" style="border-color:rgba(16,185,129,.45);background:linear-gradient(135deg,rgba(236,253,245,.92) 0%,rgba(245,243,255,.92) 100%)"><span class="ico" style="background:linear-gradient(135deg,#059669,#7c3aed);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M7 15h3"/></svg></span><strong>4. Payment Summary</strong><small>SMAS &amp; OAP payments, category filters, auto-calc &amp; profit</small></button>
  </div>
  <div class="bottom"><span>Database Management System 2.0 · Social Welfare Department</span></div>
  <div class="toast" id="welfareToast" role="status"></div>
 
+</section>
+<section id="swPaySummaryScreen" class="hidden">
+ <div class="welcome">
+  <div><div class="eyebrow">Social Welfare Department · Finance</div><h2>4. Payment Summary</h2><p>Sub-module wise payment tracking for SMAS &amp; Old Age Pension — select category, auto-fill details, and track Pending / Received payments.</p></div>
+  <div class="user-pill"><strong id="swPayCountPill">0 ENTRIES</strong><small>Payment records</small></div>
+ </div>
+ <div class="top-back-bar"><button type="button" class="back" id="swPayBack">← Back to Social Welfare Department</button><button type="button" class="back hidden" id="swPayBackToHub">← Back to Payment Summary Modules</button></div>
+
+ <!-- LEVEL 1: 2 SEPARATE MODULE CARDS (MAS & OAP), matching Labour Card PM Hub -->
+ <div id="swPayHubView" style="margin:14px 0 18px">
+  <div class="pm-hub-grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+   <button type="button" class="pm-hub-card" id="swPayOpenMasCard" data-sw-open="smas">
+    <span class="pm-hub-ico">💍</span>
+    <strong>1. MAS — Marriage Assistance Scheme</strong>
+    <small>Category-wise selection, auto-fill bride &amp; father details, Fees / Received / Auto Profit &amp; Pending/Received tabs.</small>
+    <div class="pm-hub-meta">
+     <span class="pm-pill blue" id="swHubCntMas">0 Entries</span>
+     <span class="pm-pill" id="swHubPendMas">Pending: 0</span>
+     <span class="pm-pill dark" id="swHubRcvdMas">Received: 0</span>
+    </div>
+   </button>
+   <button type="button" class="pm-hub-card purple" id="swPayOpenOapCard" data-sw-open="oap">
+    <span class="pm-hub-ico">👴</span>
+    <strong>2. OAP — Old Age Pension Scheme</strong>
+    <small>Category-wise selection, auto-fill pensioner details, Fees / Received / Auto Profit &amp; Pending/Received tabs.</small>
+    <div class="pm-hub-meta">
+     <span class="pm-pill purple" id="swHubCntOap">0 Entries</span>
+     <span class="pm-pill" id="swHubPendOap">Pending: 0</span>
+     <span class="pm-pill dark" id="swHubRcvdOap">Received: 0</span>
+    </div>
+   </button>
+  </div>
+ </div>
+
+ <!-- LEVEL 2: DEDICATED MODULE PAGE (MAS OR OAP) -->
+ <div id="swPayDetailView" class="hidden">
+ <div id="swPayModuleBanner" style="margin:0 0 12px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#059669 0%,#7c3aed 100%);color:#fff;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+  <span id="swPayModuleBannerTitle">💍 MAS — Payment Summary</span>
+  <span id="swPayModuleBannerCount" style="font-size:12px;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px">0 Entries</span>
+ </div>
+
+ <div class="pm-entry-card" style="margin-bottom:18px">
+  <form id="swPayForm">
+   <div class="pm-form-sec">
+    <h4><span id="swPayFormTitle">🔎 1. Select SMAS Entry (Category-Wise)</span><span id="swPaySourceHint" style="font-size:11.5px;color:#059669;font-weight:700"></span></h4>
+    <div class="pm-substage-row" id="swPayStagePicker" style="margin:6px 0 10px"></div>
+    <div class="pm-form-grid">
+     <label class="pm-full">Select Entry *
+      <select id="swPaySelectEntry" required>
+       <option value="">-- Select Entry --</option>
+      </select>
+     </label>
+    </div>
+   </div>
+
+   <div class="pm-form-sec">
+    <h4><span>📋 2. Auto-Filled Record Details (Not Editable)</span></h4>
+    <div class="pm-form-grid" id="swPayAutoGrid"></div>
+   </div>
+
+   <div class="pm-form-sec pay">
+    <h4><span>💰 3. Fill Payment Details</span></h4>
+    <div class="pm-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+     <label>Processing Fees (₹)<input type="number" step="0.01" min="0" id="swPayFee" value="0" required></label>
+     <label>Total Received (₹)<input type="number" step="0.01" min="0" id="swPayReceived" value="0" required></label>
+     <label>Net Profit (₹)<input type="text" id="swPayProfitPreview" readonly style="background:#ecfdf5;color:#166534;font-weight:900" value="₹0.00"></label>
+     <label>Payment Status<select id="swPayStatus"><option value="Pending">Pending</option><option value="Received">Received</option></select></label>
+    </div>
+   </div>
+
+   <div class="pm-actions-bar" style="justify-content:flex-end;gap:10px;padding-top:10px;border-top:1px solid #e2e8f0">
+    <button type="button" class="pm-btn ghost hidden" id="swPayCancelEdit">Cancel Edit</button>
+    <button type="submit" class="pm-btn primary" id="swPaySubmitBtn">💾 Save Entry</button>
+   </div>
+  </form>
+ </div>
+
+ <div class="pm-kpi-grid" id="swPayKpiGrid" style="margin-bottom:12px"></div>
+
+ <div class="ps-cat-tabs" id="swPayCatTabsBar">
+  <button type="button" class="ps-cat-tab pend active" data-sw-pcat="Pending">⏳ Pending Payment <span class="ps-cnt" id="swPayCntPend">0</span></button>
+  <button type="button" class="ps-cat-tab rcvd" data-sw-pcat="Received">✅ Received Payment <span class="ps-cnt" id="swPayCntRcvd">0</span></button>
+ </div>
+
+ <div id="swPaySelCalcBar" style="display:none;margin:8px 0 10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;font-size:12.5px;font-weight:700;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 6px 16px rgba(15,23,42,.18)"></div>
+
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 12px">
+  <input type="text" id="swPaySearch" placeholder="Search File No., Applicant Name, Parentage, Address, Status..." style="flex:1;min-width:210px;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px">
+  <button type="button" class="pm-btn hidden" id="swPayDeleteSelectedBtn" style="background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border:none;font-weight:800">🗑️ Delete Selected (<span id="swPayDelSelCnt">0</span>)</button>
+  <button type="button" class="pm-btn ghost" id="swPayExportCsv">📊 Export Excel/CSV</button>
+  <button type="button" class="pm-btn ghost" id="swPayPrintPdf">🖨️ Print / PDF</button>
+ </div>
+
+ <div style="overflow-x:auto;border:1px solid #dbe5f1;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.05);min-height:190px">
+  <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:1060px">
+   <thead style="background:linear-gradient(135deg,#059669 0%,#7c3aed 100%);color:#fff">
+    <tr>
+     <th style="padding:10px 8px;width:36px;text-align:center"><input type="checkbox" id="swPaySelectAll" title="Select all"></th>
+     <th style="padding:10px 8px;text-align:left">File No</th>
+     <th style="padding:10px 8px;text-align:left">Applicant Name</th>
+     <th style="padding:10px 8px;text-align:left">Parentage/Spouse Name</th>
+     <th style="padding:10px 8px;text-align:left">Full Address</th>
+     <th style="padding:10px 8px;text-align:left">Present Status</th>
+     <th style="padding:10px 8px;text-align:right">Processing Fees</th>
+     <th style="padding:10px 8px;text-align:right">Total Received</th>
+     <th style="padding:10px 8px;text-align:right">Net Profit</th>
+     <th style="padding:10px 8px;text-align:center">Payment Status</th>
+     <th style="padding:10px 8px;text-align:center">Action</th>
+    </tr>
+   </thead>
+   <tbody id="swPayTableBody"></tbody>
+  </table>
+ </div>
+ </div>
+ <div class="bottom"><span>Database Management System 2.0 · Social Welfare Payment Summary</span></div>
+ <div class="toast" id="swPayToast" role="status"></div>
 </section>
 <section id="revenueScreen" class="hidden">
 <div class="welcome"><div><div class="eyebrow">Data Manager · Revenue Department</div><h2>Revenue Department</h2><p>Select the certificate category you want to manage.</p></div><div class="user-pill"><strong>6 SUB-MODULES</strong><small>Certificates and records</small></div></div>
@@ -6390,7 +6507,8 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
 
  <form id="birthPayForm" class="am-form-card" style="margin-bottom:18px">
   <div class="lsp-student-card">
-   <h4><span>🔎 1. Select Entry (Category-Wise)</span><span class="lsp-cat-badge">Auto-Fill (Read-Only)</span></h4>
+   <h4><span>🔎 1. Select Entry (Category-Wise)</span><span class="lsp-cat-badge" id="birthPaySourceHint">Auto-Fill (Read-Only)</span></h4>
+   <div class="pm-substage-row" id="birthPayStagePicker" style="margin:6px 0 10px"></div>
    <div class="filter-grid">
     <label style="grid-column:1 / -1">Select Entry *
      <select id="birthPaySelectEntry" required>
@@ -6805,31 +6923,22 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
     <button type="button" class="pm-btn back-light" id="pmBackToHubBtn">← Back to Payment Management</button>
    </div>
 
-   <div class="pm-submod-cards">
-    <button type="button" class="pm-submod-card" id="pmTabAddEntry" data-pm-view="entry">
-     <div><strong>➕ Add New Entry</strong><small>Select File No. → Auto-fill details → Save Payment</small></div>
-     <span class="pm-sub-cnt">Form</span>
-    </button>
-    <button type="button" class="pm-submod-card active" id="pmTabSummary" data-pm-view="summary">
-     <div><strong>📊 Payment Summary</strong><small>Dashboard Totals, Filters, Edit/Delete, Excel &amp; PDF</small></div>
-     <span class="pm-sub-cnt" id="pmActiveSummaryCnt">0</span>
-    </button>
-   </div>
+   <!-- Top Add New Entry / Payment Summary switcher removed for direct single-page workflow -->
 
    <div id="pmToast" class="pm-toast hidden" role="status"></div>
 
    <!-- SUB-MODULE A: ADD NEW ENTRY (Full Page Form) -->
-   <div id="pmEntryView" class="pm-entry-card hidden">
+   <div id="pmEntryView" class="pm-entry-card" style="margin-bottom:18px">
     <form id="pmInlineEntryForm">
      <div class="pm-form-sec">
-      <h4><span>📁 1. Select Category &amp; File Number</span><span id="pmInlineSourceHint" style="font-size:11.5px;color:#059669;font-weight:700"></span></h4>
+      <h4><span>🔎 1. Select Entry (Category-Wise)</span><span id="pmInlineSourceHint" style="font-size:11.5px;color:#059669;font-weight:700"></span></h4>
       <div class="pm-form-grid">
        <div class="pm-full" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px" id="pmStagePicker">
         <button type="button" class="pm-btn primary" id="pmPickUnderBtn" data-pm-pick="under">⏳ Under Process Cards</button>
         <button type="button" class="pm-btn ghost" id="pmPickDoneBtn" data-pm-pick="done">✅ Approved Cards</button>
        </div>
        <div class="pm-full pm-substage-row" id="pmSubStagePicker"></div>
-       <label class="pm-full">Select File Number<select id="pmInlineFileSelect" required></select></label>
+       <label class="pm-full">Select Entry (Category-Wise) *<select id="pmInlineFileSelect" required></select></label>
       </div>
      </div>
 
@@ -6844,7 +6953,6 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
      </div>
 
      <div class="pm-actions-bar" style="justify-content:flex-end;padding-top:10px;border-top:1px solid #e2e8f0">
-      <button type="button" class="pm-btn ghost" id="pmInlineGoSummaryBtn">View Payment Summary →</button>
       <button type="submit" class="pm-btn primary">💾 Save Entry</button>
      </div>
     </form>
@@ -8231,7 +8339,7 @@ function refreshSubmoduleCounts(){
   set('cntBirthRej',`Rejected: ${birth.filter(r=>r.status==='Rejected').length}`);
 }
 
-function show(which){['labourPaymentSummaryScreen','aepsHubScreen','aepsEntryScreen','aepsPendingScreen','aepsReportsScreen','chullahHubScreen','chullahEntryScreen','chullahListScreen','homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspRejectedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','smasRejectedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','oapRejectedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','birthRejectedScreen','birthPaySummaryScreen','socialWelfareScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panNewRejectedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','panCorrRejectedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+function show(which){['labourPaymentSummaryScreen','aepsHubScreen','aepsEntryScreen','aepsPendingScreen','aepsReportsScreen','chullahHubScreen','chullahEntryScreen','chullahListScreen','homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspRejectedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','smasRejectedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','oapRejectedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','birthRejectedScreen','birthPaySummaryScreen','socialWelfareScreen','swPaySummaryScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panNewRejectedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','panCorrRejectedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -9335,6 +9443,7 @@ const DBMS_CLOUD_CONFIG = {
     'dbms_lma_records_v1',
     'dbms_smas_records_v1',
     'dbms_oap_records_v1',
+    'dbms_sw_pay_summary_v1',
     'dbms_rev_dom_v1',
     'dbms_rev_unm_v1',
     'dbms_rev_une_v1',
@@ -26130,11 +26239,11 @@ document.addEventListener('click', function(e){
     activeSubView = view;
     $p('pmTabAddEntry')?.classList.toggle('active', view === 'entry');
     $p('pmTabSummary')?.classList.toggle('active', view === 'summary');
-    $p('pmEntryView')?.classList.toggle('hidden', view !== 'entry');
-    $p('pmSummaryView')?.classList.toggle('hidden', view !== 'summary');
+    $p('pmEntryView')?.classList.remove('hidden');
+    $p('pmSummaryView')?.classList.remove('hidden');
     updateHubBadges();
-    if(view === 'entry') initInlineEntryForm();
-    else renderTable();
+    initInlineEntryForm();
+    renderTable();
   }
 
   function syncStagePickButtons(){
@@ -26350,17 +26459,34 @@ document.addEventListener('click', function(e){
     const uBtn = $p('pmPickUnderBtn'), dBtn = $p('pmPickDoneBtn');
     if(uBtn) uBtn.textContent = (activeCat==='scholarship'?'⏳ Under Process Applications':'⏳ Under Process Cards') + ` (${cntU})`;
     if(dBtn) dBtn.textContent = (activeCat==='new'?'✅ Approved Cards':(activeCat==='renewal'?'✅ Renewed Cards':'✅ Approved / Sanctioned')) + ` (${cntD})`;
+    // Filter dropdown strictly to the selected category/stage (excluding already-added)
+    const availOpts = opts.filter(o => !existingSet.has(String(o.fileNo || '')));
+    const skippedOpts = opts.length - availOpts.length;
+    const catLabelTxt = activeStagePick === 'done'
+      ? (activeCat==='new'?'Approved Cards':(activeCat==='renewal'?'Renewed Cards':'Approved / Sanctioned'))
+      : (activeSubStage === 'ALL' ? 'All Under Process' : activeSubStage);
+    const groupMap = {};
+    availOpts.forEach(o => {
+      const gName = o.stageLabel || 'Other';
+      if(!groupMap[gName]) groupMap[gName] = [];
+      groupMap[gName].push(o);
+    });
     if($p('pmInlineSourceHint')){
-      const stageLbl = activeStagePick==='done' ? (activeCat==='new'?'Approved':(activeCat==='renewal'?'Renewed':'Approved/Sanctioned')) : (activeSubStage==='ALL'?'All Under Process':activeSubStage);
-      $p('pmInlineSourceHint').textContent = `${opts.length} ${stageLbl} files shown`;
+      $p('pmInlineSourceHint').textContent = `${availOpts.length} available (${skippedOpts} already added) · ${catLabelTxt}`;
     }
     const sel = $p('pmInlineFileSelect');
     if(sel){
-      sel.innerHTML = `<option value="">-- Select ${activeCat==='new'?'New Labour Card':(activeCat==='renewal'?'Renewal Card':'Scholarship')} File Number --</option>` +
-        opts.map(o=>{
-          const doneTag = existingSet.has(o.fileNo) ? ' [Already Added]' : '';
-          return `<option value="${esc(o.srcId)}">${esc(o.fileNo)} — ${esc(o.workerName)} (${esc(o.stageLabel)})${doneTag}</option>`;
-        }).join('');
+      let out = `<option value="">-- Select ${catLabelTxt} Entry (${availOpts.length} available${skippedOpts ? ', ' + skippedOpts + ' already added' : ''}) --</option>`;
+      Object.keys(groupMap).forEach(gName => {
+        const list = groupMap[gName];
+        if(!list.length) return;
+        out += `<optgroup label="${esc(gName)} (${list.length})">`;
+        list.forEach(o => {
+          out += `<option value="${esc(o.srcId)}">${esc(o.fileNo)} — ${esc(o.workerName)}</option>`;
+        });
+        out += '</optgroup>';
+      });
+      sel.innerHTML = out;
     }
     renderAutoFieldsInto($p('pmInlineAutoGrid'), null);
     renderPayFieldsInto($p('pmInlinePayGrid'), null, 'pmIn');
@@ -26825,7 +26951,7 @@ document.addEventListener('click', function(e){
 
   // Event bindings
   document.querySelectorAll('[data-pm-open]').forEach(btn=>{
-    btn.addEventListener('click', ()=>openModule(btn.dataset.pmOpen, 'summary'));
+    btn.addEventListener('click', ()=>{ window._pmActiveCat = btn.dataset.pmOpen; openModule(btn.dataset.pmOpen, 'summary'); if(typeof window._refreshPaySummaryTabs==='function') setTimeout(window._refreshPaySummaryTabs, 40); });
   });
   $p('pmBackToHubBtn')?.addEventListener('click', showHub);
   $p('pmTabAddEntry')?.addEventListener('click', ()=>switchSubView('entry'));
@@ -27114,19 +27240,53 @@ window.dbmsNormalizeDirectCustomer();
     if($('birthPayCountPill')) $('birthPayCountPill').textContent = `${n} ENTRIES`;
   }
 
+  let birthActivePickCat = 'ALL';
   function fillEntryDropdown(){
     const sel = $('birthPaySelectEntry'); if(!sel) return;
     const prev = sel.value;
     const all = loadBirth();
-    const groups = {};
-    CAT_ORDER.forEach(c => groups[c] = []);
+    const addedSet = new Set(loadPay().map(p => String(p.birthId || '')));
+    const groupsAll = {};
+    const groupsAvail = {};
+    CAT_ORDER.forEach(c => { groupsAll[c] = []; groupsAvail[c] = []; });
     all.forEach(r => {
       const cat = CAT_ORDER.includes(r.status) ? r.status : 'Not Submitted';
-      groups[cat].push(r);
+      groupsAll[cat].push(r);
+      if(!addedSet.has(String(r.id || ''))) groupsAvail[cat].push(r);
     });
-    let out = '<option value="">-- Select Birth Certificate Entry (Category-Wise) --</option>';
-    CAT_ORDER.forEach(cat => {
-      const list = groups[cat];
+    const totalAvail = all.filter(r => !addedSet.has(String(r.id || ''))).length;
+    const picker = $('birthPayStagePicker');
+    if(picker){
+      const labelOf = c => c === 'Approved' ? 'Approved & Issued' : c;
+      picker.innerHTML =
+        `<button type="button" class="pm-substage-btn${birthActivePickCat==='ALL'?' active':''}" data-bp-cat="ALL">All Categories (${totalAvail})</button>` +
+        CAT_ORDER.map(cat => {
+          const c = groupsAvail[cat].length;
+          return `<button type="button" class="pm-substage-btn${birthActivePickCat===cat?' active':''}" data-bp-cat="${esc(cat)}">${esc(labelOf(cat))} (${c})</button>`;
+        }).join('');
+      picker.querySelectorAll('[data-bp-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          birthActivePickCat = btn.dataset.bpCat;
+          if(sel) sel.value = '';
+          ['birthPayChild','birthPayGender','birthPayFather','birthPayMother','birthPayAddress','birthPayReferred'].forEach(id => {
+            if($(id)) $(id).value = '';
+          });
+          fillEntryDropdown();
+        });
+      });
+    }
+    const catsToShow = birthActivePickCat === 'ALL' ? CAT_ORDER : [birthActivePickCat];
+    const availFiltered = [];
+    const totalInPick = catsToShow.reduce((acc, c) => acc + (groupsAll[c]?.length || 0), 0);
+    catsToShow.forEach(c => (groupsAvail[c] || []).forEach(r => availFiltered.push(r)));
+    const skippedFiltered = totalInPick - availFiltered.length;
+    const catLabel = birthActivePickCat === 'ALL' ? 'All Categories' : (birthActivePickCat === 'Approved' ? 'Approved & Issued' : birthActivePickCat);
+    if($('birthPaySourceHint')){
+      $('birthPaySourceHint').textContent = `${availFiltered.length} available (${skippedFiltered} already added) · ${catLabel}`;
+    }
+    let out = `<option value="">-- Select ${esc(catLabel)} Entry (${availFiltered.length} available${skippedFiltered ? ', ' + skippedFiltered + ' already added' : ''}) --</option>`;
+    catsToShow.forEach(cat => {
+      const list = groupsAvail[cat] || [];
       if(!list.length) return;
       const label = cat === 'Approved' ? 'Approved & Issued' : cat;
       out += `<optgroup label="${esc(label)} (${list.length})">`;
@@ -27137,7 +27297,7 @@ window.dbmsNormalizeDirectCustomer();
       out += '</optgroup>';
     });
     sel.innerHTML = out;
-    if(prev) sel.value = prev;
+    if(prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
   }
 
   function fillSourceFilter(){
@@ -27168,6 +27328,7 @@ window.dbmsNormalizeDirectCustomer();
     });
     if($('birthPayStatus')) $('birthPayStatus').value = 'Pending';
     syncProfitPreview();
+    fillEntryDropdown();
   }
 
   function getFiltered(){
@@ -27186,12 +27347,42 @@ window.dbmsNormalizeDirectCustomer();
   }
 
   function updateBulkBtn(){
-    const cnt = document.querySelectorAll('#birthPayRows input.bpay-cb:checked').length;
+    const checked = Array.from(document.querySelectorAll('#birthPayRows input.bpay-cb:checked'));
+    const cnt = checked.length;
     const btn = $('birthPayDeleteSelected');
     if(btn){
       btn.classList.toggle('hidden', cnt === 0);
       btn.disabled = cnt === 0;
       if($('birthPayDelCount')) $('birthPayDelCount').textContent = String(cnt);
+    }
+    let bar = $('birthPaySelCalcBar');
+    if(!bar){
+      const rowsEl = $('birthPayRows');
+      const wrap = rowsEl ? (rowsEl.closest('.table-wrap') || rowsEl.closest('table')) : null;
+      if(wrap && wrap.parentNode){
+        bar = document.createElement('div');
+        bar.id = 'birthPaySelCalcBar';
+        bar.style.cssText = 'display:none;margin:10px 0;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#ecfdf5,#f5f3ff);border:1.5px solid #a7f3d0;font-size:12.5px;font-weight:700;color:#0f172a;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 3px 10px rgba(15,23,42,.06)';
+        wrap.parentNode.insertBefore(bar, wrap);
+      }
+    }
+    if(bar){
+      if(!cnt){ bar.style.display = 'none'; }
+      else {
+        const idSet = new Set(checked.map(cb => String(cb.value)));
+        const selRows = loadPay().filter(r => idSet.has(String(r.id)));
+        const totApp = selRows.reduce((s, r) => s + Number(r.approvalFee || r.approvalFees || 0), 0);
+        const totRec = selRows.reduce((s, r) => s + Number(r.totalReceived || 0), 0);
+        const totProf = totRec - totApp;
+        const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        bar.style.display = 'flex';
+        bar.innerHTML = `<span style="color:#4c1d95;font-weight:800">🧮 Selected Auto-Calculation (${cnt} ${cnt===1?'Entry':'Entries'})</span>
+         <span style="display:flex;gap:14px;flex-wrap:wrap">
+          <span>Approval Fees: <strong style="color:#1e3a8a">${fmt(totApp)}</strong></span>
+          <span>Total Received: <strong style="color:#0f766e">${fmt(totRec)}</strong></span>
+          <span>Total Profit: <strong style="color:${totProf>=0?'#15803d':'#b91c1c'}">${fmt(totProf)}</strong></span>
+         </span>`;
+      }
     }
   }
 
@@ -27513,6 +27704,8 @@ window.dbmsNormalizeDirectCustomer();
     if(/\b(revert|revoke|reject|resubmit|restore|undo|back|cancel|edit|pay|print|receipt|view|approve|issue|submit|forward|filter|chip|tag|no|close)\b/i.test(txt)) return;
     const attrNames = Array.from(btn.attributes || []).map(a => a.name).join(' ');
     if(/(revert|revoke|reject|resubmit|restore|undo|edit|pay|view|approve|issue|submit|forward)/i.test(attrNames)) return;
+    // Skip buttons that already open their own dbmsProConfirm modal (prevents double confirmation)
+    if(btn.hasAttribute('data-sw-del') || btn.id === 'swPayDeleteSelectedBtn' || btn.hasAttribute('data-own-confirm')) return;
     if(typeof window.dbmsProConfirm !== 'function') return;
 
     // Intercept & show the exact same Smart Delete Permanently modal as Revenue
@@ -27819,6 +28012,675 @@ window.dbmsNormalizeDirectCustomer();
     }
     toast.style.display = 'flex';
   });
+})();
+</script>
+
+<script id="pmSelectedAutoCalc">
+(function(){
+  const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  function updatePmSelCalc(){
+    const tbody = document.getElementById('pmTableBody');
+    if(!tbody) return;
+    const checked = Array.from(tbody.querySelectorAll('input.pm-row-cb:checked'));
+    let bar = document.getElementById('pmSelCalcBar');
+    if(!bar){
+      const wrap = tbody.closest('.table-wrap') || tbody.closest('table');
+      if(wrap && wrap.parentNode){
+        bar = document.createElement('div');
+        bar.id = 'pmSelCalcBar';
+        bar.style.cssText = 'display:none;margin:10px 0;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#ecfdf5,#f5f3ff);border:1.5px solid #a7f3d0;font-size:12.5px;font-weight:700;color:#0f172a;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 3px 10px rgba(15,23,42,.06)';
+        wrap.parentNode.insertBefore(bar, wrap);
+      }
+    }
+    if(!bar) return;
+    if(!checked.length){ bar.style.display = 'none'; return; }
+    let data = { new:[], renewal:[], scholarship:[] };
+    try { data = JSON.parse(localStorage.getItem('dbms_pay_mgmt_v1') || '{}') || data; } catch(_) {}
+    const idSet = new Set(checked.map(cb => String(cb.value)));
+    const allRecs = [].concat(data.new || [], data.renewal || [], data.scholarship || []);
+    const selRecs = allRecs.filter(r => idSet.has(String(r.id)));
+    let totBase = 0, totExtra = 0, totRec = 0, baseLbl = 'Online Fees', extraLbl = 'Approval Fees';
+    selRecs.forEach(r => {
+      const cat = r.entryCat || '';
+      totRec += Number(r.totalReceived || 0);
+      if(cat === 'new'){
+        totBase += Number(r.onlineFees || 0);
+        totExtra += Number(r.approvalFees !== undefined ? r.approvalFees : 500);
+      } else if(cat === 'renewal'){
+        baseLbl = 'Renewal Fees';
+        totBase += Number(r.renewalFees || r.totalFees || 0);
+        totExtra += Number(r.approvalFees || 0);
+      } else {
+        baseLbl = 'Form / Sanction Fees';
+        totBase += Number(r.formFees || r.onlineFees || 0);
+        totExtra += Number(r.approvalFees || r.otherCharges || 0);
+      }
+    });
+    const totCost = totBase + totExtra;
+    const totProf = totRec - totCost;
+    bar.style.display = 'flex';
+    bar.innerHTML = `<span style="color:#4c1d95;font-weight:800">🧮 Selected Auto-Calculation (${selRecs.length} ${selRecs.length===1?'Entry':'Entries'})</span>
+      <span style="display:flex;gap:14px;flex-wrap:wrap">
+       <span>${baseLbl}: <strong style="color:#1e3a8a">${inr(totBase)}</strong></span>
+       ${totExtra > 0 ? `<span>${extraLbl}: <strong style="color:#6d28d9">${inr(totExtra)}</strong></span>` : ''}
+       <span>Total Received: <strong style="color:#0f766e">${inr(totRec)}</strong></span>
+       <span>Total Profit: <strong style="color:${totProf>=0?'#15803d':'#b91c1c'}">${inr(totProf)}</strong></span>
+      </span>`;
+  }
+  document.addEventListener('change', e => {
+    if(e.target && (e.target.matches('input.pm-row-cb') || e.target.id === 'pmSelectAllCb')){
+      setTimeout(updatePmSelCalc, 20);
+    }
+  });
+  document.addEventListener('click', e => {
+    if(e.target && e.target.closest('#pmTableBody, #pmSelectAllCb, [data-pm-cat], #pmDeleteSelectedBtn')){
+      setTimeout(updatePmSelCalc, 40);
+    }
+  });
+})();
+</script>
+
+<style id="paySummaryCatTabsCss">
+.ps-cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px;align-items:center}
+.ps-cat-tab{padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:800;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.ps-cat-tab:hover{border-color:#7c3aed;color:#4c1d95;transform:translateY(-1px)}
+.ps-cat-tab .ps-cnt{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;background:#f1f5f9;color:#0f172a}
+.ps-cat-tab.active{background:linear-gradient(135deg,#059669 0%,#7c3aed 100%);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(124,58,237,.25)}
+.ps-cat-tab.active .ps-cnt{background:rgba(255,255,255,.24);color:#fff}
+.ps-cat-tab.pend.active{background:linear-gradient(135deg,#d97706 0%,#ea580c 100%);box-shadow:0 6px 14px rgba(217,119,6,.28)}
+.ps-cat-tab.rcvd.active{background:linear-gradient(135deg,#059669 0%,#0d9488 100%);box-shadow:0 6px 14px rgba(5,150,105,.28)}
+</style>
+<script id="paySummaryCategoryTabs">
+(function(){
+  function getBirthPayList(){
+    try { return JSON.parse(localStorage.getItem('dbms_birth_pay_summary_v1') || '[]') || []; } catch(_) { return []; }
+  }
+  function getLabourPayList(){
+    try {
+      const d = JSON.parse(localStorage.getItem('dbms_pay_mgmt_v1') || '{}') || {};
+      let cat = window._pmActiveCat || '';
+      if(!cat){
+        const ttl = String(document.getElementById('pmActiveCatTitle')?.textContent || document.getElementById('pmModuleTitle')?.textContent || '').toLowerCase();
+        if(ttl.includes('renewal')) cat = 'renewal';
+        else if(ttl.includes('scholar')) cat = 'scholarship';
+        else cat = 'new';
+      }
+      if(cat === 'renewal') return Array.isArray(d.renewal) ? d.renewal : [];
+      if(cat === 'scholarship') return Array.isArray(d.scholarship) ? d.scholarship : [];
+      return Array.isArray(d.new) ? d.new : [];
+    } catch(_) { return []; }
+  }
+  function ensureTabs(barId, anchorSel, selectId, getListFn){
+    const sel = document.getElementById(selectId);
+    if(!sel) return;
+    let bar = document.getElementById(barId);
+    if(!bar){
+      const anchor = sel.closest('.pm-toolbar, .toolbar, .filter-grid') || sel.parentNode;
+      if(!anchor || !anchor.parentNode) return;
+      bar = document.createElement('div');
+      bar.id = barId;
+      bar.className = 'ps-cat-tabs';
+      bar.innerHTML =
+        `<button type="button" class="ps-cat-tab pend" data-val="Pending">⏳ Pending Payment <span class="ps-cnt" data-k="pend">0</span></button>` +
+        `<button type="button" class="ps-cat-tab rcvd" data-val="Received">✅ Received Payment <span class="ps-cnt" data-k="rcvd">0</span></button>`;
+      anchor.parentNode.insertBefore(bar, anchor);
+      // Default to Pending Payment (no All tab)
+      if(!sel.value || (sel.value !== 'Pending' && sel.value !== 'Received')){
+        sel.value = 'Pending';
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      bar.addEventListener('click', ev => {
+        const b = ev.target.closest('button[data-val]');
+        if(!b) return;
+        sel.value = b.dataset.val;
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        refreshOne(bar, sel, getListFn);
+      });
+      sel.addEventListener('change', () => refreshOne(bar, sel, getListFn));
+      sel.addEventListener('input', () => refreshOne(bar, sel, getListFn));
+    }
+    refreshOne(bar, sel, getListFn);
+  }
+  function refreshOne(bar, sel, getListFn){
+    const list = getListFn();
+    const pend = list.filter(r => String(r.paymentStatus || 'Pending').trim().toLowerCase() === 'pending').length;
+    const rcvd = list.filter(r => String(r.paymentStatus || '').trim().toLowerCase() === 'received').length;
+    const cAll = bar.querySelector('[data-k="all"]');
+    const cPend = bar.querySelector('[data-k="pend"]');
+    const cRcvd = bar.querySelector('[data-k="rcvd"]');
+    if(cAll) cAll.textContent = String(list.length);
+    if(cPend) cPend.textContent = String(pend);
+    if(cRcvd) cRcvd.textContent = String(rcvd);
+    if(!sel.value || (sel.value !== 'Pending' && sel.value !== 'Received')){
+      sel.value = 'Pending';
+    }
+    const cur = String(sel.value || 'Pending');
+    bar.querySelectorAll('button[data-val]').forEach(b => {
+      b.classList.toggle('active', b.dataset.val === cur);
+    });
+  }
+  function refreshAllTabs(){
+    ensureTabs('birthPayCatTabsBar', '#birthPayFilterStatus', 'birthPayFilterStatus', getBirthPayList);
+    ensureTabs('pmPayCatTabsBar', '#pmStatusFilter', 'pmStatusFilter', getLabourPayList);
+  }
+  window._refreshPaySummaryTabs = refreshAllTabs;
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(refreshAllTabs, 250));
+  else setTimeout(refreshAllTabs, 250);
+  document.addEventListener('click', () => setTimeout(refreshAllTabs, 120));
+  document.addEventListener('submit', () => setTimeout(refreshAllTabs, 180));
+  document.addEventListener('change', () => setTimeout(refreshAllTabs, 120));
+})();
+</script>
+<script id="swPaySummaryModule">
+(function(){
+  const PAY_KEY = 'dbms_sw_pay_summary_v1';
+  const SMAS_KEY = 'dbms_smas_records_v1';
+  const OAP_KEY = 'dbms_oap_records_v1';
+  const SMAS_STAGES = [
+    'Not Submitted','Pending at TSWO Field Verification','Pending at DSWO Online Verification',
+    'Pending at DDC Portal','Pending at Director SWD Finance','Pending at Pool Director SWD Finance',
+    'Reverted Cases','Sanctioned','Disbursed Cases','Payment Failed Cases','Rejected Cases'
+  ];
+  const OAP_STAGES = [
+    'Not Submitted','Pending at TSWO Verification','Pending at DSWO Verification',
+    'Push to Pool DSWO','Reverted Cases','Sanctioned','Rejected Cases'
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const money = v => '₹' + (Number(v)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  let activeSub = 'smas';
+  let activeStage = 'ALL';
+  let activePayTab = 'Pending';
+  let editingId = null;
+  let selectedDraft = null;
+  const checkedIds = new Set();
+
+  function loadPay(){
+    try {
+      const d = JSON.parse(localStorage.getItem(PAY_KEY) || '{}') || {};
+      return { smas: Array.isArray(d.smas) ? d.smas : [], oap: Array.isArray(d.oap) ? d.oap : [] };
+    } catch(_){ return { smas: [], oap: [] }; }
+  }
+  function savePay(d){
+    try { localStorage.setItem(PAY_KEY, JSON.stringify(d)); } catch(_){}
+  }
+  function loadSource(sub){
+    try {
+      const raw = JSON.parse(localStorage.getItem(sub === 'smas' ? SMAS_KEY : OAP_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch(_){ return []; }
+  }
+  function stageList(){ return activeSub === 'smas' ? SMAS_STAGES : OAP_STAGES; }
+  function normRec(r, sub){
+    if(sub === 'smas'){
+      const st = SMAS_STAGES.includes(r.status) ? r.status : 'Not Submitted';
+      return {
+        srcId: String(r.id || r.fileNo || ''),
+        fileNo: String(r.fileNo || ''),
+        name: String(r.brideName || r.name || ''),
+        parentage: String(r.fatherName || r.parentage || ''),
+        address: String(r.address || ''),
+        mobile: String(r.mobile || ''),
+        refNo: String(r.appNo || r.refNo || ''),
+        extraLabel: 'Marriage Date',
+        extraVal: String(r.marriageDate || ''),
+        status: st
+      };
+    }
+    const st = OAP_STAGES.includes(r.status) ? r.status : 'Not Submitted';
+    return {
+      srcId: String(r.id || r.fileNo || ''),
+      fileNo: String(r.fileNo || ''),
+      name: String(r.name || ''),
+      parentage: String(r.parentage || ''),
+      address: String(r.address || ''),
+      mobile: String(r.mobile || ''),
+      refNo: String(r.refNo || r.appNo || ''),
+      extraLabel: 'Pension Category',
+      extraVal: String(r.category || 'Old Age Pension'),
+      status: st
+    };
+  }
+  function showToast(msg){
+    const t = $('swPayToast'); if(!t) return;
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  function syncProfit(){
+    const fee = parseFloat($('swPayFee')?.value || '0') || 0;
+    const rec = parseFloat($('swPayReceived')?.value || '0') || 0;
+    const prof = rec - fee;
+    const el = $('swPayProfitPreview');
+    if(el){
+      el.value = money(prof);
+      el.style.color = prof < 0 ? '#991b1b' : '#166534';
+      el.style.background = prof < 0 ? '#fee2e2' : '#ecfdf5';
+    }
+  }
+  function renderAutoGrid(rec){
+    const g = $('swPayAutoGrid'); if(!g) return;
+    if(!rec){
+      g.innerHTML = `<div class="pm-full" style="color:#64748b;font-size:12.5px;padding:6px 0">Select an entry above to auto-fill applicant details.</div>`;
+      return;
+    }
+    const fields = [
+      ['File No.', rec.fileNo],
+      [activeSub==='smas'?'Bride Name':'Applicant Name', rec.name],
+      [activeSub==='smas'?"Father's Name":'Parentage / Spouse', rec.parentage],
+      ['Mobile', rec.mobile],
+      ['Reference No.', rec.refNo || '—'],
+      [rec.extraLabel, rec.extraVal || '—'],
+      ['Current Stage', rec.status],
+      ['Address', rec.address || '—']
+    ];
+    g.innerHTML = fields.map(([lbl,val]) =>
+      `<label>${esc(lbl)}<input type="text" readonly value="${esc(val)}" style="background:#f1f5f9;font-weight:700"></label>`
+    ).join('');
+  }
+  function fillDropdown(){
+    const sel = $('swPaySelectEntry'); if(!sel) return;
+    const allRaw = loadSource(activeSub).map(r => normRec(r, activeSub));
+    const payList = loadPay()[activeSub] || [];
+    const addedSet = new Set(payList.map(p => String(p.srcId || p.fileNo || '')));
+    const stages = stageList();
+    const groupsAvail = {};
+    const groupsAll = {};
+    stages.forEach(s => { groupsAvail[s] = []; groupsAll[s] = []; });
+    allRaw.forEach(r => {
+      groupsAll[r.status].push(r);
+      if(!addedSet.has(r.srcId) && !addedSet.has(r.fileNo)) groupsAvail[r.status].push(r);
+    });
+    const totalAvail = allRaw.filter(r => !addedSet.has(r.srcId) && !addedSet.has(r.fileNo)).length;
+    const picker = $('swPayStagePicker');
+    if(picker){
+      picker.innerHTML =
+        `<button type="button" class="pm-substage-btn${activeStage==='ALL'?' active':''}" data-sw-st="ALL">All Categories (${totalAvail})</button>` +
+        stages.map(st => {
+          const c = (groupsAvail[st] || []).length;
+          return `<button type="button" class="pm-substage-btn${activeStage===st?' active':''}" data-sw-st="${esc(st)}">${esc(st)} (${c})</button>`;
+        }).join('');
+      picker.querySelectorAll('[data-sw-st]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeStage = b.dataset.swSt;
+          selectedDraft = null;
+          renderAutoGrid(null);
+          fillDropdown();
+        });
+      });
+    }
+    const catsToShow = activeStage === 'ALL' ? stages : [activeStage];
+    const availFiltered = [];
+    let totalInPick = 0;
+    catsToShow.forEach(c => {
+      totalInPick += (groupsAll[c] || []).length;
+      (groupsAvail[c] || []).forEach(r => availFiltered.push(r));
+    });
+    const skipped = totalInPick - availFiltered.length;
+    const label = activeStage === 'ALL' ? 'All Categories' : activeStage;
+    if($('swPaySourceHint')) $('swPaySourceHint').textContent = `${availFiltered.length} available (${skipped} already added) · ${label}`;
+    let out = `<option value="">-- Select ${esc(label)} Entry (${availFiltered.length} available${skipped ? ', ' + skipped + ' already added' : ''}) --</option>`;
+    catsToShow.forEach(cat => {
+      const list = groupsAvail[cat] || [];
+      if(!list.length) return;
+      out += `<optgroup label="${esc(cat)} (${list.length})">`;
+      list.forEach(r => {
+        out += `<option value="${esc(r.srcId)}">${esc(r.fileNo)} — ${esc(r.name)}${r.parentage ? ' ('+esc(r.parentage)+')' : ''}</option>`;
+      });
+      out += '</optgroup>';
+    });
+    sel.innerHTML = out;
+  }
+  function updateSelCalc(rows){
+    const bar = $('swPaySelCalcBar');
+    const delBtn = $('swPayDeleteSelectedBtn');
+    const delCnt = $('swPayDelSelCnt');
+    const picked = rows.filter(r => checkedIds.has(r.id));
+    if(delBtn && delCnt){
+      delCnt.textContent = String(picked.length);
+      delBtn.classList.toggle('hidden', picked.length === 0);
+    }
+    if(!bar) return;
+    if(!picked.length){ bar.style.display = 'none'; bar.innerHTML = ''; return; }
+    const fee = picked.reduce((a,r)=>a+(Number(r.fee)||0), 0);
+    const rec = picked.reduce((a,r)=>a+(Number(r.received)||0), 0);
+    const prof = rec - fee;
+    bar.style.display = 'flex';
+    bar.innerHTML =
+      `<span>🧮 Selected: <strong>${picked.length}</strong> ${picked.length===1?'row':'rows'}</span>` +
+      `<span style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">` +
+      `<span>Processing Fees: <strong>${money(fee)}</strong></span>` +
+      `<span>Total Received: <strong style="color:#6ee7b7">${money(rec)}</strong></span>` +
+      `<span>Net Profit: <strong style="color:${prof<0?'#fca5a5':'#fde68a'}">${money(prof)}</strong></span>` +
+      `<button type="button" id="swPayClearSel" style="background:rgba(255,255,255,.15);border:none;color:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:700">Clear</button>` +
+      `</span>`;
+    $('swPayClearSel')?.addEventListener('click', () => { checkedIds.clear(); renderTable(); });
+  }
+  function refreshSwHubCounts(){
+    const data = loadPay();
+    const ms = data.smas || [], oa = data.oap || [];
+    const msP = ms.filter(r=>(r.paymentStatus||'Pending')==='Pending').length;
+    const msR = ms.filter(r=>r.paymentStatus==='Received').length;
+    const oaP = oa.filter(r=>(r.paymentStatus||'Pending')==='Pending').length;
+    const oaR = oa.filter(r=>r.paymentStatus==='Received').length;
+    if($('swHubCntMas')) $('swHubCntMas').textContent = `${ms.length} ${ms.length===1?'Entry':'Entries'}`;
+    if($('swHubPendMas')) $('swHubPendMas').textContent = `Pending: ${msP}`;
+    if($('swHubRcvdMas')) $('swHubRcvdMas').textContent = `Received: ${msR}`;
+    if($('swHubCntOap')) $('swHubCntOap').textContent = `${oa.length} ${oa.length===1?'Entry':'Entries'}`;
+    if($('swHubPendOap')) $('swHubPendOap').textContent = `Pending: ${oaP}`;
+    if($('swHubRcvdOap')) $('swHubRcvdOap').textContent = `Received: ${oaR}`;
+    if($('swPayCountPill')) $('swPayCountPill').textContent = `${ms.length + oa.length} ENTRIES`;
+  }
+  function showSwPayHub(){
+    refreshSwHubCounts();
+    $('swPayHubView')?.classList.remove('hidden');
+    $('swPayDetailView')?.classList.add('hidden');
+    $('swPayBack')?.classList.remove('hidden');
+    $('swPayBackToHub')?.classList.add('hidden');
+  }
+  function openSwSubModule(sub){
+    activeSub = sub === 'oap' ? 'oap' : 'smas';
+    activeStage = 'ALL';
+    activePayTab = 'Pending';
+    checkedIds.clear();
+    $('swPayHubView')?.classList.add('hidden');
+    $('swPayDetailView')?.classList.remove('hidden');
+    $('swPayBack')?.classList.add('hidden');
+    $('swPayBackToHub')?.classList.remove('hidden');
+    resetForm();
+    renderTable();
+  }
+  function renderTable(){
+    refreshSwHubCounts();
+    const data = loadPay();
+    const list = data[activeSub] || [];
+    const pendCnt = list.filter(r => (r.paymentStatus||'Pending') === 'Pending').length;
+    const rcvdCnt = list.filter(r => r.paymentStatus === 'Received').length;
+    if($('swPayCntPend')) $('swPayCntPend').textContent = String(pendCnt);
+    if($('swPayCntRcvd')) $('swPayCntRcvd').textContent = String(rcvdCnt);
+    if($('swPayModuleBannerTitle')) $('swPayModuleBannerTitle').textContent = activeSub==='smas' ? '💍 MAS — Marriage Assistance Payment Summary' : '👴 OAP — Old Age Pension Payment Summary';
+    if($('swPayModuleBannerCount')) $('swPayModuleBannerCount').textContent = `${list.length} ${list.length===1?'Entry':'Entries'}`;
+    document.querySelectorAll('#swPayCatTabsBar [data-sw-pcat]').forEach(b => b.classList.toggle('active', b.dataset.swPcat === activePayTab));
+    if($('swPayFormTitle')) $('swPayFormTitle').textContent = activeSub==='smas' ? '🔎 1. Select MAS (SMAS) Entry (Category-Wise)' : '🔎 1. Select OAP Entry (Category-Wise)';
+
+    const totFee = list.reduce((a,r)=>a+(Number(r.fee)||0), 0);
+    const totRec = list.reduce((a,r)=>a+(Number(r.received)||0), 0);
+    const totProf = totRec - totFee;
+    const kpi = $('swPayKpiGrid');
+    if(kpi){
+      kpi.innerHTML =
+        `<div class="pm-kpi"><small>Total Entries (${activeSub.toUpperCase()})</small><strong>${list.length}</strong></div>` +
+        `<div class="pm-kpi"><small>Total Processing Fees</small><strong>${money(totFee)}</strong></div>` +
+        `<div class="pm-kpi"><small>Total Received</small><strong style="color:#059669">${money(totRec)}</strong></div>` +
+        `<div class="pm-kpi"><small>Total Net Profit</small><strong style="color:${totProf<0?'#dc2626':'#7c3aed'}">${money(totProf)}</strong></div>`;
+    }
+
+    const q = String($('swPaySearch')?.value || '').trim().toLowerCase();
+    const filtered = list.filter(r => (r.paymentStatus||'Pending') === activePayTab).filter(r => {
+      if(!q) return true;
+      return `${r.fileNo} ${r.name} ${r.parentage} ${r.address} ${r.mobile} ${r.refNo} ${r.stage} ${r.paymentStatus}`.toLowerCase().includes(q);
+    });
+    const tb = $('swPayTableBody'); if(!tb) return;
+    if(!filtered.length){
+      tb.innerHTML = `<tr><td colspan="11" style="padding:24px;text-align:center;color:#64748b;font-weight:600">No ${activePayTab} payment entries found for ${activeSub.toUpperCase()}.</td></tr>`;
+      updateSelCalc([]);
+      return;
+    }
+    tb.innerHTML = filtered.map(r => {
+      const prof = (Number(r.received)||0) - (Number(r.fee)||0);
+      const isRcvd = r.paymentStatus === 'Received';
+      return `<tr style="border-bottom:1px solid #e2e8f0">
+        <td style="padding:9px 8px;text-align:center"><input type="checkbox" class="sw-pay-chk" data-id="${esc(r.id)}"${checkedIds.has(r.id)?' checked':''}></td>
+        <td style="padding:9px 8px;font-weight:800;color:#1e293b;white-space:nowrap">${esc(r.fileNo)}</td>
+        <td style="padding:9px 8px;font-weight:700">${esc(r.name)}</td>
+        <td style="padding:9px 8px;color:#475569">${esc(r.parentage || '—')}</td>
+        <td style="padding:9px 8px;color:#475569;font-size:11.5px;max-width:210px">${esc(r.address || '—')}</td>
+        <td style="padding:9px 8px;font-size:11.5px;color:#334155">${esc(r.stage || '—')}</td>
+        <td style="padding:9px 8px;text-align:right;font-weight:700">${money(r.fee)}</td>
+        <td style="padding:9px 8px;text-align:right;font-weight:800;color:#059669">${money(r.received)}</td>
+        <td style="padding:9px 8px;text-align:right;font-weight:900;color:${prof<0?'#dc2626':'#7c3aed'}">${money(prof)}</td>
+        <td style="padding:9px 8px;text-align:center"><span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:${isRcvd?'#dcfce7':'#fef3c7'};color:${isRcvd?'#166534':'#92400e'}">${esc(r.paymentStatus||'Pending')}</span></td>
+        <td style="padding:9px 8px;text-align:center;white-space:nowrap">
+          <div class="pm-ta-wrap">
+            <button type="button" class="pm-ta-btn" data-sw-ta-toggle="1">Take Action ▾</button>
+            <div class="pm-ta-menu hidden">
+              <button type="button" class="pm-ta-item edit" data-sw-edit="${esc(r.id)}">✏️ Edit</button>
+              <button type="button" class="pm-ta-item del" data-sw-del="${esc(r.id)}">🗑️ Delete</button>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+    tb.querySelectorAll('.sw-pay-chk').forEach(ch => {
+      ch.addEventListener('change', () => {
+        if(ch.checked) checkedIds.add(ch.dataset.id); else checkedIds.delete(ch.dataset.id);
+        updateSelCalc(filtered);
+      });
+    });
+    const selAll = $('swPaySelectAll');
+    if(selAll){
+      selAll.checked = filtered.length > 0 && filtered.every(r => checkedIds.has(r.id));
+      selAll.onchange = () => {
+        if(selAll.checked) filtered.forEach(r => checkedIds.add(r.id));
+        else filtered.forEach(r => checkedIds.delete(r.id));
+        renderTable();
+      };
+    }
+    const closeAllSwMenus = () => {
+      document.querySelectorAll('#swPayTableBody .pm-ta-menu').forEach(m => {
+        m.classList.remove('open');
+        m.classList.add('hidden');
+      });
+    };
+    tb.querySelectorAll('[data-sw-ta-toggle]').forEach(tBtn => {
+      tBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const menu = tBtn.nextElementSibling;
+        const wasOpen = menu && menu.classList.contains('open') && !menu.classList.contains('hidden');
+        closeAllSwMenus();
+        if(menu && !wasOpen){
+          menu.classList.remove('hidden');
+          menu.classList.add('open');
+          const r = tBtn.getBoundingClientRect();
+          const mw = menu.offsetWidth || 244;
+          const mh = menu.offsetHeight || 120;
+          const left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw));
+          const top = (r.bottom + mh + 12 > window.innerHeight) ? Math.max(8, r.top - mh - 6) : (r.bottom + 6);
+          menu.style.left = left + 'px';
+          menu.style.top = top + 'px';
+        }
+      });
+    });
+    tb.querySelectorAll('[data-sw-edit]').forEach(btn => {
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        closeAllSwMenus();
+        const rec = (loadPay()[activeSub] || []).find(x => x.id === btn.dataset.swEdit);
+        if(!rec) return;
+        editingId = rec.id;
+        selectedDraft = { srcId: rec.srcId, fileNo: rec.fileNo, name: rec.name, parentage: rec.parentage, address: rec.address, mobile: rec.mobile, refNo: rec.refNo, extraLabel: activeSub==='smas'?'Marriage Date':'Pension Category', extraVal: rec.extraVal || '', status: rec.stage };
+        renderAutoGrid(selectedDraft);
+        if($('swPayFee')) $('swPayFee').value = rec.fee || 0;
+        if($('swPayReceived')) $('swPayReceived').value = rec.received || 0;
+        if($('swPayStatus')) $('swPayStatus').value = rec.paymentStatus || 'Pending';
+        syncProfit();
+        if($('swPaySelectEntry')) $('swPaySelectEntry').required = false;
+        if($('swPaySubmitBtn')) $('swPaySubmitBtn').textContent = '💾 Update Entry';
+        $('swPayCancelEdit')?.classList.remove('hidden');
+        $('swPayForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    tb.querySelectorAll('[data-sw-del]').forEach(btn => {
+      btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        closeAllSwMenus();
+        const id = btn.dataset.swDel;
+        const rec = (loadPay()[activeSub] || []).find(x => x.id === id);
+        const doDel = () => {
+          const d = loadPay();
+          d[activeSub] = (d[activeSub] || []).filter(x => x.id !== id);
+          savePay(d);
+          checkedIds.delete(id);
+          fillDropdown();
+          renderTable();
+          showToast('Payment entry deleted.');
+        };
+        const preview = rec ? `<div class="rev-cfm-preview"><strong>${esc(rec.fileNo)} · ${esc(rec.name)}</strong></div>` : '';
+        if(typeof window.dbmsProConfirm === 'function'){
+          window.dbmsProConfirm({
+            icon: '🗑️',
+            tone: 'danger',
+            title: 'Delete Payment Entry?',
+            subtitle: `Social Welfare · ${activeSub.toUpperCase()} Payment Summary`,
+            body: `${preview}This will remove this payment entry. The original application record remains completely safe.`,
+            okLabel: 'Delete Permanently'
+          }, doDel);
+        } else if(confirm('Delete this payment entry?')) doDel();
+      });
+    });
+    updateSelCalc(filtered);
+  }
+  function resetForm(){
+    editingId = null; selectedDraft = null;
+    $('swPayForm')?.reset();
+    if($('swPayFee')) $('swPayFee').value = '0';
+    if($('swPayReceived')) $('swPayReceived').value = '0';
+    if($('swPayStatus')) $('swPayStatus').value = 'Pending';
+    if($('swPaySelectEntry')) $('swPaySelectEntry').required = true;
+    if($('swPaySubmitBtn')) $('swPaySubmitBtn').textContent = '💾 Save Entry';
+    $('swPayCancelEdit')?.classList.add('hidden');
+    syncProfit();
+    renderAutoGrid(null);
+    fillDropdown();
+  }
+  function openSwPaySummary(sub){
+    if(typeof show === 'function') show('swPaySummaryScreen');
+    else {
+      document.querySelectorAll('section[id]').forEach(s => s.classList.add('hidden'));
+      $('swPaySummaryScreen')?.classList.remove('hidden');
+    }
+    if(sub === 'smas' || sub === 'oap') openSwSubModule(sub);
+    else showSwPayHub();
+  }
+  window.openSwPaySummary = openSwPaySummary;
+
+  $('swOpenPaySummary')?.addEventListener('click', e => {
+    e.stopImmediatePropagation();
+    openSwPaySummary();
+  }, true);
+  $('swPayBack')?.addEventListener('click', () => {
+    if(typeof show === 'function') show('socialWelfareScreen');
+    else {
+      $('swPaySummaryScreen')?.classList.add('hidden');
+      $('socialWelfareScreen')?.classList.remove('hidden');
+    }
+  });
+  $('swPayBackToHub')?.addEventListener('click', showSwPayHub);
+  document.querySelectorAll('[data-sw-open]').forEach(btn => {
+    btn.addEventListener('click', () => openSwSubModule(btn.dataset.swOpen));
+  });
+  document.querySelectorAll('#swPayCatTabsBar [data-sw-pcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePayTab = btn.dataset.swPcat;
+      checkedIds.clear();
+      renderTable();
+    });
+  });
+  $('swPaySelectEntry')?.addEventListener('change', () => {
+    const val = $('swPaySelectEntry').value;
+    selectedDraft = loadSource(activeSub).map(r => normRec(r, activeSub)).find(r => r.srcId === val) || null;
+    renderAutoGrid(selectedDraft);
+  });
+  $('swPayFee')?.addEventListener('input', syncProfit);
+  $('swPayReceived')?.addEventListener('input', syncProfit);
+  $('swPaySearch')?.addEventListener('input', renderTable);
+  $('swPayCancelEdit')?.addEventListener('click', resetForm);
+  $('swPayForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = loadPay();
+    const fee = parseFloat($('swPayFee')?.value || '0') || 0;
+    const rec = parseFloat($('swPayReceived')?.value || '0') || 0;
+    const pSt = $('swPayStatus')?.value || 'Pending';
+    if(editingId){
+      const idx = (d[activeSub] || []).findIndex(x => x.id === editingId);
+      if(idx >= 0){
+        d[activeSub][idx] = { ...d[activeSub][idx], fee, received: rec, profit: rec - fee, paymentStatus: pSt, updatedAt: new Date().toISOString() };
+        savePay(d);
+        activePayTab = pSt;
+        resetForm();
+        renderTable();
+        showToast('Payment entry updated.');
+        return;
+      }
+    }
+    if(!selectedDraft){ alert('Please select an entry first.'); return; }
+    d[activeSub].push({
+      id: 'swpay_' + activeSub + '_' + Date.now(),
+      srcId: selectedDraft.srcId,
+      fileNo: selectedDraft.fileNo,
+      name: selectedDraft.name,
+      parentage: selectedDraft.parentage,
+      address: selectedDraft.address,
+      mobile: selectedDraft.mobile,
+      refNo: selectedDraft.refNo,
+      extraVal: selectedDraft.extraVal,
+      stage: selectedDraft.status,
+      fee, received: rec, profit: rec - fee,
+      paymentStatus: pSt,
+      updatedAt: new Date().toISOString()
+    });
+    savePay(d);
+    activePayTab = pSt;
+    resetForm();
+    renderTable();
+    showToast('Payment entry saved!');
+  });
+  $('swPayDeleteSelectedBtn')?.addEventListener('click', () => {
+    const ids = Array.from(checkedIds);
+    if(!ids.length) return;
+    const doBulkDel = () => {
+      const idSet = new Set(ids);
+      const d = loadPay();
+      d[activeSub] = (d[activeSub] || []).filter(x => !idSet.has(x.id));
+      savePay(d);
+      checkedIds.clear();
+      fillDropdown();
+      renderTable();
+      showToast(`${ids.length} payment ${ids.length===1?'entry':'entries'} deleted.`);
+    };
+    if(typeof window.dbmsProConfirm === 'function'){
+      window.dbmsProConfirm({
+        icon: '🗑️',
+        tone: 'danger',
+        title: 'Delete Selected Payment Entries?',
+        subtitle: `Social Welfare · ${activeSub.toUpperCase()} Payment Summary`,
+        body: `This will permanently remove <strong>${ids.length}</strong> selected payment ${ids.length===1?'entry':'entries'}. Original application records stay safe.`,
+        okLabel: `Delete ${ids.length} Selected`
+      }, doBulkDel);
+    } else if(confirm(`Delete ${ids.length} selected payment entries?`)) doBulkDel();
+  });
+  document.addEventListener('click', ev => {
+    if(!ev.target.closest('.pm-ta-wrap')){
+      document.querySelectorAll('#swPayTableBody .pm-ta-menu').forEach(m => { m.classList.remove('open'); m.classList.add('hidden'); });
+    }
+  });
+  $('swPayExportCsv')?.addEventListener('click', () => {
+    const rows = (loadPay()[activeSub] || []).filter(r => (r.paymentStatus||'Pending') === activePayTab);
+    if(!rows.length){ alert('No entries to export in this tab.'); return; }
+    const header = ['File No','Applicant Name','Parentage/Spouse Name','Full Address','Present Status','Processing Fees','Total Received','Net Profit','Payment Status'];
+    const lines = [header.join(',')].concat(rows.map(r =>
+      [r.fileNo,r.name,r.parentage,r.address,r.stage,r.fee,r.received,(Number(r.received)||0)-(Number(r.fee)||0),r.paymentStatus]
+      .map(v => `"${String(v??'').replace(/"/g,'""')}"`).join(',')
+    ));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `SWD_${activeSub.toUpperCase()}_${activePayTab}_Payments.csv`;
+    a.click();
+  });
+  $('swPayPrintPdf')?.addEventListener('click', () => window.print());
 })();
 </script>
 </body></html>
