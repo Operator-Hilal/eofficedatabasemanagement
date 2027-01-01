@@ -4424,6 +4424,31 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
   </div>
  </div>
 
+ <!-- Section 4: Total Balances (Bank + Cash + Cashbook + Dues) -->
+ <div class="mj-card">
+  <div class="mj-card-hdr"><h2>TOTAL BALANCES (BANK + CASH + DUES)</h2></div>
+  <div class="am-mw-totbal-grid">
+   <table class="mj-kv-table">
+    <tbody>
+     <tr><td>PAYMENT IN BANK A/C</td><td><input type="number" id="amMwBankBalInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td>CASH IN HAND</td><td><input type="number" id="amMwCashHandInput" class="mj-kv-input" step="0.01"></td></tr>
+     <tr><td style="background:#ecfdf5;color:#064e3b">TOTAL BALANCE (Bank + Cash)</td><td id="amMwSumTotalBal" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
+     <tr><td>LIABILITIES (PENDING)</td><td id="amMwSumLiab" style="color:#991b1b">₹0</td></tr>
+     <tr><td>NET WORTH (Total Bal − Liabilities)</td><td id="amMwSumNetWorth">₹0</td></tr>
+    </tbody>
+   </table>
+   <table class="mj-kv-table">
+    <tbody>
+     <tr style="display:none"><td>CASHBOOK IN (THIS MONTH)</td><td id="amMwSumCbIn" style="color:#166534">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK OUT (THIS MONTH)</td><td id="amMwSumCbOut" style="color:#991b1b">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK NET BALANCE</td><td id="amMwSumCbNet">₹0</td></tr>
+     <tr><td>PENDING DUES (INCL. PREV. DUE)</td><td id="amMwSumDuesPending" style="color:#991b1b;font-weight:800">₹0</td></tr>
+     <tr style="display:none"><td>CASHBOOK CLOSING BALANCE</td><td id="amMwSumCbClosing">₹0</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
  <!-- Dedicated Section: Vendor-Wise Liabilities & Stock Ledger -->
  <div class="mj-card" id="amMwLiabSection" style="border-top:4px solid #7c3aed">
   <!-- Header with Mode Switcher -->
@@ -4747,31 +4772,6 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
      </table>
     </div>
    </div>
-  </div>
- </div>
-
- <!-- Section 4: Total Balances (Bank + Cash + Cashbook + Dues) -->
- <div class="mj-card">
-  <div class="mj-card-hdr"><h2>TOTAL BALANCES (BANK + CASH + DUES)</h2></div>
-  <div class="am-mw-totbal-grid">
-   <table class="mj-kv-table">
-    <tbody>
-     <tr><td>PAYMENT IN BANK A/C</td><td><input type="number" id="amMwBankBalInput" class="mj-kv-input" step="0.01"></td></tr>
-     <tr><td>CASH IN HAND</td><td><input type="number" id="amMwCashHandInput" class="mj-kv-input" step="0.01"></td></tr>
-     <tr><td style="background:#ecfdf5;color:#064e3b">TOTAL BALANCE (Bank + Cash)</td><td id="amMwSumTotalBal" style="background:#ecfdf5;color:#064e3b;font-size:15px">₹0</td></tr>
-     <tr><td>LIABILITIES (PENDING)</td><td id="amMwSumLiab" style="color:#991b1b">₹0</td></tr>
-     <tr><td>NET WORTH (Total Bal − Liabilities)</td><td id="amMwSumNetWorth">₹0</td></tr>
-    </tbody>
-   </table>
-   <table class="mj-kv-table">
-    <tbody>
-     <tr style="display:none"><td>CASHBOOK IN (THIS MONTH)</td><td id="amMwSumCbIn" style="color:#166534">₹0</td></tr>
-     <tr style="display:none"><td>CASHBOOK OUT (THIS MONTH)</td><td id="amMwSumCbOut" style="color:#991b1b">₹0</td></tr>
-     <tr style="display:none"><td>CASHBOOK NET BALANCE</td><td id="amMwSumCbNet">₹0</td></tr>
-     <tr><td>PENDING DUES (THIS MONTH)</td><td id="amMwSumDuesPending" style="color:#991b1b;font-weight:800">₹0</td></tr>
-     <tr style="display:none"><td>CASHBOOK CLOSING BALANCE</td><td id="amMwSumCbClosing">₹0</td></tr>
-    </tbody>
-   </table>
   </div>
  </div>
 
@@ -21027,10 +21027,98 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   return computeMonthSummary(allMonths[0]).closeBal;
  }
 
+ function syncCarryForwardLiabilities(rec, store) {
+  if (!rec || !rec.month) return false;
+  const prevMonths = (store || []).filter(r => r.month && r.month < rec.month && Array.isArray(r.liabilities) && r.liabilities.length > 0)
+    .sort((a, b) => b.month.localeCompare(a.month));
+  if (!prevMonths.length) return false;
+  const prevRec = prevMonths[0];
+  const prevVendorDue = {};
+  (prevRec.liabilities || []).forEach(l => {
+   const vName = String(l.name || '').trim();
+   if (!vName) return;
+   const vKey = vName.toUpperCase();
+   const tot = Number(l.total !== undefined ? l.total : (l.amount || 0));
+   const pd = Number(l.paid !== undefined ? l.paid : (l.status === 'Settled' ? tot : 0));
+   const bal = Math.max(0, Math.round((tot - pd) * 100) / 100);
+   if (!prevVendorDue[vKey]) {
+    prevVendorDue[vKey] = {
+     name: vName,
+     owner: l.owner || '',
+     mobile: l.mobile || '',
+     address: l.address || '',
+     due: 0
+    };
+   }
+   prevVendorDue[vKey].due = Math.round((prevVendorDue[vKey].due + bal) * 100) / 100;
+  });
+
+  if (!Array.isArray(rec.liabilities)) rec.liabilities = [];
+  let changed = false;
+
+  // Ensure unpaid dues from previous month are carried forward cleanly (zero duplication)
+  Object.keys(prevVendorDue).forEach(vKey => {
+   const info = prevVendorDue[vKey];
+   const cfIdx = rec.liabilities.findIndex(x => x.carryForward === true && x.carriedFromMonth === prevRec.month && String(x.name || '').trim().toUpperCase() === vKey);
+   if (info.due > 0.009) {
+    if (cfIdx === -1) {
+     rec.liabilities.unshift({
+      id: 'liab_cf_' + prevRec.month + '_' + vKey.replace(/[^A-Z0-9]/g, '').slice(0, 18),
+      name: info.name,
+      owner: info.owner,
+      mobile: info.mobile,
+      address: info.address,
+      date: rec.month + '-01',
+      item: `Opening Due (Carried Forward from ${prevRec.month})`,
+      total: info.due,
+      paid: 0,
+      payments: [],
+      carryForward: true,
+      carriedFromMonth: prevRec.month
+     });
+     changed = true;
+    } else {
+     const ex = rec.liabilities[cfIdx];
+     const exPaid = Number(ex.paid || 0);
+     const hasPays = Array.isArray(ex.payments) && ex.payments.length > 0;
+     if (exPaid <= 0 && !hasPays && Math.abs(Number(ex.total || 0) - info.due) > 0.009) {
+      ex.total = info.due;
+      changed = true;
+     }
+    }
+   } else if (cfIdx !== -1) {
+    const ex = rec.liabilities[cfIdx];
+    const exPaid = Number(ex.paid || 0);
+    const hasPays = Array.isArray(ex.payments) && ex.payments.length > 0;
+    if (exPaid <= 0 && !hasPays) {
+     rec.liabilities.splice(cfIdx, 1);
+     changed = true;
+    }
+   }
+  });
+
+  // Remove stale carry-forward rows whose vendor is no longer due in prevRec
+  for (let i = rec.liabilities.length - 1; i >= 0; i--) {
+   const ex = rec.liabilities[i];
+   if (ex.carryForward === true && ex.carriedFromMonth === prevRec.month) {
+    const vk = String(ex.name || '').trim().toUpperCase();
+    const exPaid = Number(ex.paid || 0);
+    const hasPays = Array.isArray(ex.payments) && ex.payments.length > 0;
+    if ((!prevVendorDue[vk] || prevVendorDue[vk].due <= 0.009) && exPaid <= 0 && !hasPays) {
+     rec.liabilities.splice(i, 1);
+     changed = true;
+    }
+   }
+  }
+  return changed;
+ }
+
  function getOrCreateMonthMeta(ym, saveIfNew = false) {
   const store = readArr(MW_KEY);
   let rec = store.find(r => r.month === ym);
+  let isNew = false;
   if (!rec) {
+   isNew = true;
    rec = {
     month: ym,
     openingBalance: getPrevClosingBalance(ym),
@@ -21039,10 +21127,13 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     liabilities: [],
     updatedAt: new Date().toISOString()
    };
-   if (saveIfNew) {
-    store.push(rec);
-    writeArr(MW_KEY, store);
-   }
+  }
+  const cfChanged = syncCarryForwardLiabilities(rec, store);
+  if (isNew && (saveIfNew || cfChanged)) {
+   store.push(rec);
+   writeArr(MW_KEY, store);
+  } else if (!isNew && cfChanged) {
+   writeArr(MW_KEY, store);
   }
   return rec;
  }
@@ -21473,7 +21564,12 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   $id('amMwSumCbIn').textContent = fmtMoney(sum.totCbIn);
   $id('amMwSumCbOut').textContent = fmtMoney(sum.totCbOut);
   $id('amMwSumCbNet').textContent = fmtMoney(sum.cbNet);
-  $id('amMwSumDuesPending').textContent = fmtMoney(sum.duesTotPending);
+  const _totDuesInclPrev = (Number(sum.duesTotPending) || 0) + (Number(sum.prevDuesPending) || 0);
+  if (Number(sum.prevDuesPending) > 0.009) {
+   $id('amMwSumDuesPending').innerHTML = `${fmtMoney(_totDuesInclPrev)} <small style="display:block;font-size:10px;color:#64748b;font-weight:700">This Month: ${fmtMoney(sum.duesTotPending)} · Prev: ${fmtMoney(sum.prevDuesPending)}</small>`;
+  } else {
+   $id('amMwSumDuesPending').textContent = fmtMoney(_totDuesInclPrev);
+  }
   if ($id('amMwSumCbClosing')) $id('amMwSumCbClosing').textContent = fmtMoney(sum.cbClosing);
 
   // Dues Table (Month-Wise)
@@ -21496,7 +21592,8 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
     m.customers.forEach(c => ensureC(c.name, c.phone, c.address, c.key, c.father));
    }
   });
-  sum.duesMonth.forEach(d => {
+  const _duesCarryFwd = readArr(DUE_KEY).filter(d => d.date && d.date.slice(0, 7) < activeMonth && Math.max(0, Number(d.total || 0) - Number(d.paid || 0)) > 0.009).map(d => ({ ...d, _isCarriedFwd: true }));
+  [].concat(_duesCarryFwd, sum.duesMonth).forEach(d => {
    const c = ensureC(d.name, d.phone, d.address);
    const tf = Number(d.total || 0), pd = Number(d.paid || 0), pend = Math.max(0, tf - pd);
    c.count += 1; c.total += tf; c.paid += pd; c.bal += pend;
