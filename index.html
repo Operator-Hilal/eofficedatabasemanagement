@@ -16705,7 +16705,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
 
   // Navigation
   $('birthModule')?.addEventListener('click', () => { refreshCounts(); show('birthHubScreen'); });
-  $('birthBackDash')?.addEventListener('click', () => show('homeScreen'));
+  $('birthBackDash')?.addEventListener('click', () => show('dashboard'));
   $('birthOpenAdd')?.addEventListener('click', () => { resetForm(); show('birthEntryScreen'); });
   $('birthOpenProcess')?.addEventListener('click', () => { renderProc(); show('birthUnderProcessScreen'); });
   $('birthOpenApproved')?.addEventListener('click', () => { renderApp(); show('birthApprovedScreen'); });
