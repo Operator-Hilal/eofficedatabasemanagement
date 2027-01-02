@@ -6871,7 +6871,7 @@ div.pm-ta-wrap > div.pm-ta-menu > button.delete{
  <div class="top-back-bar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
   <button type="button" class="back" id="lcPaySumBackBtn">← Back to Labour Department</button>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button type="button" class="back" id="lcPaySumChangePinBtn" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-weight:800">🔐 Change Payment PIN</button>
+   <button type="button" class="back hidden" id="lcPaySumChangePinBtn" style="display:none!important">🔐 Change Payment PIN</button>
    <button type="button" class="back hidden" id="lcPaySumAddBtn"></button>
    <button type="button" class="back hidden" id="lcPaySumExportExcelBtn"></button>
    <button type="button" class="back hidden" id="lcPaySumExportPdfBtn"></button>
@@ -8277,16 +8277,36 @@ window.rlRefreshAll=()=>{window.rlEnsureFileNos();render('process');render('rene
 <script>
 const role=$('role'),username=$('username');
 window._dbmsPopping=false;
+window._dbmsScreenStack=[];
+window._dbmsIsLoggedIn=function(){
+ try{
+  const bar=$('topUserSessionBar');
+  if(bar && !bar.classList.contains('hidden')) return true;
+  if(localStorage.getItem('dbms_logged_in')==='1' || sessionStorage.getItem('dbms_logged_in')==='1') return true;
+  const loginEl=$('loginScreen')||$('homeScreen');
+  if(loginEl && loginEl.classList.contains('hidden')) return true;
+ }catch(_){}
+ return false;
+};
 try{if(!history.state||!history.state.screen)history.replaceState({screen:'homeScreen'},'','#homeScreen')}catch(_){}
 window.addEventListener('popstate',e=>{
- const target=(e.state&&e.state.screen)?e.state.screen:'welcomePortalScreen';
- const loggedIn=$('topUserSessionBar')&&!$('topUserSessionBar').classList.contains('hidden');
+ const rawTarget=(e.state&&e.state.screen)?e.state.screen:'';
+ const loggedIn=window._dbmsIsLoggedIn();
  window._dbmsPopping=true;
- if(loggedIn&&(target==='homeScreen'||target==='loginScreen')){
-  show('welcomePortalScreen');
-  try{history.pushState({screen:'welcomePortalScreen'},'','#welcomePortalScreen')}catch(_){}
+ if(loggedIn){
+  const stack=Array.isArray(window._dbmsScreenStack)?window._dbmsScreenStack:[];
+  if(stack.length>1){ stack.pop(); }
+  const prevScreen=(rawTarget && rawTarget!=='homeScreen' && rawTarget!=='loginScreen')
+   ? rawTarget
+   : (stack[stack.length-1] && stack[stack.length-1]!=='homeScreen' && stack[stack.length-1]!=='loginScreen'
+      ? stack[stack.length-1]
+      : ($('welcomePortalScreen')?'welcomePortalScreen':'dashboardScreen'));
+  show(prevScreen);
+  if(rawTarget==='homeScreen'||rawTarget==='loginScreen'||!rawTarget){
+   try{history.pushState({screen:prevScreen},'','#'+prevScreen)}catch(_){}
+  }
  }else{
-  show(target);
+  show(rawTarget||'homeScreen');
  }
  window._dbmsPopping=false;
 });
@@ -8339,7 +8359,7 @@ function refreshSubmoduleCounts(){
   set('cntBirthRej',`Rejected: ${birth.filter(r=>r.status==='Rejected').length}`);
 }
 
-function show(which){['labourPaymentSummaryScreen','aepsHubScreen','aepsEntryScreen','aepsPendingScreen','aepsReportsScreen','chullahHubScreen','chullahEntryScreen','chullahListScreen','homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspRejectedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','smasRejectedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','oapRejectedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','birthRejectedScreen','birthPaySummaryScreen','socialWelfareScreen','swPaySummaryScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panNewRejectedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','panCorrRejectedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
+function show(which){['labourPaymentSummaryScreen','aepsHubScreen','aepsEntryScreen','aepsPendingScreen','aepsReportsScreen','chullahHubScreen','chullahEntryScreen','chullahListScreen','homeScreen','loginScreen','welcomePortalScreen','dashboard','amDashboard','amCashbookScreen','amIncomeExpenseScreen','amDuesScreen','amReportsScreen','masjidAccountantScreen','labourScholarshipsScreen','lspEntryScreen','lspUnderProcessScreen','lspApprovedScreen','lspRejectedScreen','lspReceiptsScreen','labourMarriageScreen','lmaEntryScreen','lmaUnderProcessScreen','lmaApprovedScreen','smasHubScreen','smasEntryScreen','smasUnderProcessScreen','smasApprovedScreen','smasRejectedScreen','oapHubScreen','oapEntryScreen','oapUnderProcessScreen','oapApprovedScreen','oapRejectedScreen','billsScreen','electricityScreen','electricityEntryScreen','paidBillsScreen','pendingBillsScreen','waterScreen','waterEntryScreen','waterPaidBillsScreen','waterPendingBillsScreen','labourScreen','newLabourCardsScreen','labourEntryScreen','labourUnderProcessScreen','labourApprovedScreen','renewalLabourCardsScreen','renewalEntryScreen','renewalUnderProcessScreen','renewalRenewedScreen','renewalExpiredScreen','birthHubScreen','birthEntryScreen','birthUnderProcessScreen','birthApprovedScreen','birthRejectedScreen','birthPaySummaryScreen','socialWelfareScreen','swPaySummaryScreen','revenueScreen','incomeTaxScreen','panNewHubScreen','panNewEntryScreen','panNewUnderProcessScreen','panNewApprovedScreen','panNewRejectedScreen','panCorrHubScreen','panCorrEntryScreen','panCorrUnderProcessScreen','panCorrApprovedScreen','panCorrRejectedScreen','revHubScreen','revEntryScreen','revUnderProcessScreen','revApprovedScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==which));const _targetSec=$(which);if(_targetSec){const _isData=Boolean(_targetSec.querySelector('.table-wrap, .lc-table-wrap')||which==='lspReceiptsScreen');document.body.classList.toggle('data-fullscreen',_isData);}refreshSubmoduleCounts();if($('topUserSessionBar'))$('topUserSessionBar').classList.toggle('hidden',which==='homeScreen'||which==='loginScreen');if(!window._dbmsPopping){try{if(Array.isArray(window._dbmsScreenStack)&&which!=='homeScreen'&&which!=='loginScreen'&&window._dbmsScreenStack[window._dbmsScreenStack.length-1]!==which){window._dbmsScreenStack.push(which);if(window._dbmsScreenStack.length>30)window._dbmsScreenStack.shift();}if(!history.state||history.state.screen!==which)history.pushState({screen:which},'','#'+which)}catch(_){}}window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const back=e.target.closest('[data-water-back]');if(back){e.preventDefault();e.stopPropagation();show(back.dataset.waterBack)}},true);
 function syncUser(){username.value=role.value==='DM'?'DM_DBMS_KUP':'AM_DBMS_KUP'}
 window.dbmsCurrentRole='DM';
@@ -23496,7 +23516,7 @@ GRANT ALL ON TABLE dbms_module_records TO authenticated;`;
   }
   guardButton('openAccountMgmtBtn', 'Accounts Management', 'accounts');
   guardButton('openMasjidMgmtBtn', 'Masjid Accountant Management', 'accounts');
-  guardButton('openWorkflowBtn', 'DBMS 2.0 Work Flow', 'workflow');
+  // Password protection removed for DBMS 2.0 Work Flow per user request
 
   document.querySelectorAll('.am-change-pin-trigger').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -24879,7 +24899,11 @@ document.addEventListener('click', function(e){
     }
   });
   if(getId('labourOpenPaymentSummary')) getId('labourOpenPaymentSummary').addEventListener('click', () => {
-    openPaySumPinModal('unlock');
+    show('labourPaymentSummaryScreen');
+    try{ refreshLcSources(); }catch(e){}
+    try{ activeLabPayCat = 'new'; renderLabPayCategory(); }catch(e){}
+    try{ getId('lcPaySumAddBtn')?.classList.add('hidden'); }catch(e){}
+    try{ if(typeof window.pmRefresh==='function') window.pmRefresh(); }catch(e){}
   });
   let activeLabPayCat = 'new';
   const RL_STORE = 'dbms20_renewal_labour_cards';
